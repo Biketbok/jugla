@@ -12,40 +12,73 @@ Ce fichier porte l'état du projet. Il se met à jour au fil des décisions.
   avec l'accord du client. 8 pages, 11 Mo, aucun build.
 - Repo : `Biketbok/jugla` (privé), branche `main` = production.
 
-## État au 10/12/2026
+## État au 10/12/2026 (étape 1 en cours)
 
 ### Fait
 
 - Copie statique fidèle, liens rendus relatifs / racine (`/…`).
-- Déployée sur Vercel : projet `jugla`, équipe LOCUS VERCEL,
-  https://jugla.vercel.app (déploiement auto à chaque push sur `main`).
-- Domaine `jugla-combustibles-medoc.fr` et hébergement web
-  `juglacz.cluster129.hosting.ovh.net` récupérés dans le compte OVH de
-  Jean (compte LOCUS, visibles par l'API OVH le 09/12/2026).
+- Vercel : projet `jugla`, équipe LOCUS VERCEL, https://jugla.vercel.app,
+  déploiement auto à chaque push. **Gardé comme préproduction**
+  (décision de Jean du 10/12/2026). Il ne porte jamais le domaine.
+- Domaine `jugla-combustibles-medoc.fr` et hébergement
+  `juglacz.cluster129.hosting.ovh.net` dans le compte OVH de Jean
+  (contact technique du domaine = `lj16335-ovh`, accès FTP de
+  l'hébergement ouvert chez Jean, transfert validé par le client).
+- Sauvegarde de l'hébergement avant toute écriture : 10/12/2026,
+  artefact GitHub Actions privé `sauvegarde-ovh-juglacz-20261210-1626`
+  (90 jours), exécution
+  https://github.com/Biketbok/jugla/actions/runs/48592673231 .
+  Contenu : 4 fichiers, 24 Ko — `.bash_*`, `.ovhconfig`,
+  `www/index.html` (page OVH « Site en construction »).
+  **Il n'y a plus de WordPress sur cet hébergement** : rien d'autre à
+  sauvegarder, aucune base visible.
+- Déploiement : `.github/workflows/deploiement-ovh.yml` (FTP simple vers
+  `www/`, réel sur `main`, essai à blanc sur `claude/**` — essai vert le
+  10/12/2026). Sauvegarde relançable : `sauvegarde-ovh.yml`
+  (manuelle). Secrets GitHub posés : `FTP_SERVER`, `FTP_USERNAME`,
+  `FTP_PASSWORD`.
+- `.htaccess` : `www` → racine en 301, HTTP → HTTPS (méthode OVH par
+  `SERVER_PORT`), `Options -Indexes`.
 
-### Relevé DNS public du 09/12/2026
+### À vérifier après le premier push sur `main`
 
-- NS : `dns17.ovh.net` / `ns17.ovh.net` → on agit côté OVH.
-- A racine : `51.91.236.255` (hébergement OVH, ancien WordPress).
-- `www` : présent (TXT `1|www…` de l'hébergement OVH).
-- MX : `mx1/mx2/mx3.mail.ovh.net` → messagerie OVH active, des boîtes
-  du client existent peut-être encore : ne rien couper sans inventaire.
-- SPF : `v=spf1 include:mx.ovh.com -all`. DKIM : non relevée.
-  DMARC : absent.
+- Les 8 pages, images et liens en HTTPS sur le domaine, sans 404.
+- Redirections `http://` et `www` → `https://jugla-combustibles-medoc.fr/`.
 
-### Accès OVH au 10/12/2026 (relevé API)
+### Relevé de l'existant du 10/12/2026 (lecture seule)
 
-- Domaine : contact technique = `lj16335-ovh` (Jean) — changement
-  validé. Contacts admin et facturation : `js276443-ovh` (inchangés).
-  Offre gold, renouvellement auto, expiration 20/12/2027.
-- Hébergement `juglacz.cluster129.hosting.ovh.net` : visible et
-  `READY` dans le compte de Jean.
-- **Zone DNS : toujours absente du compte** (`/domain/zone` ne la
-  liste pas, lecture des enregistrements en 404). Le service « zone
-  DNS » est distinct du domaine : son contact technique reste à
-  récupérer, ou une zone neuve est à créer dans le compte de Jean
-  (copie à l'identique de l'existant relevé en public, puis bascule
-  des NS). À trancher au début de l'étape 1.
+**DNS public** (la zone n'est pas lisible par l'API, voir plus bas)
+- NS : `dns17.ovh.net` / `ns17.ovh.net`.
+- A racine et `www` : `51.91.236.255` (= `cluster129.hosting.ovh.net`).
+  AAAA racine : `2001:41d0:301::29`.
+- TXT racine : `v=spf1 include:mx.ovh.com -all`,
+  `1|www.jugla-combustibles-medoc.fr`. TXT `www` : `3|welcome`.
+- MX : `mx1` (1), `mx2` (5), `mx3` (100) `.mail.ovh.net`.
+  DMARC : absent. DKIM : non relevée.
+- Avant la mise en ligne, le domaine servait la page OVH « Site en
+  construction » : le site était **hors ligne**.
+
+**Hébergement** `juglacz.cluster129.hosting.ovh.net`
+- Offre `hosting-free-100m` (gratuite, 100 Mo ; le site fait ~10 Mo).
+  FTP simple uniquement : le serveur refuse `AUTH TLS`.
+- Un site : dossier `www`. Domaines rattachés : racine et `www`
+  (SSL Let's Encrypt `ACTIVE`, sans CDN ni pare-feu), plus le nom
+  technique `juglacz.cluster129…`.
+- PHP, bases, login FTP : non exposés par le connecteur OVH_JEAN
+  (pas d'accès `/hosting/web` ni `/services`).
+
+**Messagerie OVH** `jugla-combustibles-medoc.fr`
+- 0 boîte, 0 liste, 0 répondeur.
+- 1 redirection : `postmaster@` → `contact@sarajugla.com`.
+
+**Zone DNS** : toujours absente du compte de Jean (`/domain/zone` ne la
+liste pas, enregistrements en 404). Décision du 10/12/2026 : ne pas y
+toucher pour l'étape 1 (aucune écriture DNS nécessaire) ; récupérer son
+contact technique avant l'étape 2 (MX).
+
+**Hors périmètre, à traiter plus tard** : `jugla-combustibles.fr`
+(mêmes NS, MX OVH, hébergement gratuit `juglacf.cluster129…`) — à
+rediriger vers `-medoc.fr`.
 
 ### Non fonctionnel dans la copie statique
 
@@ -57,11 +90,15 @@ Ce fichier porte l'état du projet. Il se met à jour au fil des décisions.
 
 ### Étape 0 — Débloquer l'accès — fait le 10/12/2026, sauf la zone DNS
 
-- Domaine et hébergement récupérés (contact technique Jean).
-- Reste : la zone DNS (voir « Accès OVH » ci-dessus), traitée en
-  ouverture de l'étape 1.
+- Domaine et hébergement récupérés.
+- Reste : contact technique de la zone DNS, à obtenir avant l'étape 2
+  (procédure « Changer les contacts » OVH, validée par le client).
 
-### Étape 1 — Site sur l'hébergement OVH + domaine
+### Étape 1 — Site sur l'hébergement OVH + domaine — en cours (10/12/2026)
+
+Points 1 à 4 faits (voir « État »), points 5 et 6 : vérification en
+ligne après le push sur `main`.
+
 
 1. Inventaire de l'hébergement (FTP, PHP, SSL, multisite, bases) et de
    la messagerie OVH existante (boîtes, redirections) — lecture seule.
