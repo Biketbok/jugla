@@ -67,11 +67,13 @@ Ce fichier porte l'état du projet. Il se met à jour au fil des décisions.
 
 - Optionnel : renommer les noms d'affichage OVH des hébergements
   (`juglacf` « JUGLA - SITE PRINCIPAL », `juglacz` « JUGLA - REDIRECTION »).
-- **Le domaine `jugla-combustibles.fr` n'est pas dans le compte OVH de
-  Jean** (`/domain/jugla-combustibles.fr` en 404 ; seuls son hébergement
-  et sa messagerie y sont). Expiration 10/12/2028 (RDAP). À récupérer
-  comme le domaine medoc (contact technique), surtout s'il devient le
-  domaine principal.
+- Jean est contact technique des deux hébergements (`juglacz`,
+  `juglacf`), dit-il le 10/12/2026. **Mais le service « domaine »
+  `jugla-combustibles.fr` reste invisible depuis son compte**
+  (`/domain/jugla-combustibles.fr` en 404, alors que
+  `/domain/jugla-combustibles-medoc.fr` répond) : renouvellement et
+  contacts du domaine principal hors de sa main. Expiration 10/12/2028
+  (RDAP). À vérifier dans l'espace client, puis récupérer comme medoc.
 - Zones DNS des deux domaines absentes du compte : contact technique à
   récupérer avant l'étape 2.
 
