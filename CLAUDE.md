@@ -12,7 +12,7 @@ Ce fichier porte l'état du projet. Il se met à jour au fil des décisions.
   avec l'accord du client. 8 pages, 11 Mo, aucun build.
 - Repo : `Biketbok/jugla` (privé), branche `main` = production.
 
-## État au 09/12/2026
+## État au 10/12/2026
 
 ### Fait
 
@@ -32,10 +32,20 @@ Ce fichier porte l'état du projet. Il se met à jour au fil des décisions.
   du client existent peut-être encore : ne rien couper sans inventaire.
 - SPF : `v=spf1 include:mx.ovh.com -all`. DKIM : non relevée.
   DMARC : absent.
-- Zone DNS non accessible par l'API OVH (404) : le changement de
-  contact technique est en attente (demandes OVH 4725091 et 4725053
-  du 09/12/2026, `js276443-ovh` → `lj16335-ovh`, domaine et
-  hébergement).
+
+### Accès OVH au 10/12/2026 (relevé API)
+
+- Domaine : contact technique = `lj16335-ovh` (Jean) — changement
+  validé. Contacts admin et facturation : `js276443-ovh` (inchangés).
+  Offre gold, renouvellement auto, expiration 20/12/2027.
+- Hébergement `juglacz.cluster129.hosting.ovh.net` : visible et
+  `READY` dans le compte de Jean.
+- **Zone DNS : toujours absente du compte** (`/domain/zone` ne la
+  liste pas, lecture des enregistrements en 404). Le service « zone
+  DNS » est distinct du domaine : son contact technique reste à
+  récupérer, ou une zone neuve est à créer dans le compte de Jean
+  (copie à l'identique de l'existant relevé en public, puis bascule
+  des NS). À trancher au début de l'étape 1.
 
 ### Non fonctionnel dans la copie statique
 
@@ -45,12 +55,11 @@ Ce fichier porte l'état du projet. Il se met à jour au fil des décisions.
 
 ## Plan — étapes à venir (une étape = une conversation)
 
-### Étape 0 — Débloquer l'accès (Jean)
+### Étape 0 — Débloquer l'accès — fait le 10/12/2026, sauf la zone DNS
 
-- Valider les deux demandes de changement de contact technique dans
-  l'espace client OVH (Gestion des contacts > Mes demandes), et faire
-  valider l'ancien contact `js276443-ovh` si OVH l'exige.
-- Contrôle : l'API OVH renvoie la zone `jugla-combustibles-medoc.fr`.
+- Domaine et hébergement récupérés (contact technique Jean).
+- Reste : la zone DNS (voir « Accès OVH » ci-dessus), traitée en
+  ouverture de l'étape 1.
 
 ### Étape 1 — Site sur l'hébergement OVH + domaine
 
