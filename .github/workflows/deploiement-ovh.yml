@@ -39,8 +39,8 @@ jobs:
           server: ${{ env.FTP_HOST }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
-          security: loose
+          # L'offre gratuite OVH (hosting-free-100m) refuse AUTH TLS : FTP simple.
+          protocol: ftp
           server-dir: ./www/
           dry-run: ${{ github.ref != 'refs/heads/main' }}
           exclude: |
