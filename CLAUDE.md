@@ -10,40 +10,61 @@ Ce fichier porte l'état du projet. Il se met à jour au fil des décisions.
 - Site : copie statique à l'identique (HTML/CSS/JS/images) de l'ancien
   WordPress/Divi `jugla-combustibles-medoc.fr`, réalisée le 17/11/2026
   avec l'accord du client. 8 pages, 11 Mo, aucun build.
+- **Domaine principal : `jugla-combustibles.fr`** (décision de Jean du
+  10/12/2026). `jugla-combustibles-medoc.fr` redirige en 301 vers lui,
+  page par page.
 - Repo : `Biketbok/jugla` (privé), branche `main` = production.
 
 ## État au 10/12/2026 (étape 1 en cours)
 
 ### Fait
 
-- Copie statique fidèle, liens rendus relatifs / racine (`/…`).
+- Copie statique fidèle, liens rendus relatifs / racine (`/…`). Balises
+  `<link>` mortes de WordPress retirées le 10/12/2026 (flux RSS,
+  `wp-json`, oEmbed, `xmlrpc.php`) : 0 ressource interne en 404.
 - Vercel : projet `jugla`, équipe LOCUS VERCEL, https://jugla.vercel.app,
   déploiement auto à chaque push. **Gardé comme préproduction**
   (décision de Jean du 10/12/2026). Il ne porte jamais le domaine.
-- Domaine `jugla-combustibles-medoc.fr` et hébergement
-  `juglacz.cluster129.hosting.ovh.net` dans le compte OVH de Jean
-  (contact technique du domaine = `lj16335-ovh`, accès FTP de
-  l'hébergement ouvert chez Jean, transfert validé par le client).
-- Sauvegarde de l'hébergement avant toute écriture : 10/12/2026,
-  artefact GitHub Actions privé `sauvegarde-ovh-juglacz-20261210-1626`
-  (90 jours), exécution
+- **Site principal en ligne sur `https://jugla-combustibles.fr`** depuis
+  le 10/12/2026 (hébergement `juglacf.cluster129.hosting.ovh.net`,
+  dossier `www/`). Vérifié en ligne : 8 pages sur 8 en 200, `http://`
+  et `www` → `https://jugla-combustibles.fr/` en 301.
+- Sauvegarde de `juglacf` avant écriture (10/12/2026) : artefact privé
+  `sauvegarde-ovh-juglacz-20261210-1626` — **nom trompeur, c'est bien
+  juglacf** —, exécution
   https://github.com/Biketbok/jugla/actions/runs/48592673231 .
-  Contenu : 4 fichiers, 24 Ko — `.bash_*`, `.ovhconfig`,
-  `www/index.html` (page OVH « Site en construction »).
-  **Il n'y a plus de WordPress sur cet hébergement** : rien d'autre à
-  sauvegarder, aucune base visible.
-- Déploiement : `.github/workflows/deploiement-ovh.yml` (FTP simple vers
-  `www/`, réel sur `main`, essai à blanc sur `claude/**` — essai vert le
-  10/12/2026). Sauvegarde relançable : `sauvegarde-ovh.yml`
-  (manuelle). Secrets GitHub posés : `FTP_SERVER`, `FTP_USERNAME`,
-  `FTP_PASSWORD`.
-- `.htaccess` : `www` → racine en 301, HTTP → HTTPS (méthode OVH par
-  `SERVER_PORT`), `Options -Indexes`.
+  Contenu : 4 fichiers, 24 Ko (`.bash_*`, `.ovhconfig`, page OVH « Site
+  en construction »). Aucun WordPress, aucune base.
+- Workflows (`.github/workflows/`) :
+  - `deploiement-ovh.yml` — FTP simple vers `juglacf` `www/`, réel sur
+    `main`, essai à blanc sur `claude/**`. Secrets `FTP_SERVER`,
+    `FTP_USERNAME`, `FTP_PASSWORD` (= compte FTP **juglacf**).
+  - `sauvegarde-ovh.yml` — copie complète de `juglacf` en artefact.
+  - `redirection-medoc.yml` — sauvegarde complète de `juglacz` puis dépôt
+    du seul `www/.htaccess` de redirection (`.github/ovh/medoc.htaccess`).
+    Secrets `FTP_MEDOC_USERNAME`, `FTP_MEDOC_PASSWORD` (compte FTP
+    **juglacz**) ; refuse tout login qui ne commence pas par `juglacz`.
+  - `verification-en-ligne.yml` — 8 pages et toutes les ressources,
+    redirections, échéance des deux domaines (RDAP AFNIC). Lancée après
+    chaque déploiement.
+- `.htaccess` du site : `www` → racine en 301, HTTP → HTTPS (méthode OVH
+  par `SERVER_PORT`), `Options -Indexes`.
+- Leçon : `ftp.cluster129.hosting.ovh.net` sert tous les hébergements
+  du cluster ; **seul le login FTP désigne l'hébergement**. Le premier
+  déploiement, prévu sur medoc, est parti sur `juglacf` pour cette raison.
 
-### À vérifier après le premier push sur `main`
+### Reste à faire (étape 1)
 
-- Les 8 pages, images et liens en HTTPS sur le domaine, sans 404.
-- Redirections `http://` et `www` → `https://jugla-combustibles-medoc.fr/`.
+- Secrets `FTP_MEDOC_*` à poser par Jean, puis redirection de medoc
+  (sauvegarde de `juglacz` incluse) et vérification en ligne :
+  `jugla-combustibles-medoc.fr` et `www` → `https://jugla-combustibles.fr/…`.
+- **Le domaine `jugla-combustibles.fr` n'est pas dans le compte OVH de
+  Jean** (`/domain/jugla-combustibles.fr` en 404 ; seuls son hébergement
+  et sa messagerie y sont). Expiration 10/12/2028 (RDAP). À récupérer
+  comme le domaine medoc (contact technique), surtout s'il devient le
+  domaine principal.
+- Zones DNS des deux domaines absentes du compte : contact technique à
+  récupérer avant l'étape 2.
 
 ### Relevé de l'existant du 10/12/2026 (lecture seule)
 
@@ -76,9 +97,16 @@ liste pas, enregistrements en 404). Décision du 10/12/2026 : ne pas y
 toucher pour l'étape 1 (aucune écriture DNS nécessaire) ; récupérer son
 contact technique avant l'étape 2 (MX).
 
-**Hors périmètre, à traiter plus tard** : `jugla-combustibles.fr`
-(mêmes NS, MX OVH, hébergement gratuit `juglacf.cluster129…`) — à
-rediriger vers `-medoc.fr`.
+**`jugla-combustibles.fr`** (relevé du 10/12/2026)
+- NS `dns17` / `ns17.ovh.net` ; A racine et `www` `51.91.236.255`,
+  AAAA `2001:41d0:301::29` ; TXT `v=spf1 include:mx.ovh.com -all` ;
+  MX `mx1/mx2/mx3.mail.ovh.net` ; DMARC absent.
+- Hébergement `juglacf.cluster129.hosting.ovh.net`, offre
+  `hosting-free-100m`, racine et `www` rattachés, SSL `ACTIVE`.
+- Messagerie OVH : 0 boîte, 1 redirection `postmaster@` →
+  `contact@sarajugla.com`.
+- Domaine (bureau d'enregistrement) hors du compte de Jean ; zone DNS
+  absente du compte.
 
 ### Non fonctionnel dans la copie statique
 
@@ -96,8 +124,10 @@ rediriger vers `-medoc.fr`.
 
 ### Étape 1 — Site sur l'hébergement OVH + domaine — en cours (10/12/2026)
 
-Points 1 à 4 faits (voir « État »), points 5 et 6 : vérification en
-ligne après le push sur `main`.
+Site principal en ligne et vérifié sur `jugla-combustibles.fr`.
+Reste la redirection de medoc (voir « Reste à faire »). Points 2 à 5
+ci-dessous valent désormais pour `jugla-combustibles.fr` (hébergement
+`juglacf`), medoc n'étant plus qu'une redirection.
 
 
 1. Inventaire de l'hébergement (FTP, PHP, SSL, multisite, bases) et de
