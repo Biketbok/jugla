@@ -1,0 +1,42 @@
+# Déploiement de la copie statique sur l'hébergement OVH juglacz (dossier www/).
+# Push sur main : envoi réel. Push sur une branche claude/** : essai à blanc
+# (connexion et liste des envois, rien n'est écrit).
+# Ne supprime que ce que l'Action a elle-même déposé (fichier d'état
+# .ftp-deploy-sync-state.json sur le serveur) : le reste de www/ est intact.
+name: Déploiement OVH
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["main", "claude/**"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploiement-ovh
+  cancel-in-progress: false
+
+jobs:
+  deploiement:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Envoi FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          protocol: ftps
+          security: loose
+          server-dir: ./www/
+          dry-run: ${{ github.ref != 'refs/heads/main' }}
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            CLAUDE.md
+            README.md
+            .nojekyll

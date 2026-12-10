@@ -1,0 +1,80 @@
+# Sauvegarde de l'hébergement OVH juglacz (tout l'espace FTP).
+# Résultat : artefact privé de l'exécution GitHub Actions (90 jours),
+# jamais commité dans le repo. Relancer avant toute écriture risquée.
+name: Sauvegarde hébergement OVH
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: [".github/workflows/sauvegarde-ovh.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  sauvegarde:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Contrôle des secrets
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          manque=""
+          [ -n "$FTP_SERVER" ] || manque="$manque FTP_SERVER"
+          [ -n "$FTP_USERNAME" ] || manque="$manque FTP_USERNAME"
+          [ -n "$FTP_PASSWORD" ] || manque="$manque FTP_PASSWORD"
+          if [ -n "$manque" ]; then echo "::error::Secrets absents :$manque"; exit 1; fi
+
+      - name: Installation de lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      - name: Test FTPS (TLS obligatoire)
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          if lftp -u "$FTP_USERNAME,$FTP_PASSWORD" -e "set ftp:ssl-force true; set ssl:verify-certificate false; cls -1 /; bye" "$FTP_SERVER" >/dev/null 2>&1; then
+            echo "::notice::FTPS : accepté par le serveur"
+          else
+            echo "::notice::FTPS : refusé, repli en FTP simple"
+          fi
+
+      - name: Copie complète de l'espace FTP
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          mkdir -p sauvegarde
+          lftp -u "$FTP_USERNAME,$FTP_PASSWORD" -e "set ftp:ssl-allow true; set ssl:verify-certificate false; set net:max-retries 3; mirror --parallel=4 / sauvegarde; bye" "$FTP_SERVER"
+          nb=$(find sauvegarde -type f | wc -l)
+          taille=$(du -sh sauvegarde | cut -f1)
+          if [ "$nb" -eq 0 ]; then echo "::error::Sauvegarde vide : rien n'a été copié"; exit 1; fi
+          echo "::notice::Sauvegarde : $nb fichiers, $taille"
+          echo "::notice::Racine : $(ls -A sauvegarde | tr '\n' ' ')"
+          [ -d sauvegarde/www ] && echo "::notice::www/ : $(ls -A sauvegarde/www | head -40 | tr '\n' ' ')"
+          for f in wp-config.php wp-login.php index.php index.html .htaccess; do
+            [ -e "sauvegarde/www/$f" ] && echo "::notice::Présent dans www/ : $f"
+          done
+          find sauvegarde -maxdepth 2 \( -name '*.sql' -o -name '*.sql.gz' -o -name '*.zip' -o -name '*.tar.gz' \) -printf '::notice::Archive ou dump : %P (%s octets)\n'
+          true
+
+      - name: Archive
+        id: archive
+        run: |
+          nom="sauvegarde-ovh-juglacz-$(date -u +%Y%m%d-%H%M)"
+          tar -czf "$nom.tar.gz" -C sauvegarde .
+          echo "nom=$nom" >> "$GITHUB_OUTPUT"
+          echo "::notice::Archive $nom.tar.gz : $(du -h "$nom.tar.gz" | cut -f1)"
+
+      - name: Dépôt en artefact privé (90 jours)
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.archive.outputs.nom }}
+          path: ${{ steps.archive.outputs.nom }}.tar.gz
+          retention-days: 90
+          if-no-files-found: error
