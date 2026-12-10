@@ -15,7 +15,7 @@ Ce fichier porte l'état du projet. Il se met à jour au fil des décisions.
   page par page.
 - Repo : `Biketbok/jugla` (privé), branche `main` = production.
 
-## État au 10/12/2026 (étape 1 en cours)
+## État au 10/12/2026 (étape 1 faite — site en production)
 
 ### Fait
 
@@ -49,15 +49,24 @@ Ce fichier porte l'état du projet. Il se met à jour au fil des décisions.
     chaque déploiement.
 - `.htaccess` du site : `www` → racine en 301, HTTP → HTTPS (méthode OVH
   par `SERVER_PORT`), `Options -Indexes`.
+- **Redirection medoc en production** (10/12/2026) : `www/.htaccess`
+  sur `juglacz`, 301 page par page vers `https://jugla-combustibles.fr`.
+  Sauvegarde de `juglacz` juste avant : 4 fichiers, 24 Ko (page OVH par
+  défaut, aucun WordPress), artefact de l'exécution
+  https://github.com/Biketbok/jugla/actions/runs/48602572617 .
+- Vérification en ligne du 10/12/2026 (workflow) : 8 pages sur 8 en 200,
+  105 ressources testées, 0 hors 200 ; `http://`, `www` et medoc (racine,
+  `www`, pages) → `https://jugla-combustibles.fr/…` en 301. Échéances :
+  `jugla-combustibles.fr` 10/12/2028, `jugla-combustibles-medoc.fr`
+  20/12/2027.
 - Leçon : `ftp.cluster129.hosting.ovh.net` sert tous les hébergements
   du cluster ; **seul le login FTP désigne l'hébergement**. Le premier
   déploiement, prévu sur medoc, est parti sur `juglacf` pour cette raison.
 
-### Reste à faire (étape 1)
+### Reste à faire
 
-- Secrets `FTP_MEDOC_*` à poser par Jean, puis redirection de medoc
-  (sauvegarde de `juglacz` incluse) et vérification en ligne :
-  `jugla-combustibles-medoc.fr` et `www` → `https://jugla-combustibles.fr/…`.
+- Optionnel : renommer les noms d'affichage OVH des hébergements
+  (`juglacf` « JUGLA - SITE PRINCIPAL », `juglacz` « JUGLA - REDIRECTION »).
 - **Le domaine `jugla-combustibles.fr` n'est pas dans le compte OVH de
   Jean** (`/domain/jugla-combustibles.fr` en 404 ; seuls son hébergement
   et sa messagerie y sont). Expiration 10/12/2028 (RDAP). À récupérer
@@ -122,10 +131,10 @@ contact technique avant l'étape 2 (MX).
 - Reste : contact technique de la zone DNS, à obtenir avant l'étape 2
   (procédure « Changer les contacts » OVH, validée par le client).
 
-### Étape 1 — Site sur l'hébergement OVH + domaine — en cours (10/12/2026)
+### Étape 1 — Site sur l'hébergement OVH + domaine — faite le 10/12/2026
 
-Site principal en ligne et vérifié sur `jugla-combustibles.fr`.
-Reste la redirection de medoc (voir « Reste à faire »). Points 2 à 5
+Site principal en ligne et vérifié sur `jugla-combustibles.fr`, medoc
+redirigé en 301. Points 2 à 5
 ci-dessous valent désormais pour `jugla-combustibles.fr` (hébergement
 `juglacf`), medoc n'étant plus qu'une redirection.
 
