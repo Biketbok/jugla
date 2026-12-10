@@ -23,13 +23,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # FTP_SERVER peut avoir été saisi avec un préfixe (ftp://) ou un port :
+      # FTP_SERVER peut avoir été saisi avec un préfixe (ftp://), un login@ ou un port :
       # l'Action n'accepte qu'un nom d'hôte nu.
       - name: Nom d'hôte FTP
         env:
           FTP_SERVER: ${{ secrets.FTP_SERVER }}
         run: |
-          h=$(printf '%s' "$FTP_SERVER" | tr -d '[:space:]' | sed -E 's#^[a-zA-Z]+://##; s#/.*$##; s#:[0-9]+$##')
+          h=$(printf '%s' "$FTP_SERVER" | tr -d '[:space:]' | sed -E 's#^[a-zA-Z]+://##; s#^.*@##; s#/.*$##; s#:[0-9]+$##')
           if [ -z "$h" ]; then echo "::error::FTP_SERVER vide après normalisation"; exit 1; fi
           echo "FTP_HOST=$h" >> "$GITHUB_ENV"
 
