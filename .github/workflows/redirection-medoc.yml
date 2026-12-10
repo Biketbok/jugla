@@ -1,0 +1,52 @@
+# Redirection permanente de jugla-combustibles-medoc.fr (hébergement juglacz)
+# vers jugla-combustibles.fr. Sauvegarde complète de juglacz d'abord
+# (artefact privé 90 jours), puis dépôt du seul fichier www/.htaccess.
+# Aucun autre fichier n'est modifié ni supprimé.
+name: Redirection medoc
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["main", "claude/**"]
+    paths: [".github/workflows/redirection-medoc.yml", ".github/ovh/medoc.htaccess"]
+
+permissions:
+  contents: read
+
+jobs:
+  redirection:
+    runs-on: ubuntu-latest
+    env:
+      H: ftp.cluster129.hosting.ovh.net
+      U: ${{ secrets.FTP_MEDOC_USERNAME }}
+      P: ${{ secrets.FTP_MEDOC_PASSWORD }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Contrôle des secrets
+        run: |
+          [ -n "$U" ] && [ -n "$P" ] || { echo "::error::Secrets FTP_MEDOC_USERNAME / FTP_MEDOC_PASSWORD absents"; exit 1; }
+          case "$U" in juglacz*) echo "::notice::Login : hébergement juglacz (medoc)";; *) echo "::error::Le login ne commence pas par juglacz : mauvais hébergement"; exit 1;; esac
+          sudo apt-get update -qq && sudo apt-get install -y -qq lftp >/dev/null
+      - name: Sauvegarde complète de juglacz
+        id: sauvegarde
+        run: |
+          mkdir -p s
+          lftp -u "$U,$P" -e "set ftp:ssl-allow false; set net:max-retries 3; mirror --parallel=4 / s; bye" "$H"
+          nb=$(find s -type f | wc -l)
+          [ "$nb" -gt 0 ] || { echo "::error::Sauvegarde vide : arrêt avant toute écriture"; exit 1; }
+          echo "::notice::Sauvegarde juglacz : $nb fichiers, $(du -sh s | cut -f1)"
+          echo "::notice::www/ : $(ls -A s/www 2>/dev/null | head -40 | tr '\n' ' ')"
+          for f in wp-config.php wp-login.php .htaccess; do [ -e "s/www/$f" ] && echo "::notice::Présent dans www/ : $f"; done
+          nom="sauvegarde-ovh-juglacz-$(date -u +%Y%m%d-%H%M)"
+          tar -czf "$nom.tar.gz" -C s .
+          echo "nom=$nom" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.sauvegarde.outputs.nom }}
+          path: ${{ steps.sauvegarde.outputs.nom }}.tar.gz
+          retention-days: 90
+          if-no-files-found: error
+      - name: Dépôt du .htaccess de redirection
+        run: |
+          lftp -u "$U,$P" -e "set ftp:ssl-allow false; put .github/ovh/medoc.htaccess -o /www/.htaccess; bye" "$H"
+          echo "::notice::www/.htaccess de redirection déposé sur juglacz"

@@ -1,4 +1,4 @@
-# Sauvegarde de l'hébergement OVH juglacz (tout l'espace FTP).
+# Sauvegarde de l'hébergement OVH juglacf, jugla-combustibles.fr (tout l'espace FTP).
 # Résultat : artefact privé de l'exécution GitHub Actions (90 jours),
 # jamais commité dans le repo. Relancer avant toute écriture risquée.
 name: Sauvegarde hébergement OVH
@@ -54,7 +54,7 @@ jobs:
       - name: Archive
         id: archive
         run: |
-          nom="sauvegarde-ovh-juglacz-$(date -u +%Y%m%d-%H%M)"
+          nom="sauvegarde-ovh-juglacf-$(date -u +%Y%m%d-%H%M)"
           tar -czf "$nom.tar.gz" -C sauvegarde .
           echo "nom=$nom" >> "$GITHUB_OUTPUT"
           echo "::notice::Archive $nom.tar.gz : $(du -h "$nom.tar.gz" | cut -f1)"

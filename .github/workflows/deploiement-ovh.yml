@@ -1,4 +1,4 @@
-# Déploiement de la copie statique sur l'hébergement OVH juglacz (dossier www/).
+# Déploiement de la copie statique sur l'hébergement OVH juglacf (jugla-combustibles.fr, dossier www/).
 # Push sur main : envoi réel. Push sur une branche claude/** : essai à blanc
 # (connexion et liste des envois, rien n'est écrit).
 # Ne supprime que ce que l'Action a elle-même déposé (fichier d'état

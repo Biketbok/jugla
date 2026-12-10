@@ -1,0 +1,4 @@
+# Hébergement OVH juglacz — jugla-combustibles-medoc.fr (et www)
+# Redirection permanente vers le domaine principal, page par page.
+RewriteEngine On
+RewriteRule ^ https://jugla-combustibles.fr%{REQUEST_URI} [R=301,L]

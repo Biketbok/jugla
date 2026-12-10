@@ -1,0 +1,39 @@
+# Vérification en ligne : pages, ressources, redirections, échéance des domaines.
+# Lecture seule. Lancée après chaque déploiement sur main, ou à la main.
+name: Vérification en ligne
+
+on:
+  workflow_dispatch:
+  workflow_run:
+    workflows: ["Déploiement OVH", "Redirection medoc"]
+    types: [completed]
+  push:
+    branches: ["claude/**"]
+    paths: [".github/workflows/verification-en-ligne.yml", ".github/scripts/verifier-site.py"]
+
+permissions:
+  contents: read
+
+jobs:
+  verification:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Site principal
+        run: python3 -I .github/scripts/verifier-site.py https://jugla-combustibles.fr
+      - name: Redirections
+        if: always()
+        run: |
+          echec=0
+          v(){ r=$(curl -s -o /dev/null -m 20 -w '%{http_code} %{redirect_url}' "$1"); if [ "$r" = "$2" ]; then echo "::notice::OK $1 -> $r"; else echo "::error::$1 -> $r (attendu : $2)"; echec=1; fi; }
+          v http://jugla-combustibles.fr/fioul-domestique-livraison-gironde/ "301 https://jugla-combustibles.fr/fioul-domestique-livraison-gironde/"
+          v https://www.jugla-combustibles.fr/mention-legales/ "301 https://jugla-combustibles.fr/mention-legales/"
+          v https://jugla-combustibles-medoc.fr/fioul-domestique-livraison-gironde/ "301 https://jugla-combustibles.fr/fioul-domestique-livraison-gironde/"
+          v http://www.jugla-combustibles-medoc.fr/ "301 https://jugla-combustibles.fr/"
+          exit $echec
+      - name: Échéance des domaines (RDAP AFNIC)
+        if: always()
+        run: |
+          for d in jugla-combustibles.fr jugla-combustibles-medoc.fr; do
+            curl -s -m 20 "https://rdap.nic.fr/domain/$d" | python3 -c "import sys,json;d=json.load(sys.stdin);ev={e['eventAction']:e['eventDate'][:10] for e in d.get('events',[])};reg=[e.get('handle') for e in d.get('entities',[]) if 'registrar' in (e.get('roles') or [])];print('::notice::$d : expiration',ev.get('expiration'),'| registrar',reg)" || echo "::warning::RDAP illisible pour $d"
+          done
