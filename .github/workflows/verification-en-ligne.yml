@@ -48,14 +48,12 @@ jobs:
             if [ "$jours" -lt 15 ]; then echo "::error::$h : certificat expire dans $jours j ($c)"; echec=1; else echo "::notice::OK $h : $jours j restants | $c"; fi
           done
           exit $echec
-      - name: Préproduction Vercel non publique, robots et sitemap
+      - name: Ancienne préproduction Vercel, robots, sitemap, canoniques
         if: always()
         run: |
-          for u in https://jugla.vercel.app/ https://jugla-locus-vercel.vercel.app/ https://jugla-git-main-locus-vercel.vercel.app/; do
-            r=$(curl -s -o /dev/null -m 20 -w '%{http_code} %{redirect_url}' "$u"); echo "::notice::$u -> $r"
-            xr=$(curl -s -o /dev/null -D - -m 20 "$u" | grep -i '^x-robots-tag' | tr -d '\r')
-            case "$r" in 200*) if echo "$xr" | grep -qi noindex; then echo "::notice::$u public mais $xr"; else echo "::warning::$u est public et indexable : contenu dupliqué"; fi;; esac
-          done
+          # Projet Vercel supprimé (décision de Jean du 11/12/2026) : l'ancienne adresse ne doit plus servir le site.
+          r=$(curl -s -o /dev/null -m 20 -w '%{http_code}' https://jugla.vercel.app/)
+          case "$r" in 200) echo "::warning::https://jugla.vercel.app/ sert encore le site (projet Vercel non supprimé ?)";; *) echo "::notice::https://jugla.vercel.app/ -> $r (plus de copie publique)";; esac
           for p in "" fioul-domestique-livraison-gironde/ mention-legales/; do
             c=$(curl -s -m 20 "https://jugla-combustibles.fr/$p" | grep -o '<link rel="canonical" href="[^"]*"')
             echo "::notice::/$p canonique : $c"
