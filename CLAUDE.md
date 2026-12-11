@@ -15,7 +15,7 @@ Ce fichier porte l'état du projet. Il se met à jour au fil des décisions.
   page par page.
 - Repo : `Biketbok/jugla` (privé), branche `main` = production.
 
-## État au 11/12/2026 (étape 1 et référencement technique faits — site en production)
+## État au 11/12/2026 (étape 1 et référencement faits — étape 2 : relevé fait, en attente des choix de Jean)
 
 ### Fait
 
@@ -73,17 +73,39 @@ Ce fichier porte l'état du projet. Il se met à jour au fil des décisions.
 
 - Optionnel : renommer les noms d'affichage OVH des hébergements
   (`juglacf` « JUGLA - SITE PRINCIPAL », `juglacz` « JUGLA - REDIRECTION »).
-- Jean est contact technique des deux hébergements (`juglacz`,
-  `juglacf`), dit-il le 10/12/2026. **Mais le service « domaine »
-  `jugla-combustibles.fr` reste invisible depuis son compte**
-  (`/domain/jugla-combustibles.fr` en 404, alors que
-  `/domain/jugla-combustibles-medoc.fr` répond) : renouvellement et
-  contacts du domaine principal hors de sa main. Expiration 10/12/2028
-  (RDAP). À vérifier dans l'espace client, puis récupérer comme medoc.
-- Zones DNS des deux domaines absentes du compte : contact technique à
-  récupérer avant l'étape 2.
+- **Domaine `jugla-combustibles.fr` et sa zone DNS désormais dans le
+  compte de Jean** (relevé du 11/12/2026, voir plus bas). Reste la
+  **zone de medoc**, toujours absente (`/domain/zone/jugla-combustibles-medoc.fr`
+  en 404) alors que le domaine, lui, est visible.
 - Search Console et changement d'adresse medoc → `.fr`, dès que Jean a
   accès à la Search Console du client (pas encore le 11/12/2026).
+
+### Relevé avant l'étape 2 — 11/12/2026 (lecture seule, API OVH)
+
+**Domaine `jugla-combustibles.fr`** : visible dans le compte, état `ok`,
+offre gold, verrou de transfert actif, **DNSSEC activé**, renouvellement
+automatique, expiration 10/12/2028. Contacts : technique `lj16335-ovh`
+(Jean), admin et facturation `js276443-ovh` (ancien titulaire).
+**Zone DNS présente dans le compte** (24 enregistrements) :
+- NS `dns17` / `ns17.ovh.net` ; A racine et `www` `51.91.236.255`,
+  AAAA racine et `www` `2001:41d0:301::29` ; CNAME `ftp` → racine.
+- SPF (champ typé `SPF`) `v=spf1 include:mx.ovh.com -all`.
+- TXT racine `"1|www.jugla-combustibles.fr"`, TXT `www` `"3|welcome"`
+  (marqueurs OVH, pas du mail).
+- MX `1 mx1` / `5 mx2` / `100 mx3.mail.ovh.net`.
+- Messagerie OVH : SRV `_imaps._tcp` (993), `_submission._tcp` (465),
+  `_autodiscover._tcp` (443) ; CNAME `mail`, `smtp`, `pop3`, `imap` →
+  `ssl0.ovh.net`, `autoconfig`, `autodiscover` → `mailconfig.ovh.net`.
+- DKIM OVH activée : CNAME `ovhmo-selector-1._domainkey` et
+  `ovhmo-selector-2._domainkey` (sélecteur actif : 1).
+- **Aucun DMARC**, aucun enregistrement Google.
+
+**Messagerie OVH `jugla-combustibles.fr`** : 0 boîte, 1 redirection
+`postmaster@` → `contact@sarajugla.com`. Aucun message à migrer.
+
+**Domaine `jugla-combustibles-medoc.fr`** : état `ok`, DNSSEC désactivé,
+expiration 20/12/2027, mêmes contacts (technique Jean). **Zone absente
+du compte** (404). Messagerie OVH : 0 boîte, 1 redirection (`postmaster@`).
 
 ### Lot référencement du 11/12/2026 — en production, vérifié en ligne
 
