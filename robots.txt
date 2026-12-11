@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jugla-combustibles.fr/sitemap.xml

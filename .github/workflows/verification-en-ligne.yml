@@ -53,7 +53,12 @@ jobs:
         run: |
           for u in https://jugla.vercel.app/ https://jugla-locus-vercel.vercel.app/ https://jugla-git-main-locus-vercel.vercel.app/; do
             r=$(curl -s -o /dev/null -m 20 -w '%{http_code} %{redirect_url}' "$u"); echo "::notice::$u -> $r"
-            case "$r" in 200*) echo "::warning::$u est public : contenu dupliqué possible";; esac
+            xr=$(curl -s -o /dev/null -D - -m 20 "$u" | grep -i '^x-robots-tag' | tr -d '\r')
+            case "$r" in 200*) if echo "$xr" | grep -qi noindex; then echo "::notice::$u public mais $xr"; else echo "::warning::$u est public et indexable : contenu dupliqué"; fi;; esac
+          done
+          for p in "" fioul-domestique-livraison-gironde/ mention-legales/; do
+            c=$(curl -s -m 20 "https://jugla-combustibles.fr/$p" | grep -o '<link rel="canonical" href="[^"]*"')
+            echo "::notice::/$p canonique : $c"
           done
           for u in https://jugla-combustibles.fr/robots.txt https://jugla-combustibles.fr/sitemap.xml https://jugla-combustibles.fr/sitemap_index.xml; do
             echo "::notice::$u -> $(curl -s -o /dev/null -m 20 -w '%{http_code}' "$u")"

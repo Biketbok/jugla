@@ -50,3 +50,4 @@ jobs:
             CLAUDE.md
             README.md
             .nojekyll
+            vercel.json

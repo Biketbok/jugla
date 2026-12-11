@@ -76,9 +76,27 @@ Ce fichier porte l'état du projet. Il se met à jour au fil des décisions.
   (RDAP). À vérifier dans l'espace client, puis récupérer comme medoc.
 - Zones DNS des deux domaines absentes du compte : contact technique à
   récupérer avant l'étape 2.
-- Référencement (écarts relevés le 11/12/2026, voir ci-dessous) :
-  `robots.txt` et `sitemap.xml`, canoniques absolues, `noindex` sur la
-  préproduction Vercel, Search Console et changement d'adresse.
+- Référencement : lot technique prêt sur `claude/project-thread-rhii9u`
+  (PR #1), **en attente de l'accord de Jean pour `main`**. À vérifier en
+  ligne après fusion (workflow). Reste ensuite : Search Console et
+  changement d'adresse medoc → `.fr`, dès que Jean a accès à la Search
+  Console du client (pas encore le 11/12/2026).
+
+### Lot référencement du 11/12/2026 (branche, pas encore en production)
+
+Décision de Jean du 11/12/2026 : lancer le référencement technique ; la
+Search Console attend son accès à celle du client.
+- `robots.txt` (tout autorisé + adresse du sitemap) et `sitemap.xml`
+  (8 pages, `lastmod` = `og:updated_time` de chaque page).
+- Canonique absolue sur les 8 pages (`https://jugla-combustibles.fr/<page>/`),
+  `og:url`, `og:image`, `twitter:image` et données structurées
+  (JSON-LD Rank Math) passées en adresses absolues.
+- `vercel.json` : en-tête `X-Robots-Tag: noindex, nofollow` sur tout le
+  projet Vercel (préproduction), exclu du dépôt FTP : sans effet sur OVH.
+  Choix noindex plutôt que protection par connexion : à confirmer par
+  Jean.
+- Vérification en ligne : affiche l'en-tête `X-Robots-Tag` de Vercel et
+  les canoniques servies.
 
 ### Audit du 11/12/2026 (lecture seule) — écarts avant l'étape 2
 
