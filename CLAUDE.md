@@ -15,16 +15,22 @@ Ce fichier porte l'état du projet. Il se met à jour au fil des décisions.
   page par page.
 - Repo : `Biketbok/jugla` (privé), branche `main` = production.
 
-## État au 10/12/2026 (étape 1 faite — site en production)
+## État au 11/12/2026 (étape 1 et référencement technique faits — site en production)
 
 ### Fait
 
 - Copie statique fidèle, liens rendus relatifs / racine (`/…`). Balises
   `<link>` mortes de WordPress retirées le 10/12/2026 (flux RSS,
   `wp-json`, oEmbed, `xmlrpc.php`) : 0 ressource interne en 404.
-- Vercel : projet `jugla`, équipe LOCUS VERCEL, https://jugla.vercel.app,
-  déploiement auto à chaque push. **Gardé comme préproduction**
-  (décision de Jean du 10/12/2026). Il ne porte jamais le domaine.
+- Vercel : projet `jugla` (équipe LOCUS VERCEL) **à supprimer** —
+  décision de Jean du 11/12/2026, qui remplace celle du 10/12
+  (préproduction). Suppression faite par Jean dans le tableau de bord ;
+  à vérifier : `jugla.vercel.app` ne sert plus le site (workflow).
+  Vérifié avant : aucune variable d'environnement, aucun domaine
+  personnalisé, code entièrement sur GitHub, site servi par OVH. Le
+  `vercel.json` (noindex) est retiré avec lui. Plus de préproduction :
+  le contrôle passe par l'essai à blanc FTP sur `claude/**` et la
+  vérification en ligne après chaque déploiement.
 - **Site principal en ligne sur `https://jugla-combustibles.fr`** depuis
   le 10/12/2026 (hébergement `juglacf.cluster129.hosting.ovh.net`,
   dossier `www/`). Vérifié en ligne : 8 pages sur 8 en 200, `http://`
@@ -76,13 +82,10 @@ Ce fichier porte l'état du projet. Il se met à jour au fil des décisions.
   (RDAP). À vérifier dans l'espace client, puis récupérer comme medoc.
 - Zones DNS des deux domaines absentes du compte : contact technique à
   récupérer avant l'étape 2.
-- Référencement : lot technique prêt sur `claude/project-thread-rhii9u`
-  (PR #1), **en attente de l'accord de Jean pour `main`**. À vérifier en
-  ligne après fusion (workflow). Reste ensuite : Search Console et
-  changement d'adresse medoc → `.fr`, dès que Jean a accès à la Search
-  Console du client (pas encore le 11/12/2026).
+- Search Console et changement d'adresse medoc → `.fr`, dès que Jean a
+  accès à la Search Console du client (pas encore le 11/12/2026).
 
-### Lot référencement du 11/12/2026 (branche, pas encore en production)
+### Lot référencement du 11/12/2026 — en production, vérifié en ligne
 
 Décision de Jean du 11/12/2026 : lancer le référencement technique ; la
 Search Console attend son accès à celle du client.
@@ -91,12 +94,10 @@ Search Console attend son accès à celle du client.
 - Canonique absolue sur les 8 pages (`https://jugla-combustibles.fr/<page>/`),
   `og:url`, `og:image`, `twitter:image` et données structurées
   (JSON-LD Rank Math) passées en adresses absolues.
-- `vercel.json` : en-tête `X-Robots-Tag: noindex, nofollow` sur tout le
-  projet Vercel (préproduction), exclu du dépôt FTP : sans effet sur OVH.
-  Choix noindex plutôt que protection par connexion : à confirmer par
-  Jean.
-- Vérification en ligne : affiche l'en-tête `X-Robots-Tag` de Vercel et
-  les canoniques servies.
+- Vérification en ligne du 11/12/2026 après fusion (exécution
+  https://github.com/Biketbok/jugla/actions/runs/48760448440 ) :
+  `robots.txt` et `sitemap.xml` en 200, canoniques absolues servies,
+  8 pages sur 8 en 200, 105 ressources, 0 hors 200.
 
 ### Audit du 11/12/2026 (lecture seule) — écarts avant l'étape 2
 
@@ -109,12 +110,9 @@ https://github.com/Biketbok/jugla/actions/runs/48758763008 ).
   16) ; 8 pages sur 8 en 200, 105 ressources, 0 hors 200.
 - **SSL** : Let's Encrypt valide sur les 4 noms. Échéances 10/03/2027
   (`.fr`, `www`) et 09/03/2027 (medoc, `www`), renouvellement auto OVH.
-- **Vercel** : gardé en préproduction (décision du 10/12). Aucun domaine
-  personnalisé. Mais **`https://jugla.vercel.app/` est public (200)** :
-  copie intégrale du site, indexable. Les autres alias passent par la
-  connexion Vercel (302). À neutraliser par un en-tête
-  `X-Robots-Tag: noindex` propre à Vercel (`vercel.json`, ignoré par
-  OVH) ou par une protection de tout le projet.
+- **Vercel** : `https://jugla.vercel.app/` était public (200), copie
+  intégrale indexable. Neutralisé le jour même (noindex), puis projet
+  supprimé sur décision de Jean.
 - **Sitemap / robots** : absents (`/robots.txt`, `/sitemap.xml` en 404).
 - **Canoniques** : les 8 pages portent `<link rel="canonical"
   href="index.html">` (relatif, hérité de la copie) au lieu de l'adresse
@@ -203,8 +201,7 @@ ci-dessous valent désormais pour `jugla-combustibles.fr` (hébergement
    l'hébergement, redirection `www` → racine (ou l'inverse, au choix
    de l'ancien site), certificat SSL Let's Encrypt actif, HTTPS forcé.
 5. Vérification : les 8 pages, images, liens, en HTTPS, sans 404.
-6. Vercel : projet `jugla` gardé comme préproduction, ou supprimé
-   (décision de Jean). Il ne porte jamais le domaine.
+6. Vercel : projet `jugla` supprimé (décision de Jean du 11/12/2026). Il ne porte jamais le domaine.
 
 ### Étape 2 — E-mails sur Google Workspace
 
