@@ -22,10 +22,10 @@ Ce fichier porte l'état du projet. Il se met à jour au fil des décisions.
 - Copie statique fidèle, liens rendus relatifs / racine (`/…`). Balises
   `<link>` mortes de WordPress retirées le 10/12/2026 (flux RSS,
   `wp-json`, oEmbed, `xmlrpc.php`) : 0 ressource interne en 404.
-- Vercel : projet `jugla` (équipe LOCUS VERCEL) **à supprimer** —
-  décision de Jean du 11/12/2026, qui remplace celle du 10/12
-  (préproduction). Suppression faite par Jean dans le tableau de bord ;
-  à vérifier : `jugla.vercel.app` ne sert plus le site (workflow).
+- Vercel : projet `jugla` (équipe LOCUS VERCEL) **supprimé** par Jean le
+  11/12/2026 (décision qui remplace celle du 10/12, préproduction).
+  Vérifié : projet absent de l'équipe, `https://jugla.vercel.app/` en
+  404 (exécution https://github.com/Biketbok/jugla/actions/runs/48761042260 ).
   Vérifié avant : aucune variable d'environnement, aucun domaine
   personnalisé, code entièrement sur GitHub, site servi par OVH. Le
   `vercel.json` (noindex) est retiré avec lui. Plus de préproduction :
