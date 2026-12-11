@@ -21,16 +21,48 @@ jobs:
       - uses: actions/checkout@v4
       - name: Site principal
         run: python3 -I .github/scripts/verifier-site.py https://jugla-combustibles.fr
-      - name: Redirections
+      - name: Redirections (http/https × racine/www × deux domaines)
         if: always()
         run: |
           echec=0
           v(){ r=$(curl -s -o /dev/null -m 20 -w '%{http_code} %{redirect_url}' "$1"); if [ "$r" = "$2" ]; then echo "::notice::OK $1 -> $r"; else echo "::error::$1 -> $r (attendu : $2)"; echec=1; fi; }
-          v http://jugla-combustibles.fr/fioul-domestique-livraison-gironde/ "301 https://jugla-combustibles.fr/fioul-domestique-livraison-gironde/"
-          v https://www.jugla-combustibles.fr/mention-legales/ "301 https://jugla-combustibles.fr/mention-legales/"
-          v https://jugla-combustibles-medoc.fr/fioul-domestique-livraison-gironde/ "301 https://jugla-combustibles.fr/fioul-domestique-livraison-gironde/"
-          v http://www.jugla-combustibles-medoc.fr/ "301 https://jugla-combustibles.fr/"
+          P=fioul-domestique-livraison-gironde/
+          for h in jugla-combustibles.fr www.jugla-combustibles.fr jugla-combustibles-medoc.fr www.jugla-combustibles-medoc.fr; do
+            for s in http https; do
+              [ "$s://$h" = "https://jugla-combustibles.fr" ] && continue
+              v "$s://$h/" "301 https://jugla-combustibles.fr/"
+              v "$s://$h/$P" "301 https://jugla-combustibles.fr/$P"
+            done
+          done
+          v https://jugla-combustibles.fr/ "200 "
           exit $echec
+      - name: Certificats SSL (chaîne valide, émetteur, échéance)
+        if: always()
+        run: |
+          echec=0
+          for h in jugla-combustibles.fr www.jugla-combustibles.fr jugla-combustibles-medoc.fr www.jugla-combustibles-medoc.fr; do
+            if ! curl -sS -o /dev/null -m 20 "https://$h/"; then echo "::error::$h : certificat refusé par curl"; echec=1; continue; fi
+            c=$(echo | openssl s_client -servername "$h" -connect "$h:443" 2>/dev/null | openssl x509 -noout -enddate -issuer -ext subjectAltName 2>/dev/null | tr '\n' ' ')
+            fin=$(echo | openssl s_client -servername "$h" -connect "$h:443" 2>/dev/null | openssl x509 -noout -enddate | cut -d= -f2)
+            jours=$(( ( $(date -d "$fin" +%s) - $(date +%s) ) / 86400 ))
+            if [ "$jours" -lt 15 ]; then echo "::error::$h : certificat expire dans $jours j ($c)"; echec=1; else echo "::notice::OK $h : $jours j restants | $c"; fi
+          done
+          exit $echec
+      - name: Préproduction Vercel non publique, robots et sitemap
+        if: always()
+        run: |
+          for u in https://jugla.vercel.app/ https://jugla-locus-vercel.vercel.app/ https://jugla-git-main-locus-vercel.vercel.app/; do
+            r=$(curl -s -o /dev/null -m 20 -w '%{http_code} %{redirect_url}' "$u"); echo "::notice::$u -> $r"
+            xr=$(curl -s -o /dev/null -D - -m 20 "$u" | grep -i '^x-robots-tag' | tr -d '\r')
+            case "$r" in 200*) if echo "$xr" | grep -qi noindex; then echo "::notice::$u public mais $xr"; else echo "::warning::$u est public et indexable : contenu dupliqué"; fi;; esac
+          done
+          for p in "" fioul-domestique-livraison-gironde/ mention-legales/; do
+            c=$(curl -s -m 20 "https://jugla-combustibles.fr/$p" | grep -o '<link rel="canonical" href="[^"]*"')
+            echo "::notice::/$p canonique : $c"
+          done
+          for u in https://jugla-combustibles.fr/robots.txt https://jugla-combustibles.fr/sitemap.xml https://jugla-combustibles.fr/sitemap_index.xml; do
+            echo "::notice::$u -> $(curl -s -o /dev/null -m 20 -w '%{http_code}' "$u")"
+          done
       - name: Échéance des domaines (RDAP AFNIC)
         if: always()
         run: |
