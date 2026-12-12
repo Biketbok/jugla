@@ -122,8 +122,15 @@ Workspace client en « domaine avec alias d'utilisateur » :
 - Domaine validé dans Google par Jean (12/12/2026) : MX « Terminé » ;
   SPF en « Attention » parce que Google suggère `~all` (on garde `-all`).
 - DKIM Google 2048 bits publiée : TXT `google._domainkey` (id 5455475628). Une première clé collée par erreur était celle de sarajugla.com, remplacée par la bonne (`…AzqvQNydG7…`) le 12/12/2026.
-- Restent : « Démarrer l'authentification » (Jean), contrôle d'un envoi
-  réel, puis DMARC `reject` et retrait des enregistrements OVH.
+- DKIM active côté Google (Jean, 12/12/2026, clé de la console = clé
+  publiée). « Envoyer en tant que » `contact@jugla-combustibles.fr`
+  ajouté à `contact@sarajugla.com`.
+- **Envoi réel vérifié** (mail de 10:16 vers une boîte Gmail externe) :
+  `dkim=pass d=jugla-combustibles.fr s=google`, `spf=pass` (enveloppe
+  `sarajugla.com`, non alignée, normal pour un alias), `dmarc=pass`
+  par la DKIM.
+- Restent : test de réception sur `contact@jugla-combustibles.fr`, puis
+  DMARC `reject` et retrait des enregistrements de messagerie OVH.
 
 ### Incident DKIM `sarajugla.com` — 12/12/2026, résolu
 
