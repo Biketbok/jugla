@@ -228,9 +228,11 @@ ci-dessous valent désormais pour `jugla-combustibles.fr` (hébergement
 ### Étape 2 — E-mails sur Google Workspace
 
 1. Inventaire des boîtes OVH existantes et de leur usage réel.
-2. Ajout du domaine dans le Google Workspace retenu (celui du client
-   ou celui de Jean — à trancher), vérification TXT, création des
-   boîtes et alias.
+2. Ajout de `jugla-combustibles.fr` comme **domaine d'alias** dans le
+   Google Workspace du client, administré par `contact@sarajugla.com`
+   (décision de Jean du 12/12/2026), vérification TXT. Chaque
+   utilisateur reçoit l'adresse `@jugla-combustibles.fr` ;
+   `contact@jugla-combustibles.fr` arrive dans `contact@sarajugla.com`.
 3. Migration des messages existants (outil de migration Google) avant
    la bascule des MX.
 4. Bascule MX vers Google, SPF `v=spf1 include:_spf.google.com -all`,
@@ -243,10 +245,17 @@ ci-dessous valent désormais pour `jugla-combustibles.fr` (hébergement
 1. Recenser les champs du formulaire Divi de
    `/contactez-jugla-combustibles-energie/`.
 2. Envoi par un script PHP sur l'hébergement OVH (`/contact.php`), via
-   l'API Resend avec un domaine d'envoi vérifié pour Jugla
-   (sous-domaine dédié, enregistrements DKIM/SPF Resend), ou à défaut
-   via SMTP Google Workspace. Clé hors du repo (fichier de config
-   déposé sur l'hébergement, ignoré par Git).
+   **l'API Gmail du Workspace client** (décision de Jean du 12/12/2026,
+   Resend écarté) : expéditeur `contact@jugla-combustibles.fr`, alias
+   « Envoyer en tant que » de `contact@sarajugla.com`. Authentification
+   recommandée : client OAuth d'une app Google Cloud « interne », jeton
+   d'actualisation de `contact@sarajugla.com`, portée `gmail.send`
+   seule (pas de délégation au niveau du domaine : sa clé permettrait
+   d'écrire au nom de tout le Workspace). Jeton hors du repo (fichier
+   de config déposé sur l'hébergement, ignoré par Git). Le jeton saute
+   si le mot de passe de la boîte change : prévoir la détection.
+   Prérequis à éprouver d'abord : l'hébergement gratuit autorise-t-il
+   les appels HTTPS sortants depuis PHP.
 3. Anti-spam : champ piège + limitation par IP. Reply-To = visiteur.
 4. Remplacer l'envoi Divi par un script JS qui poste vers
    `/contact.php` avec les mêmes messages succès / erreur.
