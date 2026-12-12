@@ -15,7 +15,7 @@ Ce fichier porte l'état du projet. Il se met à jour au fil des décisions.
   page par page.
 - Repo : `Biketbok/jugla` (privé), branche `main` = production.
 
-## État au 12/12/2026 (étape 1 et référencement faits — étape 2 en cours : MX Google posés — étape 3 : formulaire prêt, en attente de mise en production)
+## État au 12/12/2026 (étape 1 et référencement faits — étape 2 en cours : MX Google posés — étape 3 faite : formulaire en production, vérifié)
 
 ### Fait
 
@@ -325,7 +325,7 @@ ci-dessous valent désormais pour `jugla-combustibles.fr` (hébergement
    `/contact.php` avec les mêmes messages succès / erreur.
 5. Essai réel de bout en bout, mail reçu dans la boîte Google du client.
 
-**Réalisé le 12/12/2026 (branche `claude/project-thread-nxh687`)** —
+**Fait le 12/12/2026.** **Réalisé le 12/12/2026 (branche `claude/project-thread-nxh687`)** —
 demande de Jean : les messages partent de `contact@jugla-combustibles.fr`
 et arrivent sur `contact@jugla-combustibles.fr`.
 - Champs Divi recensés : nom et prénom, e-mail, combustible (Bois,
@@ -383,12 +383,14 @@ et arrivent sur `contact@jugla-combustibles.fr`.
 - API Gmail activée par Jean (12/12/2026, 10:34). PR #5 en production.
   **Essai réel en ligne réussi** à 10:35 (`essai-formulaire.yml`) :
   `contact.php` → Gmail 200, `{"ok":true}`.
-- À faire après correction : confirmer la réception, mail reçu sur
-  `contact@jugla-combustibles.fr` (vérifier qu'il arrive en boîte de
-  réception et pas seulement dans « Envoyés », l'expéditeur étant la
-  même boîte). **Puis Jean régénère le jeton d'actualisation** (passé
-  en clair dans une conversation le 12/12/2026) et remplace le secret
-  `GMAIL_REFRESH_TOKEN` ; un push sur `main` redéploie la config.
+- **Réception confirmée par Jean** (12/12/2026, 11:13) : les messages
+  du formulaire arrivent en boîte de réception de
+  `contact@jugla-combustibles.fr`. **Étape 3 terminée.**
+- Reste : **Jean régénère le jeton d'actualisation** (passé en clair
+  dans une conversation le 12/12/2026) et remplace le secret
+  `GMAIL_REFRESH_TOKEN` ; ensuite un push sur `main` (ou une relance du
+  déploiement) réécrit `formulaire/config.php`, puis essai réel par
+  `essai-formulaire.yml` (push de ce fichier sur une branche `claude/**`).
 
 ### Étape 4 — Clôture
 
