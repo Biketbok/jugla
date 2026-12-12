@@ -1,4 +1,4 @@
-# Surveillance du formulaire de contact (jugla-combustibles.fr/contact.php).
+# Surveillance du formulaire de contact (jugla-combustibles.fr/contact.php). Relance 12-12 0930.
 # Chaque jour : 1) le jeton Gmail s'échange encore (sinon le formulaire tombe en
 # silence : mot de passe changé, jeton révoqué, app supprimée) ; 2) aucun échec
 # n'a été consigné par contact.php dans formulaire/erreurs.log (hors www, juglacf).
