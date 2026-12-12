@@ -239,10 +239,15 @@ ci-dessous valent désormais pour `jugla-combustibles.fr` (hébergement
    clé DKIM Google propre au domaine (`google._domainkey`),
    DMARC `p=quarantine` puis `reject` après contrôle.
 5. Désactivation de la messagerie OVH une fois la bascule vérifiée.
-6. **Medoc sans messagerie** (Jean, 12/12/2026 : aucune adresse
-   `@jugla-combustibles-medoc.fr` en usage). Verrouillage en domaine de
-   redirection : aucun MX, `v=spf1 -all`, DMARC `p=reject; sp=reject`.
-   Bloqué tant que sa zone n'est pas dans le compte de Jean.
+6. **Medoc en second domaine d'alias** (décision de Jean du 12/12/2026 :
+   aucune adresse medoc utilisée à l'envoi, mais des documents pub la
+   citent, donc elle doit recevoir). MX Google, SPF
+   `v=spf1 include:_spf.google.com -all`, DMARC ; aucun envoi depuis
+   medoc. **Bloqué** : la zone medoc est servie par OVH
+   (`dns17`/`ns17`, SOA série 2096807361, MX et SPF OVH, relevé public
+   du 12/12/2026 par le workflow de vérification) mais appartient à un
+   autre compte OVH ; elle est absente de celui de Jean (404), alors que
+   le domaine y est. Ne jamais créer une zone de remplacement.
 
 ### Étape 3 — Formulaire de contact
 
