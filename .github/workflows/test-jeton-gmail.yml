@@ -1,4 +1,4 @@
-# Contrôle du jeton Gmail (formulaire), relancé le 12-12-2026 à 0905 UTC.
+# Contrôle du jeton Gmail (formulaire), relancé le 12-12-2026 à 0910 UTC.
 # contre un jeton d'accès et affiche seulement le résultat et la portée.
 # N'envoie aucun mail, n'affiche aucun secret.
 name: Test jeton Gmail
