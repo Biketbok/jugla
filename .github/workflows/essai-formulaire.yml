@@ -1,0 +1,29 @@
+# Essai réel ponctuel du formulaire en ligne : un vrai message part vers
+# contact@jugla-combustibles.fr. Lancé à la main ou par un push de ce fichier.
+name: Essai formulaire
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: [".github/workflows/essai-formulaire.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  essai:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Envoi d'un message d'essai
+        run: |
+          t=$(( $(date +%s%3N) - 6000 ))
+          r=$(curl -s -m 30 -w ' %{http_code}' -X POST https://jugla-combustibles.fr/contact.php \
+            --form-string "nom=Essai automatique (Claude)" \
+            --form-string "email=contact@jugla-combustibles.fr" \
+            --form-string "combustible=Bois" \
+            --form-string "telephone=06 37 44 78 03" \
+            --form-string "message=Message d'essai du formulaire du site, envoyé le $(TZ=Europe/Paris date '+%d/%m/%Y à %H:%M'). Vous pouvez le supprimer." \
+            --form-string "site_web=" --form-string "t=$t")
+          echo "réponse : $r"
+          case "$r" in *'"ok":true'*' 200') echo "::notice::Formulaire en ligne : envoi accepté par Gmail ($r)";; *) echo "::error::échec : $r"; exit 1;; esac
