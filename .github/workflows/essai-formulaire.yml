@@ -1,4 +1,4 @@
-# Essai réel ponctuel du formulaire en ligne (relance 12-12 0936) : un vrai message part vers
+# Essai réel ponctuel du formulaire en ligne (relance 12-12 1045, après nouveau jeton) : un vrai message part vers
 # contact@jugla-combustibles.fr. Lancé à la main ou par un push de ce fichier.
 name: Essai formulaire
 
@@ -15,6 +15,20 @@ jobs:
   essai:
     runs-on: ubuntu-latest
     steps:
+      # Vide le cache du jeton d'accès (formulaire/jeton.json, hors www) pour que
+      # l'essai échange le jeton d'actualisation de la configuration déployée.
+      - name: Cache du jeton d'accès vidé
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          U: ${{ secrets.FTP_USERNAME }}
+          P: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          case "$U" in juglacf*) ;; *) echo "::error::FTP_USERNAME n'est pas le compte juglacf"; exit 1 ;; esac
+          h=$(printf '%s' "$FTP_SERVER" | tr -d '[:space:]' | sed -E 's#^[a-zA-Z]+://##; s#^.*@##; s#/.*$##; s#:[0-9]+$##')
+          n=$(mktemp); printf 'machine %s login %s password %s\n' "$h" "$U" "$P" > "$n"
+          curl -sS --netrc-file "$n" "ftp://$h/formulaire/" -Q "DELE formulaire/jeton.json" --list-only || true
+          curl -sS --fail --netrc-file "$n" "ftp://$h/formulaire/" --list-only | grep -q '^jeton.json$' && { echo "::error::cache encore présent"; exit 1; } || echo "::notice::cache du jeton vidé"
+          rm -f "$n"
       - name: Envoi d'un message d'essai
         run: |
           t=$(( $(date +%s%3N) - 6000 ))
