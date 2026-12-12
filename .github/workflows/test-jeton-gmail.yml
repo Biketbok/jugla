@@ -22,7 +22,14 @@ jobs:
           CSEC: ${{ secrets.GMAIL_CLIENT_SECRET }}
           RT: ${{ secrets.GMAIL_REFRESH_TOKEN }}
         run: |
-          for v in CID CSEC RT; do [ -n "${!v}" ] || { echo "::error::secret $v vide ou absent"; exit 1; }; done
+          for v in CID CSEC RT; do
+            raw="${!v}"; t=$(printf '%s' "$raw" | tr -d '[:space:]')
+            [ -n "$t" ] || { echo "::error::secret $v vide ou absent"; exit 1; }
+            [ "$t" = "$raw" ] && echo "$v : aucun espace parasite" || echo "::warning::$v contenait des espaces ou retours à la ligne"
+            printf -v "$v" '%s' "$t"
+          done
+          case "$CID" in *.apps.googleusercontent.com) echo "GMAIL_CLIENT_ID : forme d'ID client OAuth correcte";; *) echo "::error::GMAIL_CLIENT_ID n'a pas la forme d'un ID client OAuth";; esac
+          case "$CSEC" in GOCSPX-*) echo "GMAIL_CLIENT_SECRET : forme de secret client correcte";; *) echo "::warning::GMAIL_CLIENT_SECRET n'a pas la forme habituelle d'un secret client";; esac
           r=$(curl -s https://oauth2.googleapis.com/token \
             --data-urlencode "client_id=$CID" --data-urlencode "client_secret=$CSEC" \
             --data-urlencode "refresh_token=$RT" --data-urlencode grant_type=refresh_token)
