@@ -15,7 +15,7 @@ Ce fichier porte l'état du projet. Il se met à jour au fil des décisions.
   page par page.
 - Repo : `Biketbok/jugla` (privé), branche `main` = production.
 
-## État au 11/12/2026 (étape 1 et référencement faits — étape 2 : relevé fait, en attente des choix de Jean)
+## État au 12/12/2026 (étape 1 et référencement faits — étape 2 en cours : MX Google posés)
 
 ### Fait
 
@@ -106,6 +106,21 @@ automatique, expiration 10/12/2028. Contacts : technique `lj16335-ovh`
 **Domaine `jugla-combustibles-medoc.fr`** : état `ok`, DNSSEC désactivé,
 expiration 20/12/2027, mêmes contacts (technique Jean). **Zone absente
 du compte** (404). Messagerie OVH : 0 boîte, 1 redirection (`postmaster@`).
+
+### Bascule mail `jugla-combustibles.fr` — 12/12/2026 (écrit par l'API OVH)
+
+Sur accord de Jean (12/12/2026), après ajout du domaine dans le
+Workspace client en « domaine avec alias d'utilisateur » :
+- TXT racine `google-site-verification=LcJe5FoZ…Vi74` (id 5455473907).
+- MX OVH `mx1/mx2/mx3` supprimés ; MX `1 smtp.google.com.` (id 5455473908).
+- SPF (id 5454993763) : `v=spf1 include:mx.ovh.com -all` →
+  `v=spf1 include:_spf.google.com -all`.
+- DMARC `_dmarc` (id 5455473911) : `v=DMARC1; p=quarantine;
+  sp=quarantine; adkim=r; aspf=r` (palier transitoire, sans rua).
+- Conservés jusqu'à la bascule vérifiée : SRV et CNAME de messagerie
+  OVH, CNAME DKIM OVH `ovhmo-selector-1/2`.
+- Restent : valider le domaine et activer Gmail (Jean, console),
+  générer et publier la DKIM Google, puis DMARC `reject`.
 
 ### Lot référencement du 11/12/2026 — en production, vérifié en ligne
 
