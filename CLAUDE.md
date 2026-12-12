@@ -111,7 +111,7 @@ du compte** (404). Messagerie OVH : 0 boîte, 1 redirection (`postmaster@`).
 
 Sur accord de Jean (12/12/2026), après ajout du domaine dans le
 Workspace client en « domaine avec alias d'utilisateur » :
-- TXT racine `google-site-verification=LcJe5FoZ…Vi74` (id 5455473907).
+- TXT racine de vérification Google : le premier (`LcJe5FoZ…`, domaine mal orthographié côté Google) est retiré ; le bon jeton `QndegbzA…cnBY` est posé avec ses variantes l/I et 0/O (ids 5455475393 à 5455475396, capture ambiguë) : retirer les trois inutiles après validation.
 - MX OVH `mx1/mx2/mx3` supprimés ; MX `1 smtp.google.com.` (id 5455473908).
 - SPF (id 5454993763) : `v=spf1 include:mx.ovh.com -all` →
   `v=spf1 include:_spf.google.com -all`.
