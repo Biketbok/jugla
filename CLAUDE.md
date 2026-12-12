@@ -15,7 +15,7 @@ Ce fichier porte l'état du projet. Il se met à jour au fil des décisions.
   page par page.
 - Repo : `Biketbok/jugla` (privé), branche `main` = production.
 
-## État au 12/12/2026 (étape 1 et référencement faits — étape 2 en cours : MX Google posés)
+## État au 12/12/2026 (étape 1 et référencement faits — étape 2 : `.fr` basculé sur Google, medoc bloqué)
 
 ### Fait
 
@@ -129,8 +129,17 @@ Workspace client en « domaine avec alias d'utilisateur » :
   `dkim=pass d=jugla-combustibles.fr s=google`, `spf=pass` (enveloppe
   `sarajugla.com`, non alignée, normal pour un alias), `dmarc=pass`
   par la DKIM.
-- Restent : test de réception sur `contact@jugla-combustibles.fr`, puis
-  DMARC `reject` et retrait des enregistrements de messagerie OVH.
+- **Réception vérifiée** sur `contact@jugla-combustibles.fr` (Jean,
+  12/12/2026), arrivée dans `contact@sarajugla.com`.
+- **Bascule finalisée** (accord de Jean, 12/12/2026, écrit par l'API) :
+  DMARC (id 5455473911) → `v=DMARC1; p=reject; sp=reject; adkim=r;
+  aspf=r`. Supprimés : SRV `_imaps`, `_submission`, `_autodiscover`,
+  CNAME `mail`, `smtp`, `pop3`, `imap`, `autoconfig`, `autodiscover`,
+  CNAME DKIM OVH `ovhmo-selector-1/2`. Zone : 17 enregistrements.
+- Reste dans la zone à nettoyer plus tard : les 3 variantes inutiles du
+  TXT de vérification Google (une seule est la bonne).
+- Messagerie OVH du `.fr` : plus aucun MX ne la sert ; la redirection
+  `postmaster@` y reste inerte.
 
 ### Incident DKIM `sarajugla.com` — 12/12/2026, résolu
 
