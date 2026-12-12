@@ -278,8 +278,18 @@ ci-dessous valent désormais pour `jugla-combustibles.fr` (hébergement
    d'écrire au nom de tout le Workspace). Jeton hors du repo (fichier
    de config déposé sur l'hébergement, ignoré par Git). Le jeton saute
    si le mot de passe de la boîte change : prévoir la détection.
-   Prérequis à éprouver d'abord : l'hébergement gratuit autorise-t-il
-   les appels HTTPS sortants depuis PHP.
+   **Prérequis vérifié le 12/12/2026** (accord de Jean, fichier PHP
+   temporaire au nom aléatoire déposé dans `juglacf` `www/`, appelé puis
+   supprimé, exécution
+   https://github.com/Biketbok/jugla/actions/runs/48952181089 ) :
+   PHP 8.4.28, curl et openssl présents, appels HTTPS sortants vers
+   `oauth2.googleapis.com` (400 attendu) et `gmail.googleapis.com`
+   (404) aboutis. Le workflow de test est retiré.
+   Fait côté Google (Jean, 12/12/2026) : projet Cloud
+   `jugla-formulaire`, API Gmail, app interne « Formulaire Jugla »,
+   client OAuth Web (redirection OAuth Playground). Secrets GitHub
+   `GMAIL_CLIENT_ID`, `GMAIL_CLIENT_SECRET`, puis `GMAIL_REFRESH_TOKEN`
+   (portée `gmail.send`).
 3. Anti-spam : champ piège + limitation par IP. Reply-To = visiteur.
 4. Remplacer l'envoi Divi par un script JS qui poste vers
    `/contact.php` avec les mêmes messages succès / erreur.
