@@ -307,6 +307,11 @@ ci-dessous valent désormais pour `jugla-combustibles.fr` (hébergement
    client OAuth Web (redirection OAuth Playground). Secrets GitHub
    `GMAIL_CLIENT_ID`, `GMAIL_CLIENT_SECRET`, puis `GMAIL_REFRESH_TOKEN`
    (portée `gmail.send`).
+   **Jeton vérifié le 12/12/2026** par `.github/workflows/test-jeton-gmail.yml`
+   (échange du jeton d'actualisation, aucun envoi, rien d'affiché) :
+   accès obtenu, portée `gmail.send` seule (exécution
+   https://github.com/Biketbok/jugla/actions/runs/48956404563 ).
+   Secret client attendu en `GOCSPX-…` : le contrôle le vérifie.
 3. Anti-spam : champ piège + limitation par IP. Reply-To = visiteur.
 4. Remplacer l'envoi Divi par un script JS qui poste vers
    `/contact.php` avec les mêmes messages succès / erreur.
