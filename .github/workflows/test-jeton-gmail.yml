@@ -1,0 +1,32 @@
+# Contrôle du jeton Gmail (formulaire) : échange le jeton d'actualisation
+# contre un jeton d'accès et affiche seulement le résultat et la portée.
+# N'envoie aucun mail, n'affiche aucun secret.
+name: Test jeton Gmail
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: [".github/workflows/test-jeton-gmail.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  jeton:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Échange du jeton
+        env:
+          CID: ${{ secrets.GMAIL_CLIENT_ID }}
+          CSEC: ${{ secrets.GMAIL_CLIENT_SECRET }}
+          RT: ${{ secrets.GMAIL_REFRESH_TOKEN }}
+        run: |
+          for v in CID CSEC RT; do [ -n "${!v}" ] || { echo "::error::secret $v vide ou absent"; exit 1; }; done
+          r=$(curl -s https://oauth2.googleapis.com/token \
+            --data-urlencode "client_id=$CID" --data-urlencode "client_secret=$CSEC" \
+            --data-urlencode "refresh_token=$RT" --data-urlencode grant_type=refresh_token)
+          at=$(echo "$r" | jq -r '.access_token // empty')
+          if [ -z "$at" ]; then echo "::error::échec : $(echo "$r" | jq -c '{error,error_description}')"; exit 1; fi
+          echo "::add-mask::$at"
+          echo "jeton d'accès obtenu ; portée : $(echo "$r" | jq -r .scope) ; durée : $(echo "$r" | jq -r .expires_in) s"
