@@ -15,7 +15,7 @@ Ce fichier porte l'état du projet. Il se met à jour au fil des décisions.
   page par page.
 - Repo : `Biketbok/jugla` (privé), branche `main` = production.
 
-## État au 12/12/2026 (étape 1 et référencement faits — étape 2 en cours : MX Google posés)
+## État au 12/12/2026 (étape 1 et référencement faits — étape 2 en cours : MX Google posés — étape 3 : formulaire prêt, en attente de mise en production)
 
 ### Fait
 
@@ -231,7 +231,8 @@ contact technique avant l'étape 2 (MX).
 
 ### Non fonctionnel dans la copie statique
 
-- Formulaire de contact (postait vers `/wp-admin/admin-ajax.php`).
+- Formulaire de contact (postait vers `/wp-admin/admin-ajax.php`) :
+  remplacé à l'étape 3 par `/contact.php`.
 - Anti-bot Shield, API WordPress (`wp-json`), préférences du bandeau
   cookies Complianz côté serveur.
 
@@ -323,6 +324,53 @@ ci-dessous valent désormais pour `jugla-combustibles.fr` (hébergement
 4. Remplacer l'envoi Divi par un script JS qui poste vers
    `/contact.php` avec les mêmes messages succès / erreur.
 5. Essai réel de bout en bout, mail reçu dans la boîte Google du client.
+
+**Réalisé le 12/12/2026 (branche `claude/project-thread-nxh687`)** —
+demande de Jean : les messages partent de `contact@jugla-combustibles.fr`
+et arrivent sur `contact@jugla-combustibles.fr`.
+- Champs Divi recensés : nom et prénom, e-mail, combustible (Bois,
+  Fioul, Gazole), téléphone, message — tous obligatoires.
+- `contact.php` (racine de `www/`) : validation, envoi par l'API Gmail
+  (`users/me/messages/send`, jeton d'accès mis en cache ~55 min dans
+  `formulaire/jeton.json`). From « Site Jugla Combustibles »
+  `<contact@jugla-combustibles.fr>`, To `contact@jugla-combustibles.fr`,
+  Reply-To = visiteur (en-têtes nettoyés, adresse validée). Objet
+  « Demande site — <combustible> — <nom> ». Réponse JSON.
+- Anti-spam : champ piège `site_web` hors écran, délai minimal de 3 s
+  depuis le chargement de la page (horodatage posé par le JS ; sans JS
+  = robot), 5 envois par IP et par heure (empreinte SHA-256 de l'IP dans
+  `formulaire/limites/`). Un robot reçoit un faux succès.
+- Échec technique (config absente, jeton refusé, Gmail en erreur) : le
+  visiteur voit « appelez-nous au 06 37 44 78 03 », et une ligne sans
+  donnée personnelle part dans `formulaire/erreurs.log`.
+- `formulaire-contact.js` (chargé par la seule page contact) : écoute
+  `submit` en phase de capture, ce qui court-circuite le gestionnaire
+  Divi ; mêmes messages et même mise en forme que Divi.
+- **Secrets** : le déploiement (`deploiement-ovh.yml`, sur `main`) écrit
+  `formulaire/config.php` à partir des secrets `GMAIL_*`, dans
+  `juglacf` **hors de `www/`** (jamais servi), après contrôle que le login
+  FTP est bien `juglacf`. Sur `claude/**` : fichier généré et contrôlé,
+  non envoyé. `formulaire/` et `config.php` sont dans `.gitignore`.
+- **Alerte** : `surveillance-formulaire.yml`, chaque jour à 06:17 UTC —
+  échange du jeton Gmail, présence de `formulaire/config.php`, et lecture
+  de `formulaire/erreurs.log` (rouge s'il y a un échec en 26 h). Une
+  exécution rouge déclenche le mail d'échec de GitHub à Jean (auteur
+  des exécutions : `Biketbok`). L'échange quotidien garde aussi le jeton
+  actif (un jeton inutilisé six mois expire).
+- `verification-en-ligne.yml` contrôle en plus : `contact.php` exécuté
+  (GET → 405 JSON), script présent sur la page contact, `config.php`
+  jamais servi.
+- Éprouvé en local (PHP 8.3, faux serveur Google) : envoi, MIME et
+  en-têtes encodés, champ piège, e-mail invalide, échec du jeton →
+  journal + message avec le téléphone ; dans Chromium : champs vides
+  signalés à la manière de Divi, envoi, formulaire remplacé par le
+  message de succès.
+- À faire après mise en production : essai réel en ligne, mail reçu sur
+  `contact@jugla-combustibles.fr` (vérifier qu'il arrive en boîte de
+  réception et pas seulement dans « Envoyés », l'expéditeur étant la
+  même boîte). **Puis Jean régénère le jeton d'actualisation** (passé
+  en clair dans une conversation le 12/12/2026) et remplace le secret
+  `GMAIL_REFRESH_TOKEN` ; un push sur `main` redéploie la config.
 
 ### Étape 4 — Clôture
 

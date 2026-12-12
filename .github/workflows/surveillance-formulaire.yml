@@ -1,0 +1,68 @@
+# Surveillance du formulaire de contact (jugla-combustibles.fr/contact.php).
+# Chaque jour : 1) le jeton Gmail s'échange encore (sinon le formulaire tombe en
+# silence : mot de passe changé, jeton révoqué, app supprimée) ; 2) aucun échec
+# n'a été consigné par contact.php dans formulaire/erreurs.log (hors www, juglacf).
+# Un échec rend l'exécution rouge : GitHub envoie alors un mail à Jean.
+# N'envoie aucun mail de test, n'affiche aucun secret.
+name: Surveillance formulaire
+
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: [".github/workflows/surveillance-formulaire.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  surveillance:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Jeton Gmail
+        env:
+          CID: ${{ secrets.GMAIL_CLIENT_ID }}
+          CSEC: ${{ secrets.GMAIL_CLIENT_SECRET }}
+          RT: ${{ secrets.GMAIL_REFRESH_TOKEN }}
+        run: |
+          r=$(curl -s https://oauth2.googleapis.com/token \
+            --data-urlencode "client_id=$(printf '%s' "$CID" | tr -d '[:space:]')" \
+            --data-urlencode "client_secret=$(printf '%s' "$CSEC" | tr -d '[:space:]')" \
+            --data-urlencode "refresh_token=$(printf '%s' "$RT" | tr -d '[:space:]')" \
+            --data-urlencode grant_type=refresh_token)
+          at=$(echo "$r" | jq -r '.access_token // empty')
+          if [ -z "$at" ]; then
+            echo "::error::Formulaire Jugla HORS SERVICE : le jeton Gmail ne s'échange plus ($(echo "$r" | jq -c '{error,error_description}')). Régénérer GMAIL_REFRESH_TOKEN (OAuth Playground, portée gmail.send, compte contact@sarajugla.com), puis relancer le déploiement."
+            exit 1
+          fi
+          echo "::add-mask::$at"
+          echo "::notice::jeton Gmail valide ; portée : $(echo "$r" | jq -r .scope)"
+
+      - name: Échecs consignés par contact.php (24 dernières heures)
+        if: always()
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          U: ${{ secrets.FTP_USERNAME }}
+          P: ${{ secrets.FTP_PASSWORD }}
+        run: |
+          case "$U" in juglacf*) ;; *) echo "::error::FTP_USERNAME n'est pas le compte juglacf"; exit 1 ;; esac
+          h=$(printf '%s' "$FTP_SERVER" | tr -d '[:space:]' | sed -E 's#^[a-zA-Z]+://##; s#^.*@##; s#/.*$##; s#:[0-9]+$##')
+          n=$(mktemp); printf 'machine %s login %s password %s\n' "$h" "$U" "$P" > "$n"
+          if ! curl -sS --fail --netrc-file "$n" "ftp://$h/formulaire/" --list-only > liste.txt; then
+            echo "::warning::dossier formulaire/ absent sur juglacf (formulaire pas encore déployé ?)"; exit 0
+          fi
+          grep -qx 'config.php' liste.txt || { echo "::error::formulaire/config.php absent : le formulaire ne peut pas envoyer"; exit 1; }
+          if ! grep -qx 'erreurs.log' liste.txt; then echo "::notice::aucun échec consigné depuis la mise en service"; exit 0; fi
+          curl -sS --fail --netrc-file "$n" "ftp://$h/formulaire/erreurs.log" -o erreurs.log
+          rm -f "$n"
+          depuis=$(date -u -d '-26 hours' +%Y-%m-%dT%H:%M:%S)
+          recents=$(awk -v d="$depuis" '$1 >= d' erreurs.log)
+          echo "échecs au total : $(wc -l < erreurs.log)"
+          if [ -n "$recents" ]; then
+            echo "$recents" | tail -20
+            echo "::error::Formulaire Jugla : $(echo "$recents" | wc -l) envoi(s) échoué(s) en 26 h (voir le journal ci-dessus). Les visiteurs ont vu le numéro de téléphone à la place."
+            exit 1
+          fi
+          echo "::notice::aucun échec dans les 26 dernières heures"

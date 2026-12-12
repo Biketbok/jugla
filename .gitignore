@@ -1,0 +1,3 @@
+# Fichiers serveur du formulaire (secrets, journal, limites) : hors du repo.
+formulaire/
+config.php

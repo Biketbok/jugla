@@ -88,3 +88,15 @@ jobs:
           echo "-- NS sarajugla.com"; dig +short NS sarajugla.com @1.1.1.1 || true
           ns=$(dig +short NS sarajugla.com @1.1.1.1 | head -1)
           echo "-- google._domainkey.sarajugla.com chez $ns"; dig +short TXT google._domainkey.sarajugla.com @"$ns" | tr -d '" \n'; echo
+      - name: Formulaire de contact (sans envoi)
+        if: always()
+        run: |
+          echec=0
+          r=$(curl -s -m 20 -w ' %{http_code}' https://jugla-combustibles.fr/contact.php)
+          case "$r" in *'"ok":false'*' 405') echo "::notice::contact.php répond (GET refusé en 405, PHP exécuté)";; *) echo "::error::contact.php : réponse inattendue : $r"; echec=1;; esac
+          c=$(curl -s -o /dev/null -m 20 -w '%{http_code}' https://jugla-combustibles.fr/formulaire-contact.js); [ "$c" = 200 ] && echo "::notice::formulaire-contact.js 200" || { echo "::error::formulaire-contact.js -> $c"; echec=1; }
+          curl -s -m 20 https://jugla-combustibles.fr/contactez-jugla-combustibles-energie/ | grep -q 'formulaire-contact.js' && echo "::notice::page contact : script du formulaire présent" || { echo "::error::page contact sans formulaire-contact.js"; echec=1; }
+          for u in formulaire/config.php ../formulaire/config.php config.php; do
+            c=$(curl -s -o /dev/null -m 20 -w '%{http_code}' "https://jugla-combustibles.fr/$u"); case "$c" in 200) echo "::error::/$u servi en 200 !"; echec=1;; *) echo "::notice::/$u -> $c (non servi)";; esac
+          done
+          exit $echec
