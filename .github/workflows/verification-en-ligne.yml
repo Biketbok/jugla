@@ -82,3 +82,9 @@ jobs:
             echo "-- google._domainkey"; dig +short TXT "google._domainkey.$d" @dns17.ovh.net || true
             echo "-- DNSSEC (DS au registre)"; dig +short DS "$d" @d.nic.fr || true
           done
+      - name: DKIM du domaine principal du Workspace client (relevé, sans échec)
+        if: always()
+        run: |
+          echo "-- NS sarajugla.com"; dig +short NS sarajugla.com @1.1.1.1 || true
+          ns=$(dig +short NS sarajugla.com @1.1.1.1 | head -1)
+          echo "-- google._domainkey.sarajugla.com chez $ns"; dig +short TXT google._domainkey.sarajugla.com @"$ns" | tr -d '" \n'; echo

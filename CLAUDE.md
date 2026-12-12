@@ -121,7 +121,7 @@ Workspace client en « domaine avec alias d'utilisateur » :
   OVH, CNAME DKIM OVH `ovhmo-selector-1/2`.
 - Domaine validé dans Google par Jean (12/12/2026) : MX « Terminé » ;
   SPF en « Attention » parce que Google suggère `~all` (on garde `-all`).
-- DKIM Google 2048 bits publiée : TXT `google._domainkey` (id 5455475628).
+- DKIM Google 2048 bits publiée : TXT `google._domainkey` (id 5455475628). Une première clé collée par erreur était celle de sarajugla.com, remplacée par la bonne (`…AzqvQNydG7…`) le 12/12/2026.
 - Restent : « Démarrer l'authentification » (Jean), contrôle d'un envoi
   réel, puis DMARC `reject` et retrait des enregistrements OVH.
 
