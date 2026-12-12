@@ -67,3 +67,18 @@ jobs:
           for d in jugla-combustibles.fr jugla-combustibles-medoc.fr; do
             curl -s -m 20 "https://rdap.nic.fr/domain/$d" | python3 -c "import sys,json;d=json.load(sys.stdin);ev={e['eventAction']:e['eventDate'][:10] for e in d.get('events',[])};reg=[e.get('handle') for e in d.get('entities',[]) if 'registrar' in (e.get('roles') or [])];print('::notice::$d : expiration',ev.get('expiration'),'| registrar',reg)" || echo "::warning::RDAP illisible pour $d"
           done
+      - name: DNS public et messagerie (relevé, sans échec)
+        if: always()
+        run: |
+          sudo apt-get install -y -qq dnsutils >/dev/null 2>&1 || true
+          for d in jugla-combustibles.fr jugla-combustibles-medoc.fr; do
+            echo "===== $d"
+            echo "-- NS délégués (registre .fr)"; dig +short NS "$d" @d.nic.fr || true
+            for ns in dns17.ovh.net ns17.ovh.net; do
+              echo "-- SOA chez $ns"; dig +short SOA "$d" @"$ns" || true
+            done
+            for t in MX TXT; do echo "-- $t"; dig +short "$t" "$d" @dns17.ovh.net || true; done
+            echo "-- _dmarc"; dig +short TXT "_dmarc.$d" @dns17.ovh.net || true
+            echo "-- google._domainkey"; dig +short TXT "google._domainkey.$d" @dns17.ovh.net || true
+            echo "-- DNSSEC (DS au registre)"; dig +short DS "$d" @d.nic.fr || true
+          done
