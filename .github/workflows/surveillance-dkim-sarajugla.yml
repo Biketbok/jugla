@@ -1,0 +1,29 @@
+# Surveillance ponctuelle (12/12/2026) : attend que la nouvelle clé DKIM de
+# sarajugla.com (…AwydHUiF…) soit publiée sur ses serveurs DNS. Lecture seule.
+name: Surveillance DKIM sarajugla
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["claude/**"]
+    paths: [".github/workflows/surveillance-dkim-sarajugla.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  attente:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - run: |
+          for i in $(seq 1 80); do
+            v=$(dig +short TXT google._domainkey.sarajugla.com @ns100.ovh.net | tr -d '" \n')
+            case "$v" in
+              *AwydHUiF*) echo "::notice::NOUVELLE CLE PUBLIEE $(date -u +%H:%M:%S)"; exit 0;;
+              *AxdAAhan5n*) echo "$(date -u +%H:%M:%S) ancienne clé";;
+              *) echo "$(date -u +%H:%M:%S) autre : ${v:0:60}";;
+            esac
+            sleep 30
+          done
+          echo "::error::nouvelle clé toujours absente après 40 min"; exit 1
