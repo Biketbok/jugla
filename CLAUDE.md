@@ -380,7 +380,10 @@ et arrivent sur `contact@jugla-combustibles.fr`.
   translucide, gris foncé au focus, sur photo). Correctif : champs sur
   fond sombre, texte blanc aussi au focus (`<style id="jugla-formulaire">`
   de la page contact) ; champ piège sans libellé visible au copier-coller.
-- À faire après correction : essai réel en ligne, mail reçu sur
+- API Gmail activée par Jean (12/12/2026, 10:34). PR #5 en production.
+  **Essai réel en ligne réussi** à 10:35 (`essai-formulaire.yml`) :
+  `contact.php` → Gmail 200, `{"ok":true}`.
+- À faire après correction : confirmer la réception, mail reçu sur
   `contact@jugla-combustibles.fr` (vérifier qu'il arrive en boîte de
   réception et pas seulement dans « Envoyés », l'expéditeur étant la
   même boîte). **Puis Jean régénère le jeton d'actualisation** (passé
