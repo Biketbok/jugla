@@ -50,3 +50,33 @@ jobs:
             CLAUDE.md
             README.md
             .nojekyll
+
+      # Secrets du formulaire de contact : écrits dans formulaire/config.php, HORS de www/
+      # (non servi par le web), à partir des secrets GitHub. Sur claude/** : fichier
+      # généré et contrôlé, rien n'est envoyé.
+      - name: Configuration du formulaire (hors du dossier public)
+        env:
+          U: ${{ secrets.FTP_USERNAME }}
+          P: ${{ secrets.FTP_PASSWORD }}
+          GMAIL_CLIENT_ID: ${{ secrets.GMAIL_CLIENT_ID }}
+          GMAIL_CLIENT_SECRET: ${{ secrets.GMAIL_CLIENT_SECRET }}
+          GMAIL_REFRESH_TOKEN: ${{ secrets.GMAIL_REFRESH_TOKEN }}
+        run: |
+          case "$U" in juglacf*) ;; *) echo "::error::FTP_USERNAME n'est pas le compte juglacf (site principal) : rien n'est écrit"; exit 1 ;; esac
+          umask 077
+          f=$(mktemp)
+          php -r '
+            $c = [];
+            foreach (["client_id" => "GMAIL_CLIENT_ID", "client_secret" => "GMAIL_CLIENT_SECRET", "refresh_token" => "GMAIL_REFRESH_TOKEN"] as $k => $v) {
+              $c[$k] = preg_replace("/\s+/", "", (string) getenv($v));
+              if ($c[$k] === "") { fwrite(STDERR, "secret $v vide\n"); exit(1); }
+            }
+            echo "<?php\n// Écrit par le déploiement GitHub (deploiement-ovh.yml). Ne pas modifier ici.\nreturn " . var_export($c, true) . ";\n";
+          ' > "$f"
+          php -l "$f" >/dev/null && php -r '$c = include $argv[1]; exit(count(array_filter($c)) === 3 ? 0 : 1);' "$f"
+          echo "configuration générée et valide (3 valeurs)"
+          if [ "$GITHUB_REF" != "refs/heads/main" ]; then echo "essai à blanc : configuration non envoyée"; rm -f "$f"; exit 0; fi
+          n=$(mktemp); printf 'machine %s login %s password %s\n' "$FTP_HOST" "$U" "$P" > "$n"
+          curl -sS --fail --netrc-file "$n" --ftp-create-dirs -T "$f" "ftp://$FTP_HOST/formulaire/config.php"
+          curl -sS --fail --netrc-file "$n" "ftp://$FTP_HOST/formulaire/" --list-only | grep -qx 'config.php' && echo "::notice::formulaire/config.php déposé sur juglacf (hors www)"
+          rm -f "$f" "$n"

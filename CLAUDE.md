@@ -15,7 +15,7 @@ Ce fichier porte l'état du projet. Il se met à jour au fil des décisions.
   page par page.
 - Repo : `Biketbok/jugla` (privé), branche `main` = production.
 
-## État au 11/12/2026 (étape 1 et référencement technique faits — site en production)
+## État au 12/12/2026 (étape 1 et référencement faits — étape 2 en cours : MX Google posés — étape 3 : formulaire prêt, en attente de mise en production)
 
 ### Fait
 
@@ -73,17 +73,78 @@ Ce fichier porte l'état du projet. Il se met à jour au fil des décisions.
 
 - Optionnel : renommer les noms d'affichage OVH des hébergements
   (`juglacf` « JUGLA - SITE PRINCIPAL », `juglacz` « JUGLA - REDIRECTION »).
-- Jean est contact technique des deux hébergements (`juglacz`,
-  `juglacf`), dit-il le 10/12/2026. **Mais le service « domaine »
-  `jugla-combustibles.fr` reste invisible depuis son compte**
-  (`/domain/jugla-combustibles.fr` en 404, alors que
-  `/domain/jugla-combustibles-medoc.fr` répond) : renouvellement et
-  contacts du domaine principal hors de sa main. Expiration 10/12/2028
-  (RDAP). À vérifier dans l'espace client, puis récupérer comme medoc.
-- Zones DNS des deux domaines absentes du compte : contact technique à
-  récupérer avant l'étape 2.
+- **Domaine `jugla-combustibles.fr` et sa zone DNS désormais dans le
+  compte de Jean** (relevé du 11/12/2026, voir plus bas). Reste la
+  **zone de medoc**, toujours absente (`/domain/zone/jugla-combustibles-medoc.fr`
+  en 404) alors que le domaine, lui, est visible.
 - Search Console et changement d'adresse medoc → `.fr`, dès que Jean a
   accès à la Search Console du client (pas encore le 11/12/2026).
+
+### Relevé avant l'étape 2 — 11/12/2026 (lecture seule, API OVH)
+
+**Domaine `jugla-combustibles.fr`** : visible dans le compte, état `ok`,
+offre gold, verrou de transfert actif, **DNSSEC activé**, renouvellement
+automatique, expiration 10/12/2028. Contacts : technique `lj16335-ovh`
+(Jean), admin et facturation `js276443-ovh` (ancien titulaire).
+**Zone DNS présente dans le compte** (24 enregistrements) :
+- NS `dns17` / `ns17.ovh.net` ; A racine et `www` `51.91.236.255`,
+  AAAA racine et `www` `2001:41d0:301::29` ; CNAME `ftp` → racine.
+- SPF (champ typé `SPF`) `v=spf1 include:mx.ovh.com -all`.
+- TXT racine `"1|www.jugla-combustibles.fr"`, TXT `www` `"3|welcome"`
+  (marqueurs OVH, pas du mail).
+- MX `1 mx1` / `5 mx2` / `100 mx3.mail.ovh.net`.
+- Messagerie OVH : SRV `_imaps._tcp` (993), `_submission._tcp` (465),
+  `_autodiscover._tcp` (443) ; CNAME `mail`, `smtp`, `pop3`, `imap` →
+  `ssl0.ovh.net`, `autoconfig`, `autodiscover` → `mailconfig.ovh.net`.
+- DKIM OVH activée : CNAME `ovhmo-selector-1._domainkey` et
+  `ovhmo-selector-2._domainkey` (sélecteur actif : 1).
+- **Aucun DMARC**, aucun enregistrement Google.
+
+**Messagerie OVH `jugla-combustibles.fr`** : 0 boîte, 1 redirection
+`postmaster@` → `contact@sarajugla.com`. Aucun message à migrer.
+
+**Domaine `jugla-combustibles-medoc.fr`** : état `ok`, DNSSEC désactivé,
+expiration 20/12/2027, mêmes contacts (technique Jean). **Zone absente
+du compte** (404). Messagerie OVH : 0 boîte, 1 redirection (`postmaster@`).
+
+### Bascule mail `jugla-combustibles.fr` — 12/12/2026 (écrit par l'API OVH)
+
+Sur accord de Jean (12/12/2026), après ajout du domaine dans le
+Workspace client en « domaine avec alias d'utilisateur » :
+- TXT racine de vérification Google : le premier (`LcJe5FoZ…`, domaine mal orthographié côté Google) est retiré ; le bon jeton `QndegbzA…cnBY` est posé avec ses variantes l/I et 0/O (ids 5455475393 à 5455475396, capture ambiguë) : retirer les trois inutiles après validation.
+- MX OVH `mx1/mx2/mx3` supprimés ; MX `1 smtp.google.com.` (id 5455473908).
+- SPF (id 5454993763) : `v=spf1 include:mx.ovh.com -all` →
+  `v=spf1 include:_spf.google.com -all`.
+- DMARC `_dmarc` (id 5455473911) : `v=DMARC1; p=quarantine;
+  sp=quarantine; adkim=r; aspf=r` (palier transitoire, sans rua).
+- Conservés jusqu'à la bascule vérifiée : SRV et CNAME de messagerie
+  OVH, CNAME DKIM OVH `ovhmo-selector-1/2`.
+- Domaine validé dans Google par Jean (12/12/2026) : MX « Terminé » ;
+  SPF en « Attention » parce que Google suggère `~all` (on garde `-all`).
+- DKIM Google 2048 bits publiée : TXT `google._domainkey` (id 5455475628). Une première clé collée par erreur était celle de sarajugla.com, remplacée par la bonne (`…AzqvQNydG7…`) le 12/12/2026.
+- DKIM active côté Google (Jean, 12/12/2026, clé de la console = clé
+  publiée). « Envoyer en tant que » `contact@jugla-combustibles.fr`
+  ajouté à `contact@sarajugla.com`.
+- **Envoi réel vérifié** (mail de 10:16 vers une boîte Gmail externe) :
+  `dkim=pass d=jugla-combustibles.fr s=google`, `spf=pass` (enveloppe
+  `sarajugla.com`, non alignée, normal pour un alias), `dmarc=pass`
+  par la DKIM.
+- Restent : test de réception sur `contact@jugla-combustibles.fr`, puis
+  DMARC `reject` et retrait des enregistrements de messagerie OVH.
+
+### Incident DKIM `sarajugla.com` — 12/12/2026, résolu
+
+En cherchant la clé du `.fr`, « Générer un nouvel enregistrement » a été
+cliqué pour `sarajugla.com` : Gmail a cessé de signer en `d=sarajugla.com`
+(mail de 09:51 signé `gappssmtp.com`, DMARC passé par le seul SPF).
+Correctif : nouvelle clé (`…AwydHUiF…`) publiée par Jean dans la zone de
+`sarajugla.com` (OVH `ns100`/`dns100`, **autre compte que celui de Jean**,
+hors de portée de l'API), vue en ligne à 08:57 UTC, puis « Lancer
+l'authentification ». Vérifié : mail de 09:59 `dkim=pass d=sarajugla.com
+s=google`, `spf=pass`, `dmarc=pass` (p=quarantine). Leçon : dans
+« Authentifier les e-mails », **vérifier le domaine sélectionné avant
+tout clic** ; générer une clé sur un domaine déjà authentifié coupe sa
+signature jusqu'à la publication de la nouvelle.
 
 ### Lot référencement du 11/12/2026 — en production, vérifié en ligne
 
@@ -170,7 +231,8 @@ contact technique avant l'étape 2 (MX).
 
 ### Non fonctionnel dans la copie statique
 
-- Formulaire de contact (postait vers `/wp-admin/admin-ajax.php`).
+- Formulaire de contact (postait vers `/wp-admin/admin-ajax.php`) :
+  remplacé à l'étape 3 par `/contact.php`.
 - Anti-bot Shield, API WordPress (`wp-json`), préférences du bandeau
   cookies Complianz côté serveur.
 
@@ -206,29 +268,109 @@ ci-dessous valent désormais pour `jugla-combustibles.fr` (hébergement
 ### Étape 2 — E-mails sur Google Workspace
 
 1. Inventaire des boîtes OVH existantes et de leur usage réel.
-2. Ajout du domaine dans le Google Workspace retenu (celui du client
-   ou celui de Jean — à trancher), vérification TXT, création des
-   boîtes et alias.
+2. Ajout de `jugla-combustibles.fr` comme **domaine d'alias** dans le
+   Google Workspace du client, administré par `contact@sarajugla.com`
+   (décision de Jean du 12/12/2026), vérification TXT. Chaque
+   utilisateur reçoit l'adresse `@jugla-combustibles.fr` ;
+   `contact@jugla-combustibles.fr` arrive dans `contact@sarajugla.com`.
 3. Migration des messages existants (outil de migration Google) avant
    la bascule des MX.
 4. Bascule MX vers Google, SPF `v=spf1 include:_spf.google.com -all`,
    clé DKIM Google propre au domaine (`google._domainkey`),
    DMARC `p=quarantine` puis `reject` après contrôle.
 5. Désactivation de la messagerie OVH une fois la bascule vérifiée.
+6. **Medoc en second domaine d'alias** (décision de Jean du 12/12/2026 :
+   aucune adresse medoc utilisée à l'envoi, mais des documents pub la
+   citent, donc elle doit recevoir). MX Google, SPF
+   `v=spf1 include:_spf.google.com -all`, DMARC ; aucun envoi depuis
+   medoc. **Bloqué** : la zone medoc est servie par OVH
+   (`dns17`/`ns17`, SOA série 2096807361, MX et SPF OVH, relevé public
+   du 12/12/2026 par le workflow de vérification) mais appartient à un
+   autre compte OVH ; elle est absente de celui de Jean (404), alors que
+   le domaine y est. Ne jamais créer une zone de remplacement.
 
 ### Étape 3 — Formulaire de contact
 
 1. Recenser les champs du formulaire Divi de
    `/contactez-jugla-combustibles-energie/`.
 2. Envoi par un script PHP sur l'hébergement OVH (`/contact.php`), via
-   l'API Resend avec un domaine d'envoi vérifié pour Jugla
-   (sous-domaine dédié, enregistrements DKIM/SPF Resend), ou à défaut
-   via SMTP Google Workspace. Clé hors du repo (fichier de config
-   déposé sur l'hébergement, ignoré par Git).
+   **l'API Gmail du Workspace client** (décision de Jean du 12/12/2026,
+   Resend écarté) : expéditeur `contact@jugla-combustibles.fr`, alias
+   « Envoyer en tant que » de `contact@sarajugla.com`. Authentification
+   recommandée : client OAuth d'une app Google Cloud « interne », jeton
+   d'actualisation de `contact@sarajugla.com`, portée `gmail.send`
+   seule (pas de délégation au niveau du domaine : sa clé permettrait
+   d'écrire au nom de tout le Workspace). Jeton hors du repo (fichier
+   de config déposé sur l'hébergement, ignoré par Git). Le jeton saute
+   si le mot de passe de la boîte change : prévoir la détection.
+   **Prérequis vérifié le 12/12/2026** (accord de Jean, fichier PHP
+   temporaire au nom aléatoire déposé dans `juglacf` `www/`, appelé puis
+   supprimé, exécution
+   https://github.com/Biketbok/jugla/actions/runs/48952181089 ) :
+   PHP 8.4.28, curl et openssl présents, appels HTTPS sortants vers
+   `oauth2.googleapis.com` (400 attendu) et `gmail.googleapis.com`
+   (404) aboutis. Le workflow de test est retiré.
+   Fait côté Google (Jean, 12/12/2026) : projet Cloud
+   `jugla-formulaire`, API Gmail, app interne « Formulaire Jugla »,
+   client OAuth Web (redirection OAuth Playground). Secrets GitHub
+   `GMAIL_CLIENT_ID`, `GMAIL_CLIENT_SECRET`, puis `GMAIL_REFRESH_TOKEN`
+   (portée `gmail.send`).
+   **Jeton vérifié le 12/12/2026** par `.github/workflows/test-jeton-gmail.yml`
+   (échange du jeton d'actualisation, aucun envoi, rien d'affiché) :
+   accès obtenu, portée `gmail.send` seule (exécution
+   https://github.com/Biketbok/jugla/actions/runs/48956404563 ).
+   Secret client attendu en `GOCSPX-…` : le contrôle le vérifie.
 3. Anti-spam : champ piège + limitation par IP. Reply-To = visiteur.
 4. Remplacer l'envoi Divi par un script JS qui poste vers
    `/contact.php` avec les mêmes messages succès / erreur.
 5. Essai réel de bout en bout, mail reçu dans la boîte Google du client.
+
+**Réalisé le 12/12/2026 (branche `claude/project-thread-nxh687`)** —
+demande de Jean : les messages partent de `contact@jugla-combustibles.fr`
+et arrivent sur `contact@jugla-combustibles.fr`.
+- Champs Divi recensés : nom et prénom, e-mail, combustible (Bois,
+  Fioul, Gazole), téléphone, message — tous obligatoires.
+- `contact.php` (racine de `www/`) : validation, envoi par l'API Gmail
+  (`users/me/messages/send`, jeton d'accès mis en cache ~55 min dans
+  `formulaire/jeton.json`). From « Site Jugla Combustibles »
+  `<contact@jugla-combustibles.fr>`, To `contact@jugla-combustibles.fr`,
+  Reply-To = visiteur (en-têtes nettoyés, adresse validée). Objet
+  « Demande site — <combustible> — <nom> ». Réponse JSON.
+- Anti-spam : champ piège `site_web` hors écran, délai minimal de 3 s
+  depuis le chargement de la page (horodatage posé par le JS ; sans JS
+  = robot), 5 envois par IP et par heure (empreinte SHA-256 de l'IP dans
+  `formulaire/limites/`). Un robot reçoit un faux succès.
+- Échec technique (config absente, jeton refusé, Gmail en erreur) : le
+  visiteur voit « appelez-nous au 06 37 44 78 03 », et une ligne sans
+  donnée personnelle part dans `formulaire/erreurs.log`.
+- `formulaire-contact.js` (chargé par la seule page contact) : écoute
+  `submit` en phase de capture, ce qui court-circuite le gestionnaire
+  Divi ; mêmes messages et même mise en forme que Divi.
+- **Secrets** : le déploiement (`deploiement-ovh.yml`, sur `main`) écrit
+  `formulaire/config.php` à partir des secrets `GMAIL_*`, dans
+  `juglacf` **hors de `www/`** (jamais servi), après contrôle que le login
+  FTP est bien `juglacf`. Sur `claude/**` : fichier généré et contrôlé,
+  non envoyé. `formulaire/` et `config.php` sont dans `.gitignore`.
+- **Alerte** : `surveillance-formulaire.yml`, chaque jour à 06:17 UTC —
+  échange du jeton Gmail, présence de `formulaire/config.php`, et lecture
+  de `formulaire/erreurs.log` (rouge s'il y a un échec en 26 h). Une
+  exécution rouge déclenche le mail d'échec de GitHub à Jean (auteur
+  des exécutions : `Biketbok`). L'échange quotidien garde aussi le jeton
+  actif (un jeton inutilisé six mois expire).
+- `verification-en-ligne.yml` contrôle en plus : `contact.php` exécuté
+  (GET → 405 JSON), script présent sur la page contact, `config.php`
+  jamais servi.
+- Éprouvé en local (PHP 8.3, faux serveur Google) : envoi, MIME et
+  en-têtes encodés, champ piège, e-mail invalide, échec du jeton →
+  journal + message avec le téléphone ; dans Chromium : champs vides
+  signalés à la manière de Divi, envoi, formulaire remplacé par le
+  message de succès.
+- À faire après mise en production : essai réel en ligne, mail reçu sur
+  `contact@jugla-combustibles.fr` (vérifier qu'il arrive en boîte de
+  réception et pas seulement dans « Envoyés », l'expéditeur étant la
+  même boîte). **Puis Jean régénère le jeton d'actualisation** (passé
+  en clair dans une conversation le 12/12/2026) et remplace le secret
+  `GMAIL_REFRESH_TOKEN` ; un push sur `main` redéploie la config.
 
 ### Étape 4 — Clôture
 

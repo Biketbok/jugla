@@ -67,3 +67,36 @@ jobs:
           for d in jugla-combustibles.fr jugla-combustibles-medoc.fr; do
             curl -s -m 20 "https://rdap.nic.fr/domain/$d" | python3 -c "import sys,json;d=json.load(sys.stdin);ev={e['eventAction']:e['eventDate'][:10] for e in d.get('events',[])};reg=[e.get('handle') for e in d.get('entities',[]) if 'registrar' in (e.get('roles') or [])];print('::notice::$d : expiration',ev.get('expiration'),'| registrar',reg)" || echo "::warning::RDAP illisible pour $d"
           done
+      - name: DNS public et messagerie (relevé, sans échec)
+        if: always()
+        run: |
+          sudo apt-get install -y -qq dnsutils >/dev/null 2>&1 || true
+          for d in jugla-combustibles.fr jugla-combustibles-medoc.fr; do
+            echo "===== $d"
+            echo "-- NS délégués (registre .fr)"; dig +short NS "$d" @d.nic.fr || true
+            for ns in dns17.ovh.net ns17.ovh.net; do
+              echo "-- SOA chez $ns"; dig +short SOA "$d" @"$ns" || true
+            done
+            for t in MX TXT; do echo "-- $t"; dig +short "$t" "$d" @dns17.ovh.net || true; done
+            echo "-- _dmarc"; dig +short TXT "_dmarc.$d" @dns17.ovh.net || true
+            echo "-- google._domainkey"; dig +short TXT "google._domainkey.$d" @dns17.ovh.net || true
+            echo "-- DNSSEC (DS au registre)"; dig +short DS "$d" @d.nic.fr || true
+          done
+      - name: DKIM du domaine principal du Workspace client (relevé, sans échec)
+        if: always()
+        run: |
+          echo "-- NS sarajugla.com"; dig +short NS sarajugla.com @1.1.1.1 || true
+          ns=$(dig +short NS sarajugla.com @1.1.1.1 | head -1)
+          echo "-- google._domainkey.sarajugla.com chez $ns"; dig +short TXT google._domainkey.sarajugla.com @"$ns" | tr -d '" \n'; echo
+      - name: Formulaire de contact (sans envoi)
+        if: always()
+        run: |
+          echec=0
+          r=$(curl -s -m 20 -w ' %{http_code}' https://jugla-combustibles.fr/contact.php)
+          case "$r" in *'"ok":false'*' 405') echo "::notice::contact.php répond (GET refusé en 405, PHP exécuté)";; *) echo "::error::contact.php : réponse inattendue : $r"; echec=1;; esac
+          c=$(curl -s -o /dev/null -m 20 -w '%{http_code}' https://jugla-combustibles.fr/formulaire-contact.js); [ "$c" = 200 ] && echo "::notice::formulaire-contact.js 200" || { echo "::error::formulaire-contact.js -> $c"; echec=1; }
+          curl -s -m 20 https://jugla-combustibles.fr/contactez-jugla-combustibles-energie/ | grep -q 'formulaire-contact.js' && echo "::notice::page contact : script du formulaire présent" || { echo "::error::page contact sans formulaire-contact.js"; echec=1; }
+          for u in formulaire/config.php ../formulaire/config.php config.php; do
+            c=$(curl -s -o /dev/null -m 20 -w '%{http_code}' "https://jugla-combustibles.fr/$u"); case "$c" in 200) echo "::error::/$u servi en 200 !"; echec=1;; *) echo "::notice::/$u -> $c (non servi)";; esac
+          done
+          exit $echec
