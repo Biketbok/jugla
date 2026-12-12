@@ -125,6 +125,20 @@ Workspace client en « domaine avec alias d'utilisateur » :
 - Restent : « Démarrer l'authentification » (Jean), contrôle d'un envoi
   réel, puis DMARC `reject` et retrait des enregistrements OVH.
 
+### Incident DKIM `sarajugla.com` — 12/12/2026, résolu
+
+En cherchant la clé du `.fr`, « Générer un nouvel enregistrement » a été
+cliqué pour `sarajugla.com` : Gmail a cessé de signer en `d=sarajugla.com`
+(mail de 09:51 signé `gappssmtp.com`, DMARC passé par le seul SPF).
+Correctif : nouvelle clé (`…AwydHUiF…`) publiée par Jean dans la zone de
+`sarajugla.com` (OVH `ns100`/`dns100`, **autre compte que celui de Jean**,
+hors de portée de l'API), vue en ligne à 08:57 UTC, puis « Lancer
+l'authentification ». Vérifié : mail de 09:59 `dkim=pass d=sarajugla.com
+s=google`, `spf=pass`, `dmarc=pass` (p=quarantine). Leçon : dans
+« Authentifier les e-mails », **vérifier le domaine sélectionné avant
+tout clic** ; générer une clé sur un domaine déjà authentifié coupe sa
+signature jusqu'à la publication de la nouvelle.
+
 ### Lot référencement du 11/12/2026 — en production, vérifié en ligne
 
 Décision de Jean du 11/12/2026 : lancer le référencement technique ; la
