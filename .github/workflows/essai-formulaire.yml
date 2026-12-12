@@ -1,4 +1,4 @@
-# Essai réel ponctuel du formulaire en ligne (relance 12-12 1045, après nouveau jeton) : un vrai message part vers
+# Essai réel ponctuel du formulaire en ligne (12-12 1047 : archivage des échecs résolus du 12/12, cause API Gmail non activée) : un vrai message part vers
 # contact@jugla-combustibles.fr. Lancé à la main ou par un push de ce fichier.
 name: Essai formulaire
 
@@ -26,7 +26,10 @@ jobs:
           case "$U" in juglacf*) ;; *) echo "::error::FTP_USERNAME n'est pas le compte juglacf"; exit 1 ;; esac
           h=$(printf '%s' "$FTP_SERVER" | tr -d '[:space:]' | sed -E 's#^[a-zA-Z]+://##; s#^.*@##; s#/.*$##; s#:[0-9]+$##')
           n=$(mktemp); printf 'machine %s login %s password %s\n' "$h" "$U" "$P" > "$n"
-          curl -sS --netrc-file "$n" "ftp://$h/formulaire/" -Q "DELE formulaire/jeton.json" --list-only || true
+          curl -sS --netrc-file "$n" "ftp://$h/formulaire/" -Q "DELE formulaire/jeton.json" --list-only >/dev/null 2>&1 || true
+          # Échecs du 12/12 (API Gmail non activée), résolus : archivés pour que la surveillance ne les recompte pas.
+          curl -sS --netrc-file "$n" "ftp://$h/formulaire/" -Q "RNFR formulaire/erreurs.log" -Q "RNTO formulaire/erreurs-resolus-20261212.log" --list-only >/dev/null 2>&1 || true
+          curl -sS --fail --netrc-file "$n" "ftp://$h/formulaire/" --list-only
           curl -sS --fail --netrc-file "$n" "ftp://$h/formulaire/" --list-only | grep -q '^jeton.json$' && { echo "::error::cache encore présent"; exit 1; } || echo "::notice::cache du jeton vidé"
           rm -f "$n"
       - name: Envoi d'un message d'essai
