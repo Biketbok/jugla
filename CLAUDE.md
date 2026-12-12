@@ -239,6 +239,10 @@ ci-dessous valent désormais pour `jugla-combustibles.fr` (hébergement
    clé DKIM Google propre au domaine (`google._domainkey`),
    DMARC `p=quarantine` puis `reject` après contrôle.
 5. Désactivation de la messagerie OVH une fois la bascule vérifiée.
+6. **Medoc sans messagerie** (Jean, 12/12/2026 : aucune adresse
+   `@jugla-combustibles-medoc.fr` en usage). Verrouillage en domaine de
+   redirection : aucun MX, `v=spf1 -all`, DMARC `p=reject; sp=reject`.
+   Bloqué tant que sa zone n'est pas dans le compte de Jean.
 
 ### Étape 3 — Formulaire de contact
 
