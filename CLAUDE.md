@@ -119,8 +119,11 @@ Workspace client en « domaine avec alias d'utilisateur » :
   sp=quarantine; adkim=r; aspf=r` (palier transitoire, sans rua).
 - Conservés jusqu'à la bascule vérifiée : SRV et CNAME de messagerie
   OVH, CNAME DKIM OVH `ovhmo-selector-1/2`.
-- Restent : valider le domaine et activer Gmail (Jean, console),
-  générer et publier la DKIM Google, puis DMARC `reject`.
+- Domaine validé dans Google par Jean (12/12/2026) : MX « Terminé » ;
+  SPF en « Attention » parce que Google suggère `~all` (on garde `-all`).
+- DKIM Google 2048 bits publiée : TXT `google._domainkey` (id 5455475628).
+- Restent : « Démarrer l'authentification » (Jean), contrôle d'un envoi
+  réel, puis DMARC `reject` et retrait des enregistrements OVH.
 
 ### Lot référencement du 11/12/2026 — en production, vérifié en ligne
 
