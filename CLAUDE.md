@@ -386,11 +386,15 @@ et arrivent sur `contact@jugla-combustibles.fr`.
 - **Réception confirmée par Jean** (12/12/2026, 11:13) : les messages
   du formulaire arrivent en boîte de réception de
   `contact@jugla-combustibles.fr`. **Étape 3 terminée.**
-- Reste : **Jean régénère le jeton d'actualisation** (passé en clair
-  dans une conversation le 12/12/2026) et remplace le secret
-  `GMAIL_REFRESH_TOKEN` ; ensuite un push sur `main` (ou une relance du
-  déploiement) réécrit `formulaire/config.php`, puis essai réel par
-  `essai-formulaire.yml` (push de ce fichier sur une branche `claude/**`).
+- **Jeton d'actualisation régénéré par Jean** (12/12/2026, 11:41) et
+  secret `GMAIL_REFRESH_TOKEN` remplacé ; configuration redéployée par le
+  déploiement de 11:42 (PR #6). Essai réel à 11:45, cache du jeton
+  d'accès vidé avant : Gmail 200. Surveillance verte (jeton valide,
+  portée `gmail.send`). L'ancien jeton n'a pas pu être testé (il n'est
+  connu d'aucune session) : sa révocation n'est pas vérifiée.
+- Journal des 3 échecs du 12/12 (API non activée), résolus, archivé en
+  `formulaire/erreurs-resolus-20261212.log` pour que la surveillance du
+  lendemain ne les recompte pas.
 
 ### Étape 4 — Clôture
 
