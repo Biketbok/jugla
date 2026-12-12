@@ -365,7 +365,22 @@ et arrivent sur `contact@jugla-combustibles.fr`.
   journal + message avec le téléphone ; dans Chromium : champs vides
   signalés à la manière de Divi, envoi, formulaire remplacé par le
   message de succès.
-- À faire après mise en production : essai réel en ligne, mail reçu sur
+- **Mis en production le 12/12/2026** (PR #4, accord de Jean). Vérifié
+  en ligne : `contact.php` exécuté, `formulaire/config.php` déposé hors
+  `www/` et non servi. **Mais premier essai réel en échec** (Jean à
+  10:29, essai automatique `essai-formulaire.yml`) : Gmail répond
+  `403 PERMISSION_DENIED — Gmail API has not been used in project
+  94212487209 before or it is disabled`. Le jeton s'échange (portée
+  `gmail.send`), mais l'API Gmail n'est pas activée dans le projet
+  Cloud qui porte le client OAuth. Correctif côté Google (Jean) :
+  activer l'API Gmail dans ce projet. Détecté par le journal
+  `formulaire/erreurs.log`, lu par la surveillance : la chaîne d'alerte
+  a fonctionné dès le premier échec.
+- Retour de Jean (10:29) : texte saisi illisible (blanc sur blanc
+  translucide, gris foncé au focus, sur photo). Correctif : champs sur
+  fond sombre, texte blanc aussi au focus (`<style id="jugla-formulaire">`
+  de la page contact) ; champ piège sans libellé visible au copier-coller.
+- À faire après correction : essai réel en ligne, mail reçu sur
   `contact@jugla-combustibles.fr` (vérifier qu'il arrive en boîte de
   réception et pas seulement dans « Envoyés », l'expéditeur étant la
   même boîte). **Puis Jean régénère le jeton d'actualisation** (passé
