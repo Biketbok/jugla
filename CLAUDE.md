@@ -15,7 +15,7 @@ Ce fichier porte l'état du projet. Il se met à jour au fil des décisions.
   page par page.
 - Repo : `Biketbok/jugla` (privé), branche `main` = production.
 
-## État au 12/12/2026 (étape 1 et référencement faits — étape 2 en cours : MX Google posés — étape 3 faite : formulaire en production, vérifié)
+## État au 14/12/2026 (étape 1 et référencement faits — étape 2 en cours : MX Google posés — étape 3 faite : formulaire en production, vérifié)
 
 ### Fait
 
@@ -68,6 +68,17 @@ Ce fichier porte l'état du projet. Il se met à jour au fil des décisions.
 - Leçon : `ftp.cluster129.hosting.ovh.net` sert tous les hébergements
   du cluster ; **seul le login FTP désigne l'hébergement**. Le premier
   déploiement, prévu sur medoc, est parti sur `juglacf` pour cette raison.
+
+- **Adresse mail de contact du site** (demande de Jean du 14/12/2026,
+  poussée directement sur `main` avec son accord, sans préproduction) :
+  `societe-ets-jugla@orange.fr` → `contact@jugla-combustibles.fr`
+  partout où elle était affichée — page contact (bloc « Email » et son
+  `mailto:`, réponse de la FAQ « Comment passer commande ») et en-tête
+  des CGV. Aucune autre occurrence (ni pied de page, ni JSON-LD).
+  Laissée telle quelle : l'adresse du webmaster de l'ancien site
+  (`comeo.digital@gmail.com`, mentions légales). `verifier-site.py`
+  échoue désormais si l'ancienne adresse est servie ou si la nouvelle
+  manque sur contact et CGV.
 
 ### Reste à faire
 
