@@ -39,10 +39,10 @@ bad={u:s for u,s in res.items() if s!=200}
 ok=sum(1 for p in pages if res[B+p]==200)
 print("::notice::%s : pages 200 = %d/%d, ressources testées = %d, hors 200 = %d"%(B,ok,len(pages),len(res),len(bad)))
 for u,s in sorted(bad.items())[:8]: print("::error::%s %s"%(s,u))
-# Adresse mail de contact (14/12/2026) : plus aucune ancienne adresse orange.fr.
+# Adresse mail de contact (14/12/2026) : plus aucune adresse orange.fr ni trace de Comeo Digital.
 MAIL="contact@jugla-combustibles.fr"
-vieux=[p for p,t in corps.items() if "societe-ets-jugla@orange.fr" in t]
-for p in vieux: print("::error::ancienne adresse orange.fr encore servie sur %s"%p)
-mail_ok=MAIL in corps["/contactez-jugla-combustibles-energie/"] and MAIL in corps["/conditions-generales-de-vente/"]
-print("::notice::adresse %s servie sur contact et CGV : %s ; pages avec l'ancienne adresse : %d"%(MAIL,"oui" if mail_ok else "NON",len(vieux)))
+vieux=[p for p,t in corps.items() if "societe-ets-jugla@orange.fr" in t or "comeo" in t.lower()]
+for p in vieux: print("::error::ancienne adresse (orange.fr ou Comeo Digital) encore servie sur %s"%p)
+mail_ok=all(MAIL in corps[p] for p in ["/contactez-jugla-combustibles-energie/","/conditions-generales-de-vente/","/mention-legales/"])
+print("::notice::adresse %s servie sur contact, CGV et mentions légales : %s ; pages avec l'ancienne adresse : %d"%(MAIL,"oui" if mail_ok else "NON",len(vieux)))
 sys.exit(1 if bad or vieux or not mail_ok else 0)

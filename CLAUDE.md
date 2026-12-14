@@ -75,10 +75,15 @@ Ce fichier porte l'état du projet. Il se met à jour au fil des décisions.
   partout où elle était affichée — page contact (bloc « Email » et son
   `mailto:`, réponse de la FAQ « Comment passer commande ») et en-tête
   des CGV. Aucune autre occurrence (ni pied de page, ni JSON-LD).
-  Laissée telle quelle : l'adresse du webmaster de l'ancien site
-  (`comeo.digital@gmail.com`, mentions légales). `verifier-site.py`
-  échoue désormais si l'ancienne adresse est servie ou si la nouvelle
-  manque sur contact et CGV.
+  Même jour, demande de Jean : **plus aucune trace de Comeo Digital**.
+  Seule occurrence, les mentions légales (« Propriété intellectuelle ») :
+  lien `comeodigital.com` retiré, adresse webmaster
+  `comeo.digital@gmail.com` remplacée par `contact@jugla-combustibles.fr`.
+  Conservés : le crédit `poulpemedia.fr` et l'auteur « POULPE » des
+  métadonnées (JSON-LD, `twitter:data1`). À signaler : la rubrique
+  « Hébergement » nomme encore O2Switch (l'hébergeur est OVH).
+  `verifier-site.py` échoue désormais si `orange.fr` ou « comeo » est
+  servi, ou si la nouvelle adresse manque sur contact, CGV et mentions.
 
 ### Reste à faire
 
