@@ -79,11 +79,19 @@ Ce fichier porte l'état du projet. Il se met à jour au fil des décisions.
   Seule occurrence, les mentions légales (« Propriété intellectuelle ») :
   lien `comeodigital.com` retiré, adresse webmaster
   `comeo.digital@gmail.com` remplacée par `contact@jugla-combustibles.fr`.
-  Conservés : le crédit `poulpemedia.fr` et l'auteur « POULPE » des
-  métadonnées (JSON-LD, `twitter:data1`). À signaler : la rubrique
-  « Hébergement » nomme encore O2Switch (l'hébergeur est OVH).
-  `verifier-site.py` échoue désormais si `orange.fr` ou « comeo » est
-  servi, ou si la nouvelle adresse manque sur contact, CGV et mentions.
+  Puis (« corrige tout », Jean, 14/12/2026) : **Poulpe Media retiré
+  aussi** — crédit des mentions légales remplacé par « Le site web est
+  édité par la Société des Établissements Jugla », nœud `Person` « POULPE »
+  (avec avatar Gravatar) supprimé du JSON-LD des 8 pages, `author` des
+  articles = `#organization`, méta `twitter:label1/data1` « Écrit par
+  POULPE » retirées de l'accueil. **Hébergeur corrigé** dans les mentions :
+  OVH SAS, 2 rue Kellermann, 59100 Roubaix (au lieu d'O2Switch) ; la
+  phrase fausse sur GA4 « hébergé chez 02switch » est remplacée par
+  « Google Analytics (GA4), service de Google ».
+  `verifier-site.py` échoue désormais si `orange.fr`, « comeo »,
+  « poulpe » ou « o2switch/02switch » est servi, si « OVH SAS » manque
+  aux mentions, ou si la nouvelle adresse manque sur contact, CGV et
+  mentions.
 
 ### Reste à faire
 

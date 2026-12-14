@@ -39,10 +39,12 @@ bad={u:s for u,s in res.items() if s!=200}
 ok=sum(1 for p in pages if res[B+p]==200)
 print("::notice::%s : pages 200 = %d/%d, ressources testées = %d, hors 200 = %d"%(B,ok,len(pages),len(res),len(bad)))
 for u,s in sorted(bad.items())[:8]: print("::error::%s %s"%(s,u))
-# Adresse mail de contact (14/12/2026) : plus aucune adresse orange.fr ni trace de Comeo Digital.
+# 14/12/2026 : plus aucune adresse orange.fr ni trace de Comeo Digital, Poulpe Media ou O2Switch ; hébergeur OVH dans les mentions.
 MAIL="contact@jugla-combustibles.fr"
-vieux=[p for p,t in corps.items() if "societe-ets-jugla@orange.fr" in t or "comeo" in t.lower()]
-for p in vieux: print("::error::ancienne adresse (orange.fr ou Comeo Digital) encore servie sur %s"%p)
+INTERDITS=["societe-ets-jugla@orange.fr","comeo","poulpe","o2switch","02switch"]
+vieux=[p for p,t in corps.items() if any(x in t.lower() for x in INTERDITS)]
+for p in vieux: print("::error::trace de l'ancien site (%s) encore servie sur %s"%(", ".join(x for x in INTERDITS if x in corps[p].lower()),p))
+if "OVH SAS" not in corps["/mention-legales/"]: vieux.append("hébergeur OVH absent des mentions légales"); print("::error::hébergeur OVH absent des mentions légales")
 mail_ok=all(MAIL in corps[p] for p in ["/contactez-jugla-combustibles-energie/","/conditions-generales-de-vente/","/mention-legales/"])
-print("::notice::adresse %s servie sur contact, CGV et mentions légales : %s ; pages avec l'ancienne adresse : %d"%(MAIL,"oui" if mail_ok else "NON",len(vieux)))
+print("::notice::adresse %s servie sur contact, CGV et mentions légales : %s ; pages avec une trace de l'ancien site : %d"%(MAIL,"oui" if mail_ok else "NON",len(vieux)))
 sys.exit(1 if bad or vieux or not mail_ok else 0)
