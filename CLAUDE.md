@@ -15,7 +15,7 @@ Ce fichier porte l'état du projet. Il se met à jour au fil des décisions.
   page par page.
 - Repo : `Biketbok/jugla` (privé), branche `main` = production.
 
-## État au 14/12/2026 (étape 1 et référencement faits — étape 2 en cours : MX Google posés — étape 3 faite : formulaire en production, vérifié)
+## État au 15/12/2026 (étape 1 et référencement faits — étape 2 terminée : `.fr` et medoc sur Google — étape 3 faite : formulaire en production, vérifié)
 
 ### Fait
 
@@ -97,10 +97,9 @@ Ce fichier porte l'état du projet. Il se met à jour au fil des décisions.
 
 - Optionnel : renommer les noms d'affichage OVH des hébergements
   (`juglacf` « JUGLA - SITE PRINCIPAL », `juglacz` « JUGLA - REDIRECTION »).
-- **Domaine `jugla-combustibles.fr` et sa zone DNS désormais dans le
-  compte de Jean** (relevé du 11/12/2026, voir plus bas). Reste la
-  **zone de medoc**, toujours absente (`/domain/zone/jugla-combustibles-medoc.fr`
-  en 404) alors que le domaine, lui, est visible.
+- Optionnel : retirer les 3 variantes inutiles du TXT Google du `.fr`.
+- Régénérer `GMAIL_REFRESH_TOKEN` (apparu sur une capture le
+  12/12/2026), formulaire en production.
 - Search Console et changement d'adresse medoc → `.fr`, dès que Jean a
   accès à la Search Console du client (pas encore le 11/12/2026).
 
@@ -153,8 +152,51 @@ Workspace client en « domaine avec alias d'utilisateur » :
   `dkim=pass d=jugla-combustibles.fr s=google`, `spf=pass` (enveloppe
   `sarajugla.com`, non alignée, normal pour un alias), `dmarc=pass`
   par la DKIM.
-- Restent : test de réception sur `contact@jugla-combustibles.fr`, puis
-  DMARC `reject` et retrait des enregistrements de messagerie OVH.
+- **Réception vérifiée** sur `contact@jugla-combustibles.fr` (Jean,
+  12/12/2026), arrivée dans `contact@sarajugla.com`.
+- **Bascule finalisée** (accord de Jean, 12/12/2026, écrit par l'API) :
+  DMARC (id 5455473911) → `v=DMARC1; p=reject; sp=reject; adkim=r;
+  aspf=r`. Supprimés : SRV `_imaps`, `_submission`, `_autodiscover`,
+  CNAME `mail`, `smtp`, `pop3`, `imap`, `autoconfig`, `autodiscover`,
+  CNAME DKIM OVH `ovhmo-selector-1/2`. Zone : 17 enregistrements.
+- Reste dans la zone à nettoyer plus tard : les 3 variantes inutiles du
+  TXT de vérification Google (une seule est la bonne).
+- Messagerie OVH du `.fr` : plus aucun MX ne la sert ; la redirection
+  `postmaster@` y reste inerte.
+
+### Relevé medoc avant écriture — 15/12/2026 (lecture seule, API OVH)
+
+**La zone `jugla-combustibles-medoc.fr` est désormais dans le compte de
+Jean** (API en 200, elle était en 404 le 12/12). 24 enregistrements :
+- NS `dns17`/`ns17` ; A racine et `www` `51.91.236.255`, AAAA racine et
+  `www` `2001:41d0:301::29` ; CNAME `ftp` → racine.
+- SPF (id 5452648544) `v=spf1 include:mx.ovh.com -all` ; TXT racine
+  `"1|www.jugla-combustibles-medoc.fr"`, TXT `www` `"3|welcome"`.
+- MX OVH (ids 5454728915 à 5454728917), SRV de messagerie
+  (5454728918 à 5454728920), CNAME de messagerie (5454728922 à
+  5454728929), DKIM OVH `ovhmo-selector-1/2` (5454729176, 5454729177).
+- Aucun TXT Google, aucun DMARC.
+Messagerie OVH medoc : 0 boîte, 1 redirection (`postmaster@`).
+
+### Bascule mail medoc — 15/12/2026 (écrit par l'API OVH, accord de Jean)
+
+- TXT de vérification Google `5N4eP0IP…` (id 5456193298), domaine validé
+  par Jean dans la console (second domaine d'alias).
+- MX OVH supprimés ; MX `1 smtp.google.com.` (id 5456195227).
+- SPF (id 5452648544) → `v=spf1 include:_spf.google.com -all`.
+- DMARC `_dmarc` (id 5456195229) `v=DMARC1; p=reject; sp=reject;
+  adkim=r; aspf=r` directement (décision de Jean : aucun envoi depuis medoc).
+- Supprimés : SRV de messagerie, CNAME `mail`, `smtp`, `pop3`, `imap`,
+  `autoconfig`, `autodiscover`, DKIM OVH `ovhmo-selector-1/2`.
+- DKIM Google publiée sur demande de Jean : TXT `google._domainkey`
+  (id 5456195976, clé `…AxZ4341U…`).
+- Vérifié en ligne chez `dns17`/`ns17` (15/12/2026) : MX, SPF, DMARC,
+  TXT Google et DKIM servis.
+- Déclaré par Jean le 15/12/2026 (non vérifié par Claude) : DKIM
+  lancée côté Google et réception sur `contact@jugla-combustibles-medoc.fr`
+  OK. Seule adresse medoc sur les supports : `contact@`.
+- **Étape 2 terminée le 15/12/2026.** Page Notion « Domaines et
+  messagerie » à jour.
 
 ### Incident DKIM `sarajugla.com` — 12/12/2026, résolu
 
@@ -312,6 +354,7 @@ ci-dessous valent désormais pour `jugla-combustibles.fr` (hébergement
    du 12/12/2026 par le workflow de vérification) mais appartient à un
    autre compte OVH ; elle est absente de celui de Jean (404), alors que
    le domaine y est. Ne jamais créer une zone de remplacement.
+   **Débloqué le 15/12/2026** : zone visible dans le compte de Jean ; bascule faite le même jour (voir plus haut).
 
 ### Étape 3 — Formulaire de contact
 
