@@ -141,6 +141,20 @@ Workspace client en « domaine avec alias d'utilisateur » :
 - Messagerie OVH du `.fr` : plus aucun MX ne la sert ; la redirection
   `postmaster@` y reste inerte.
 
+### Relevé medoc avant écriture — 15/12/2026 (lecture seule, API OVH)
+
+**La zone `jugla-combustibles-medoc.fr` est désormais dans le compte de
+Jean** (API en 200, elle était en 404 le 12/12). 24 enregistrements :
+- NS `dns17`/`ns17` ; A racine et `www` `51.91.236.255`, AAAA racine et
+  `www` `2001:41d0:301::29` ; CNAME `ftp` → racine.
+- SPF (id 5452648544) `v=spf1 include:mx.ovh.com -all` ; TXT racine
+  `"1|www.jugla-combustibles-medoc.fr"`, TXT `www` `"3|welcome"`.
+- MX OVH (ids 5454728915 à 5454728917), SRV de messagerie
+  (5454728918 à 5454728920), CNAME de messagerie (5454728922 à
+  5454728929), DKIM OVH `ovhmo-selector-1/2` (5454729176, 5454729177).
+- Aucun TXT Google, aucun DMARC.
+Messagerie OVH medoc : 0 boîte, 1 redirection (`postmaster@`).
+
 ### Incident DKIM `sarajugla.com` — 12/12/2026, résolu
 
 En cherchant la clé du `.fr`, « Générer un nouvel enregistrement » a été
@@ -296,6 +310,7 @@ ci-dessous valent désormais pour `jugla-combustibles.fr` (hébergement
    du 12/12/2026 par le workflow de vérification) mais appartient à un
    autre compte OVH ; elle est absente de celui de Jean (404), alors que
    le domaine y est. Ne jamais créer une zone de remplacement.
+   **Débloqué le 15/12/2026** : zone visible dans le compte de Jean.
 
 ### Étape 3 — Formulaire de contact
 
