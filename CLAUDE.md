@@ -15,7 +15,7 @@ Ce fichier porte l'état du projet. Il se met à jour au fil des décisions.
   page par page.
 - Repo : `Biketbok/jugla` (privé), branche `main` = production.
 
-## État au 12/12/2026 (étape 1 et référencement faits — étape 2 : `.fr` basculé sur Google, medoc bloqué)
+## État au 15/12/2026 (étape 1 et référencement faits — étape 2 : `.fr` et medoc basculés sur Google)
 
 ### Fait
 
@@ -154,6 +154,24 @@ Jean** (API en 200, elle était en 404 le 12/12). 24 enregistrements :
   5454728929), DKIM OVH `ovhmo-selector-1/2` (5454729176, 5454729177).
 - Aucun TXT Google, aucun DMARC.
 Messagerie OVH medoc : 0 boîte, 1 redirection (`postmaster@`).
+
+### Bascule mail medoc — 15/12/2026 (écrit par l'API OVH, accord de Jean)
+
+- TXT de vérification Google `5N4eP0IP…` (id 5456193298), domaine validé
+  par Jean dans la console (second domaine d'alias).
+- MX OVH supprimés ; MX `1 smtp.google.com.` (id 5456195227).
+- SPF (id 5452648544) → `v=spf1 include:_spf.google.com -all`.
+- DMARC `_dmarc` (id 5456195229) `v=DMARC1; p=reject; sp=reject;
+  adkim=r; aspf=r` directement (décision de Jean : aucun envoi depuis medoc).
+- Supprimés : SRV de messagerie, CNAME `mail`, `smtp`, `pop3`, `imap`,
+  `autoconfig`, `autodiscover`, DKIM OVH `ovhmo-selector-1/2`.
+- DKIM Google publiée sur demande de Jean : TXT `google._domainkey`
+  (id 5456195976, clé `…AxZ4341U…`).
+- Vérifié en ligne chez `dns17`/`ns17` (15/12/2026) : MX, SPF, DMARC,
+  TXT Google et DKIM servis.
+- Restent : « Démarrer l'authentification » côté Google, test de
+  réception sur `contact@jugla-combustibles-medoc.fr`, adresses medoc
+  citées sur les supports pub (alias Google si autre que `contact@`).
 
 ### Incident DKIM `sarajugla.com` — 12/12/2026, résolu
 
@@ -310,7 +328,7 @@ ci-dessous valent désormais pour `jugla-combustibles.fr` (hébergement
    du 12/12/2026 par le workflow de vérification) mais appartient à un
    autre compte OVH ; elle est absente de celui de Jean (404), alors que
    le domaine y est. Ne jamais créer une zone de remplacement.
-   **Débloqué le 15/12/2026** : zone visible dans le compte de Jean.
+   **Débloqué le 15/12/2026** : zone visible dans le compte de Jean ; bascule faite le même jour (voir plus haut).
 
 ### Étape 3 — Formulaire de contact
 
