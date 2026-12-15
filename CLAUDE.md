@@ -15,7 +15,7 @@ Ce fichier porte l'état du projet. Il se met à jour au fil des décisions.
   page par page.
 - Repo : `Biketbok/jugla` (privé), branche `main` = production.
 
-## État au 15/12/2026 (étape 1 et référencement faits — étape 2 terminée : `.fr` et medoc sur Google)
+## État au 15/12/2026 (étape 1 et référencement faits — étape 2 terminée : `.fr` et medoc sur Google — étape 3 faite : formulaire en production, vérifié)
 
 ### Fait
 
@@ -69,13 +69,37 @@ Ce fichier porte l'état du projet. Il se met à jour au fil des décisions.
   du cluster ; **seul le login FTP désigne l'hébergement**. Le premier
   déploiement, prévu sur medoc, est parti sur `juglacf` pour cette raison.
 
+- **Adresse mail de contact du site** (demande de Jean du 14/12/2026,
+  poussée directement sur `main` avec son accord, sans préproduction) :
+  `societe-ets-jugla@orange.fr` → `contact@jugla-combustibles.fr`
+  partout où elle était affichée — page contact (bloc « Email » et son
+  `mailto:`, réponse de la FAQ « Comment passer commande ») et en-tête
+  des CGV. Aucune autre occurrence (ni pied de page, ni JSON-LD).
+  Même jour, demande de Jean : **plus aucune trace de Comeo Digital**.
+  Seule occurrence, les mentions légales (« Propriété intellectuelle ») :
+  lien `comeodigital.com` retiré, adresse webmaster
+  `comeo.digital@gmail.com` remplacée par `contact@jugla-combustibles.fr`.
+  Puis (« corrige tout », Jean, 14/12/2026) : **Poulpe Media retiré
+  aussi** — crédit des mentions légales remplacé par « Le site web est
+  édité par la Société des Établissements Jugla », nœud `Person` « POULPE »
+  (avec avatar Gravatar) supprimé du JSON-LD des 8 pages, `author` des
+  articles = `#organization`, méta `twitter:label1/data1` « Écrit par
+  POULPE » retirées de l'accueil. **Hébergeur corrigé** dans les mentions :
+  OVH SAS, 2 rue Kellermann, 59100 Roubaix (au lieu d'O2Switch) ; la
+  phrase fausse sur GA4 « hébergé chez 02switch » est remplacée par
+  « Google Analytics (GA4), service de Google ».
+  `verifier-site.py` échoue désormais si `orange.fr`, « comeo »,
+  « poulpe » ou « o2switch/02switch » est servi, si « OVH SAS » manque
+  aux mentions, ou si la nouvelle adresse manque sur contact, CGV et
+  mentions.
+
 ### Reste à faire
 
 - Optionnel : renommer les noms d'affichage OVH des hébergements
   (`juglacf` « JUGLA - SITE PRINCIPAL », `juglacz` « JUGLA - REDIRECTION »).
 - Optionnel : retirer les 3 variantes inutiles du TXT Google du `.fr`.
-- Étape 3 (formulaire) : régénérer `GMAIL_REFRESH_TOKEN` (apparu sur
-  une capture le 12/12/2026) avant la mise en service.
+- Régénérer `GMAIL_REFRESH_TOKEN` (apparu sur une capture le
+  12/12/2026), formulaire en production.
 - Search Console et changement d'adresse medoc → `.fr`, dès que Jean a
   accès à la Search Console du client (pas encore le 11/12/2026).
 
@@ -273,7 +297,8 @@ contact technique avant l'étape 2 (MX).
 
 ### Non fonctionnel dans la copie statique
 
-- Formulaire de contact (postait vers `/wp-admin/admin-ajax.php`).
+- Formulaire de contact (postait vers `/wp-admin/admin-ajax.php`) :
+  remplacé à l'étape 3 par `/contact.php`.
 - Anti-bot Shield, API WordPress (`wp-json`), préférences du bandeau
   cookies Complianz côté serveur.
 
@@ -366,6 +391,73 @@ ci-dessous valent désormais pour `jugla-combustibles.fr` (hébergement
 4. Remplacer l'envoi Divi par un script JS qui poste vers
    `/contact.php` avec les mêmes messages succès / erreur.
 5. Essai réel de bout en bout, mail reçu dans la boîte Google du client.
+
+**Fait le 12/12/2026.** **Réalisé le 12/12/2026 (branche `claude/project-thread-nxh687`)** —
+demande de Jean : les messages partent de `contact@jugla-combustibles.fr`
+et arrivent sur `contact@jugla-combustibles.fr`.
+- Champs Divi recensés : nom et prénom, e-mail, combustible (Bois,
+  Fioul, Gazole), téléphone, message — tous obligatoires.
+- `contact.php` (racine de `www/`) : validation, envoi par l'API Gmail
+  (`users/me/messages/send`, jeton d'accès mis en cache ~55 min dans
+  `formulaire/jeton.json`). From « Site Jugla Combustibles »
+  `<contact@jugla-combustibles.fr>`, To `contact@jugla-combustibles.fr`,
+  Reply-To = visiteur (en-têtes nettoyés, adresse validée). Objet
+  « Demande site — <combustible> — <nom> ». Réponse JSON.
+- Anti-spam : champ piège `site_web` hors écran, délai minimal de 3 s
+  depuis le chargement de la page (horodatage posé par le JS ; sans JS
+  = robot), 5 envois par IP et par heure (empreinte SHA-256 de l'IP dans
+  `formulaire/limites/`). Un robot reçoit un faux succès.
+- Échec technique (config absente, jeton refusé, Gmail en erreur) : le
+  visiteur voit « appelez-nous au 06 37 44 78 03 », et une ligne sans
+  donnée personnelle part dans `formulaire/erreurs.log`.
+- `formulaire-contact.js` (chargé par la seule page contact) : écoute
+  `submit` en phase de capture, ce qui court-circuite le gestionnaire
+  Divi ; mêmes messages et même mise en forme que Divi.
+- **Secrets** : le déploiement (`deploiement-ovh.yml`, sur `main`) écrit
+  `formulaire/config.php` à partir des secrets `GMAIL_*`, dans
+  `juglacf` **hors de `www/`** (jamais servi), après contrôle que le login
+  FTP est bien `juglacf`. Sur `claude/**` : fichier généré et contrôlé,
+  non envoyé. `formulaire/` et `config.php` sont dans `.gitignore`.
+- **Alerte** : `surveillance-formulaire.yml`, chaque jour à 06:17 UTC —
+  échange du jeton Gmail, présence de `formulaire/config.php`, et lecture
+  de `formulaire/erreurs.log` (rouge s'il y a un échec en 26 h). Une
+  exécution rouge déclenche le mail d'échec de GitHub à Jean (auteur
+  des exécutions : `Biketbok`). L'échange quotidien garde aussi le jeton
+  actif (un jeton inutilisé six mois expire).
+- `verification-en-ligne.yml` contrôle en plus : `contact.php` exécuté
+  (GET → 405 JSON), script présent sur la page contact, `config.php`
+  jamais servi.
+- Éprouvé en local (PHP 8.3, faux serveur Google) : envoi, MIME et
+  en-têtes encodés, champ piège, e-mail invalide, échec du jeton →
+  journal + message avec le téléphone ; dans Chromium : champs vides
+  signalés à la manière de Divi, envoi, formulaire remplacé par le
+  message de succès.
+- **Mis en production le 12/12/2026** (PR #4, accord de Jean). Vérifié
+  en ligne : `contact.php` exécuté, `formulaire/config.php` déposé hors
+  `www/` et non servi. **Mais premier essai réel en échec** (Jean à
+  10:29, essai automatique `essai-formulaire.yml`) : Gmail répond
+  `403 PERMISSION_DENIED — Gmail API has not been used in project
+  94212487209 before or it is disabled`. Le jeton s'échange (portée
+  `gmail.send`), mais l'API Gmail n'est pas activée dans le projet
+  Cloud qui porte le client OAuth. Correctif côté Google (Jean) :
+  activer l'API Gmail dans ce projet. Détecté par le journal
+  `formulaire/erreurs.log`, lu par la surveillance : la chaîne d'alerte
+  a fonctionné dès le premier échec.
+- Retour de Jean (10:29) : texte saisi illisible (blanc sur blanc
+  translucide, gris foncé au focus, sur photo). Correctif : champs sur
+  fond sombre, texte blanc aussi au focus (`<style id="jugla-formulaire">`
+  de la page contact) ; champ piège sans libellé visible au copier-coller.
+- API Gmail activée par Jean (12/12/2026, 10:34). PR #5 en production.
+  **Essai réel en ligne réussi** à 10:35 (`essai-formulaire.yml`) :
+  `contact.php` → Gmail 200, `{"ok":true}`.
+- **Réception confirmée par Jean** (12/12/2026, 11:13) : les messages
+  du formulaire arrivent en boîte de réception de
+  `contact@jugla-combustibles.fr`. **Étape 3 terminée.**
+- Reste : **Jean régénère le jeton d'actualisation** (passé en clair
+  dans une conversation le 12/12/2026) et remplace le secret
+  `GMAIL_REFRESH_TOKEN` ; ensuite un push sur `main` (ou une relance du
+  déploiement) réécrit `formulaire/config.php`, puis essai réel par
+  `essai-formulaire.yml` (push de ce fichier sur une branche `claude/**`).
 
 ### Étape 4 — Clôture
 

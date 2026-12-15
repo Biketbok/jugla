@@ -26,8 +26,9 @@ def collect(url,body,ctype):
         links.add(urllib.parse.urlunparse(p._replace(fragment="")))
     return links
 todo=set()
+corps={}
 for p in pages:
-    s,b=get(B+p); res[B+p]=s; todo|=collect(B+p,b,"html")
+    s,b=get(B+p); res[B+p]=s; corps[p]=b.decode("utf-8","replace"); todo|=collect(B+p,b,"html")
 seen=set(res)
 while todo:
     u=todo.pop()
@@ -38,4 +39,12 @@ bad={u:s for u,s in res.items() if s!=200}
 ok=sum(1 for p in pages if res[B+p]==200)
 print("::notice::%s : pages 200 = %d/%d, ressources testées = %d, hors 200 = %d"%(B,ok,len(pages),len(res),len(bad)))
 for u,s in sorted(bad.items())[:8]: print("::error::%s %s"%(s,u))
-sys.exit(1 if bad else 0)
+# 14/12/2026 : plus aucune adresse orange.fr ni trace de Comeo Digital, Poulpe Media ou O2Switch ; hébergeur OVH dans les mentions.
+MAIL="contact@jugla-combustibles.fr"
+INTERDITS=["societe-ets-jugla@orange.fr","comeo","poulpe","o2switch","02switch"]
+vieux=[p for p,t in corps.items() if any(x in t.lower() for x in INTERDITS)]
+for p in vieux: print("::error::trace de l'ancien site (%s) encore servie sur %s"%(", ".join(x for x in INTERDITS if x in corps[p].lower()),p))
+if "OVH SAS" not in corps["/mention-legales/"]: vieux.append("hébergeur OVH absent des mentions légales"); print("::error::hébergeur OVH absent des mentions légales")
+mail_ok=all(MAIL in corps[p] for p in ["/contactez-jugla-combustibles-energie/","/conditions-generales-de-vente/","/mention-legales/"])
+print("::notice::adresse %s servie sur contact, CGV et mentions légales : %s ; pages avec une trace de l'ancien site : %d"%(MAIL,"oui" if mail_ok else "NON",len(vieux)))
+sys.exit(1 if bad or vieux or not mail_ok else 0)
