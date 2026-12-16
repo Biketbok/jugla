@@ -15,7 +15,7 @@ Ce fichier porte l'état du projet. Il se met à jour au fil des décisions.
   page par page.
 - Repo : `Biketbok/jugla` (privé), branche `main` = production.
 
-## État au 15/12/2026 (étape 1 et référencement faits — étape 2 terminée : `.fr` et medoc sur Google — étape 3 faite : formulaire en production, vérifié)
+## État au 16/12/2026 (étape 1 et référencement faits — étape 2 terminée : `.fr` et medoc sur Google — étape 3 faite : formulaire en production, vérifié — optimisation : lot 1 sans le client en PR)
 
 ### Fait
 
@@ -100,8 +100,24 @@ Ce fichier porte l'état du projet. Il se met à jour au fil des décisions.
 - Optionnel : retirer les 3 variantes inutiles du TXT Google du `.fr`.
 - Régénérer `GMAIL_REFRESH_TOKEN` (apparu sur une capture le
   12/12/2026), formulaire en production.
-- Search Console et changement d'adresse medoc → `.fr`, dès que Jean a
-  accès à la Search Console du client (pas encore le 11/12/2026).
+- Search Console et changement d'adresse medoc → `.fr`. **Décision de
+  Jean du 16/12/2026 : tout est créé chez le client** (compte Google
+  `contact@sarajugla.com`, Jean ajouté propriétaire). Propriétés
+  « domaine » `.fr` et medoc, vérifiées par TXT DNS posé par Claude via
+  l'API OVH (les deux zones sont dans le compte de Jean). En attente :
+  la séance avec le client pour créer les propriétés (Google donne alors
+  le jeton TXT). Ensuite : envoi du sitemap, outil de changement
+  d'adresse, retrait de la balise `google-site-verification` héritée.
+- Optimisation, lots qui attendent le client (audit du 16/12/2026) :
+  horaires réels (le site affiche 14h00–17h30 à l'accueil, 14h30–17h00
+  au contact ; les données structurées n'en portent plus), prix
+  indicatifs, types de fioul (« Ordinaire & Premium » contre « un seul
+  type »), rognures (« au m³ » contre « 25 kg »), sens de « bois
+  certifié », zone réelle (40 km ou toute la Gironde), photos réelles,
+  fiche Google Business Profile, GA4 `G-VKQ2EYQ6GJ` (propriétaire
+  inconnu) à remplacer ou retirer, politique de confidentialité à
+  réécrire (modèle WordPress : commentaires, comptes ; à valider par
+  Robert).
 
 ### Relevé avant l'étape 2 — 11/12/2026 (lecture seule, API OVH)
 
@@ -211,6 +227,37 @@ s=google`, `spf=pass`, `dmarc=pass` (p=quarantine). Leçon : dans
 « Authentifier les e-mails », **vérifier le domaine sélectionné avant
 tout clic** ; générer une clé sur un domaine déjà authentifié coupe sa
 signature jusqu'à la publication de la nouvelle.
+
+### Lot optimisation 1 du 16/12/2026 — sans le client (branche `claude/project-thread-czp67l`)
+
+Demande de Jean (« lance tout ce que tu peux faire en attendant le
+client »), après l'audit du 16/12/2026.
+- SEO : titres réécrits (bois, GNR — 120 → 56 caractères —, mentions,
+  confidentialité) ; descriptions réécrites là où elles étaient du texte
+  coupé (bois, GNR, CGV, mentions, confidentialité), y compris `og:` et
+  `twitter:` ; fautes corrigées (« optiimale », « Meilleur durabilité »,
+  « il garantie », « Qualité supérieur », « médoc ») ; titres vides
+  retirés (h3 GNR, h2 confidentialité) ; téléphone balisé en `<p
+  class="jugla-tel">` au lieu d'un h2 (même rendu, style `#jugla-tel`).
+- Données structurées : LocalBusiness complété (adresse, téléphone,
+  e-mail, coordonnées, zone de 40 km, fondation 1953) ; horaires faux
+  (7j/7 9h–17h) retirés en attendant les vrais ; nœuds `Article` et
+  `SearchAction` (recherche inexistante) retirés.
+- Accessibilité : zoom mobile autorisé (`user-scalable=0` retiré).
+- Performance : scripts morts retirés (anti-bot Shield, qui postait
+  vers `admin-ajax.php` à chaque page, aide de formulaire Divi, hooks
+  et i18n WordPress, jQuery Migrate) ; 26 images en WebP (les JPEG
+  restent pour `og:image` et le JSON-LD) ; image du haut préchargée sur
+  5 pages ; `.htaccess` : compression, cache navigateur (HTML revalidé,
+  ressources 1 mois, polices 1 an), scripts `.js@ver=…` servis en
+  `application/javascript`.
+- Éprouvé en local sous Apache avec le même `.htaccess` : 8 pages en
+  200, 101 ressources, 0 hors 200 ; rendu identique avant/après
+  (captures mobile et bureau) ; aucune erreur console ; menu mobile et
+  formulaire de contact fonctionnels. Accueil mobile : 36 → 30
+  requêtes, 1 957 → 1 626 Ko décompressés, avant compression gzip.
+- `verifier-site.py` échoue désormais si `user-scalable=0` ou le script
+  anti-bot est servi.
 
 ### Lot référencement du 11/12/2026 — en production, vérifié en ligne
 
