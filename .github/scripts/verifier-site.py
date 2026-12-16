@@ -47,4 +47,9 @@ for p in vieux: print("::error::trace de l'ancien site (%s) encore servie sur %s
 if "OVH SAS" not in corps["/mention-legales/"]: vieux.append("hébergeur OVH absent des mentions légales"); print("::error::hébergeur OVH absent des mentions légales")
 mail_ok=all(MAIL in corps[p] for p in ["/contactez-jugla-combustibles-energie/","/conditions-generales-de-vente/","/mention-legales/"])
 print("::notice::adresse %s servie sur contact, CGV et mentions légales : %s ; pages avec une trace de l'ancien site : %d"%(MAIL,"oui" if mail_ok else "NON",len(vieux)))
+# 16/12/2026 (lot optimisation 1) : zoom mobile autorisé, plus de script anti-bot WordPress mort.
+REGRESSIONS=["user-scalable=0","silentcaptcha"]
+for p,t in corps.items():
+    for x in REGRESSIONS:
+        if x in t: vieux.append(p); print("::error::%s encore servi sur %s"%(x,p))
 sys.exit(1 if bad or vieux or not mail_ok else 0)
