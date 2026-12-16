@@ -15,7 +15,7 @@ Ce fichier porte l'état du projet. Il se met à jour au fil des décisions.
   page par page.
 - Repo : `Biketbok/jugla` (privé), branche `main` = production.
 
-## État au 16/12/2026 (étape 1 et référencement faits — étape 2 terminée : `.fr` et medoc sur Google — étape 3 faite : formulaire en production, vérifié — optimisation : lot 1 sans le client en PR)
+## État au 16/12/2026 (étape 1 et référencement faits — étape 2 terminée : `.fr` et medoc sur Google — étape 3 faite : formulaire en production, vérifié — optimisation : lot 1 en production, vérifié)
 
 ### Fait
 
@@ -228,7 +228,7 @@ s=google`, `spf=pass`, `dmarc=pass` (p=quarantine). Leçon : dans
 tout clic** ; générer une clé sur un domaine déjà authentifié coupe sa
 signature jusqu'à la publication de la nouvelle.
 
-### Lot optimisation 1 du 16/12/2026 — sans le client (branche `claude/project-thread-czp67l`)
+### Lot optimisation 1 du 16/12/2026 — sans le client — en production, vérifié en ligne
 
 Demande de Jean (« lance tout ce que tu peux faire en attendant le
 client »), après l'audit du 16/12/2026.
@@ -258,6 +258,16 @@ client »), après l'audit du 16/12/2026.
   requêtes, 1 957 → 1 626 Ko décompressés, avant compression gzip.
 - `verifier-site.py` échoue désormais si `user-scalable=0` ou le script
   anti-bot est servi.
+- **En production le 16/12/2026** (PR #8, accord de Jean). Vérification
+  en ligne après déploiement (exécution
+  https://github.com/Biketbok/jugla/actions/runs/49857618015 ) : 8 pages
+  en 200, 101 ressources, 0 hors 200, redirections et formulaire OK,
+  nouvelles règles passées. En-têtes vérifiés en ligne (exécution
+  https://github.com/Biketbok/jugla/actions/runs/49858127775 ) : HTML
+  et JS compressés en gzip, HTML `max-age=0`, JS et images
+  `max-age=2592000`, scripts `.js@ver=…` en `application/javascript`,
+  WebP en `image/webp`. `verification-en-ligne.yml` contrôle désormais
+  compression et cache.
 
 ### Lot référencement du 11/12/2026 — en production, vérifié en ligne
 
