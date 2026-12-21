@@ -250,7 +250,9 @@ cliente** (gardé), « fais juste une preview ».
   cadre et motif redessinés ; registre dans `images/LICENCES.md`. Les
   anciennes images de `wp-content/uploads/2025/01/` sont supprimées
   (restent logo et favicon).
-- Préproduction : projet Vercel protégé (voir le fil), `vercel.json`
+- Préproduction : projet Vercel `jugla-v2-preprod` (équipe LOCUS VERCEL,
+  créé le 21/12/2026), protection Vercel Authentication sur **tous** les
+  déploiements (production comprise), aperçu par branche ; `vercel.json`
   (noindex, type MIME des scripts `.js@ver=`). Éprouvé en local sous
   Apache : 8 pages en 200, 101 ressources, 0 hors 200, aucune erreur
   console.
