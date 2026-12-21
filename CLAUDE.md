@@ -228,6 +228,33 @@ s=google`, `spf=pass`, `dmarc=pass` (p=quarantine). Leçon : dans
 tout clic** ; générer une clé sur un domaine déjà authentifié coupe sa
 signature jusqu'à la publication de la nouvelle.
 
+### Version 2 du 21/12/2026 — rupture avec l'ancienne agence (branche `claude/project-thread-jk3m4r`, en préproduction)
+
+Demande de Jean : l'ancienne agence reproche la réutilisation de son
+travail. Même architecture et mêmes sections, textes reformulés, photos
+remplacées, livré en préproduction pour critique. Réponses de Jean
+(21/12) : photos à trouver par Claude, **le logo appartient à la
+cliente** (gardé), « fais juste une preview ».
+- Relevé : les 13 photos de l'agence étaient des photos de banque
+  d'images (aucune du client) ; le favicon portait « Canva, Artist :
+  Poulpe Média » dans ses métadonnées (retirées).
+- Hypothèses de Claude, non tranchées par Jean : design Divi conservé
+  (seuls textes et photos changent) ; faits inchangés (horaires, zone,
+  produits, incohérences connues comprises) ; **CGV, mentions légales et
+  confidentialité non reformulées** (texte juridique propre au client ou
+  modèle, à revoir avec Robert) ; medoc non concerné (redirection seule).
+- Textes reformulés : accueil, bois, fioul, GNR, contact (titres,
+  paragraphes, FAQ, listes, libellés du formulaire, titres et
+  descriptions Google des pages accueil, fioul, contact).
+- Photos : 13 photos Unsplash (licence Unsplash), icônes Lucide (ISC),
+  cadre et motif redessinés ; registre dans `images/LICENCES.md`. Les
+  anciennes images de `wp-content/uploads/2025/01/` sont supprimées
+  (restent logo et favicon).
+- Préproduction : projet Vercel protégé (voir le fil), `vercel.json`
+  (noindex, type MIME des scripts `.js@ver=`). Éprouvé en local sous
+  Apache : 8 pages en 200, 101 ressources, 0 hors 200, aucune erreur
+  console.
+
 ### Lot optimisation 1 du 16/12/2026 — sans le client (branche `claude/project-thread-czp67l`)
 
 Demande de Jean (« lance tout ce que tu peux faire en attendant le

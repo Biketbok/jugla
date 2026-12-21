@@ -1,0 +1,6 @@
+{
+  "headers": [
+    { "source": "/(.*)", "headers": [ { "key": "X-Robots-Tag", "value": "noindex, nofollow" } ] },
+    { "source": "/(.*\\.js@ver=.*)", "headers": [ { "key": "Content-Type", "value": "application/javascript; charset=utf-8" } ] }
+  ]
+}
