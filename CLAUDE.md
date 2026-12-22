@@ -112,9 +112,13 @@ Ce fichier porte l'état du projet. Il se met à jour au fil des décisions.
   Claude)** : les deux propriétés « Domaine » (`.fr` et medoc) sont
   validées dans la Search Console du compte client, **sans nouveau TXT
   posé par Claude** (Google a reconnu une vérification existante,
-  probablement les TXT Google posés pour le Workspace). Pas encore
-  confirmés : envoi de `sitemap.xml` sur la propriété `.fr`, changement
-  d'adresse medoc → `.fr`, ajout de Jean comme propriétaire. Ne pas
+  probablement les TXT Google posés pour le Workspace). Puis, même
+  jour (déclaré par Jean, non vérifié) : **changement d'adresse medoc →
+  `.fr` lancé** depuis le compte client, et **Jean ajouté en accès
+  « Total »** sur les deux propriétés. La cliente reste seule
+  propriétaire, et c'est elle qui détient le changement d'adresse et la
+  gestion des utilisateurs. Pas encore confirmé : l'envoi de
+  `sitemap.xml` sur la propriété `.fr` (faisable avec l'accès Total). Ne pas
   retirer le TXT Google valide de chaque zone (`.fr` : `QndegbzA…cnBY`,
   medoc : `5N4eP0IP…`) : il porte aussi la vérification Search Console
   (les 3 variantes inutiles du `.fr` restent supprimables).
