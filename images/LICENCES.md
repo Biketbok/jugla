@@ -25,9 +25,12 @@ converties en WebP/JPEG pour le site.
 Icônes `icone-bois.svg`, `icone-fioul.svg`, `icone-gnr.svg` : Lucide
 (lucide-static 1.94.0, `flame-kindling`, `truck`, `fuel`), licence ISC.
 
-Logo et favicon (`wp-content/uploads/2025/01/logo-*`, `favicon*`) :
-propriété de la cliente (déclaration de Jean, 21/12/2026). Les
-métadonnées d'auteur de l'ancien prestataire ont été retirées du favicon.
+Logo (`logo-jugla.png`, `logo-jugla.webp`) : propriété de la cliente
+(déclaration de Jean, 21/12/2026).
+
+Favicon (`favicon-32.png`, `apple-touch-icon.png`, `/favicon.ico`) :
+créé par Claude le 22/12/2026 (lettre « J » en Manrope, licence OFL,
+sur fond marine), sans rien reprendre de l'ancien favicon de l'agence.
 
 Polices (`refonte/polices/`, paquets @fontsource) : Fraunces, Source
 Sans 3, Manrope, Oswald, IBM Plex Sans, toutes sous licence SIL Open

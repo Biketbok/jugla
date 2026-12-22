@@ -336,7 +336,7 @@ ovh choix B ».
   **GA4 `G-VKQ2EYQ6GJ`** (aucun cookie déposé, donc plus de bandeau ;
   hypothèse de Claude, à confirmer par Jean), ancien
   `formulaire-contact.js`, `images/cadre.png` et `motif-points.png`.
-  Restent dans `wp-content/uploads/2025/01/` : logo (png, webp) et
+  Restaient dans `wp-content/uploads/2025/01/` (déplacés le 22/12, voir plus bas) : logo (png, webp) et
   favicon, aux mêmes adresses (JSON-LD).
 - Conservés : `contact.php`, `.htaccess`, `robots.txt`, `sitemap.xml`
   (`lastmod` au 22/12/2026), adresses des 8 pages.
@@ -349,6 +349,30 @@ ovh choix B ».
   (bureau et mobile) ; formulaire : champs vides signalés, envoi reçu
   par `contact.php` (serveur PHP local, sans configuration Gmail).
 - Pages légales : reprises le 22/12/2026 (voir ci-dessous).
+
+### Dernières reprises de l'ancien site retirées — 22/12/2026 (accord de Jean : « Go »)
+
+Suite au relevé du 22/12 (ce qui reste en ligne que l'ancien prestataire
+pourrait revendiquer) :
+- FAQ bois et contact : six nouvelles questions chacune, autre angle
+  (commande, livraison, paiement, rétractation, alignés sur les CGV),
+  autre ordre. Aucune question de l'ancienne liste ne subsiste telle quelle.
+- Pages produits : bande de « points forts » sous le bandeau retirée ;
+  nouvel ordre — bois : atouts, livraison, FAQ, guide des essences,
+  rognures ; fioul : atouts, comparaison bois/fioul, offre ; GNR : raisons,
+  usages par métier (texte réécrit), encadré final retiré. Titres de
+  section changés ; titres h1, title et descriptions conservés (SEO).
+- Favicon : nouveau, créé par Claude (« J » Manrope sur fond marine) :
+  `/images/favicon-32.png`, `/images/apple-touch-icon.png`, `/favicon.ico`.
+- Logo déplacé dans `/images/logo-jugla.(png|webp)` ; plus aucun fichier
+  sous `wp-content/`. Les anciennes adresses du logo et du favicon
+  redirigent en 301 (`.htaccess`).
+- Traces WordPress/Rank Math retirées des en-têtes (`pages.json`) :
+  classe `rank-math-schema-pro`, dates de publication WordPress,
+  `og:updated_time`, `article:*`, « Temps de lecture », robots Rank Math ;
+  `og:type` = `website`. Règle `.js@ver=` du `.htaccess` retirée.
+- `verifier-site.py` échoue si `wp-content`, `rank-math`, « Temps de
+  lecture » ou `datePublished` est servi.
 
 ### Pages légales réécrites — 22/12/2026 (PR #11, mise en production demandée par Jean)
 

@@ -6,7 +6,7 @@ import os
 import contenu as C
 
 IMAGES = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'images')
-LOGO = '/wp-content/uploads/2025/01/logo-Jugla-Combustibles-.webp'
+LOGO = '/images/logo-jugla.webp'
 FLECHE = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 COCHE = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M20 6 9 17l-5-5" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
 
@@ -105,7 +105,8 @@ class Base:
     def page(self, cle_page, tete, blocs_legaux):
         return (f'<!DOCTYPE html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n'
                 f'<meta name="viewport" content="width=device-width, initial-scale=1">\n{tete}\n'
-                f'<link rel="icon" href="/wp-content/uploads/2025/01/favicon.png">\n'
+                f'<link rel="icon" href="/images/favicon-32.png" sizes="32x32">\n'
+                f'<link rel="apple-touch-icon" href="/images/apple-touch-icon.png">\n'
                 f'<link rel="stylesheet" href="{self.base}/assets/style.css{self.v}">\n</head>\n'
                 f'<body class="design-{self.cle} page-{cle_page}">\n'
                 f'<a class="evitement" href="#contenu">Aller au contenu</a>\n'

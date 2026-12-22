@@ -11,12 +11,12 @@ RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
 
 Options -Indexes
 
-# Types : les scripts hérités de WordPress se terminent par « .js@ver=… »,
-# sans extension reconnue. On les déclare en JavaScript (et donc compressibles).
-<FilesMatch "\.js@ver=[^/]*$">
-  ForceType application/javascript
-</FilesMatch>
+# Anciennes adresses du logo et du favicon -> nouvelles (liens externes, cache Google)
+RedirectMatch 301 ^/wp-content/uploads/2025/01/logo-Jugla-Combustibles-\.(png|webp)$ /images/logo-jugla.$1
+RedirectMatch 301 ^/wp-content/uploads/2025/01/favicon\.png$ /images/favicon-32.png
+
 AddType image/webp .webp
+AddType image/x-icon .ico
 AddType font/woff2 .woff2
 
 # Compression
