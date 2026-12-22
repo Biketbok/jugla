@@ -100,7 +100,7 @@ Ce fichier porte l'état du projet. Il se met à jour au fil des décisions.
 - Optionnel : retirer les 3 variantes inutiles du TXT Google du `.fr`.
 - Régénérer `GMAIL_REFRESH_TOKEN` (apparu sur une capture le
   12/12/2026), formulaire en production.
-- Search Console et changement d'adresse medoc → `.fr`. **Décision de
+- Search Console : **branchée le 22/12/2026** (voir ci-dessous). **Décision de
   Jean du 16/12/2026 : tout est créé chez le client** (compte Google
   `contact@sarajugla.com`, Jean ajouté propriétaire). Propriétés
   « domaine » `.fr` et medoc, vérifiées par TXT DNS posé par Claude via
@@ -117,8 +117,9 @@ Ce fichier porte l'état du projet. Il se met à jour au fil des décisions.
   `.fr` lancé** depuis le compte client, et **Jean ajouté en accès
   « Total »** sur les deux propriétés. La cliente reste seule
   propriétaire, et c'est elle qui détient le changement d'adresse et la
-  gestion des utilisateurs. Pas encore confirmé : l'envoi de
-  `sitemap.xml` sur la propriété `.fr` (faisable avec l'accès Total). Ne pas
+  gestion des utilisateurs. `sitemap.xml` envoyé sur la propriété `.fr`
+  (Jean, 22/12/2026). Reste : retirer la balise `google-site-verification`
+  héritée du WordPress, puis suivre l'indexation et le transfert medoc. Ne pas
   retirer le TXT Google valide de chaque zone (`.fr` : `QndegbzA…cnBY`,
   medoc : `5N4eP0IP…`) : il porte aussi la vérification Search Console
   (les 3 variantes inutiles du `.fr` restent supprimables).
