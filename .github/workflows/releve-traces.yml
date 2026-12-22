@@ -1,0 +1,69 @@
+# Relevé en lecture seule (22/12/2026) : anciens fichiers de l'ancien site
+# encore servis ? Contenu des hébergements juglacf et juglacz (liste FTP).
+# Aucune écriture. Workflow temporaire, retiré après usage.
+name: Relevé des traces
+on:
+  push:
+    branches: ["claude/releve-traces-*"]
+permissions:
+  contents: read
+jobs:
+  releve:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Anciennes adresses sur le .fr et medoc
+        run: |
+          python3 - <<'PY'
+          import urllib.request, urllib.parse
+          class NoRedir(urllib.request.HTTPRedirectHandler):
+              def redirect_request(self, *a, **k): return None
+          op = urllib.request.build_opener(NoRedir)
+          def st(u):
+              try:
+                  r = op.open(urllib.request.Request(u, method="GET", headers={"User-Agent": "releve"}), timeout=20); return r.status, r.headers.get("Location", "")
+              except urllib.error.HTTPError as e: return e.code, e.headers.get("Location", "")
+              except Exception as e: return str(e)[:40], ""
+          chemins = [l.strip() for l in open(".github/releve/chemins.txt") if l.strip()]
+          for base in ["https://jugla-combustibles.fr/", "https://jugla-combustibles-medoc.fr/"]:
+              servis = []
+              for c in chemins:
+                  s, loc = st(base + urllib.parse.quote(c))
+                  if s != 404 and not (s == 301 and base.endswith("medoc.fr/")): servis.append((s, c, loc))
+              print(f"::notice::{base} : {len(chemins)} anciens chemins testés, {len(servis)} encore servis (hors 404)")
+              for s, c, loc in servis: print(f"  {s} {c} {loc}")
+          # medoc : la redirection masque-t-elle des fichiers ? On regarde aussi le .fr cible.
+          PY
+      - name: Liste FTP juglacf et juglacz (lecture seule)
+        env:
+          H: ${{ secrets.FTP_SERVER }}
+          U1: ${{ secrets.FTP_USERNAME }}
+          P1: ${{ secrets.FTP_PASSWORD }}
+          U2: ${{ secrets.FTP_MEDOC_USERNAME }}
+          P2: ${{ secrets.FTP_MEDOC_PASSWORD }}
+        run: |
+          python3 - <<'PY'
+          import ftplib, os, re
+          h = re.sub(r'^[a-zA-Z]+://', '', os.environ["H"].strip()); h = re.sub(r'^.*@', '', h); h = re.sub(r'[/:].*$', '', h)
+          def lister(f, d, out, prof=0):
+              try: noms = f.nlst(d)
+              except ftplib.error_perm: return
+              for n in noms:
+                  b = n.rsplit('/', 1)[-1]
+                  if b in ('.', '..'): continue
+                  p = n if n.startswith(d) else d.rstrip('/') + '/' + b
+                  try:
+                      f.cwd(p); f.cwd('/'); out.append(p + '/')
+                      if prof < 8: lister(f, p, out, prof + 1)
+                  except ftplib.error_perm:
+                      out.append(p)
+          for nom, u, p, att in [("juglacf", os.environ["U1"], os.environ["P1"], "juglacf"), ("juglacz", os.environ["U2"], os.environ["P2"], "juglacz")]:
+              if not u.startswith(att): print(f"::error::{nom} : login inattendu, rien lu"); continue
+              f = ftplib.FTP(h, timeout=30); f.login(u, p)
+              out = []; lister(f, '/', out); f.quit()
+              fichiers = [x for x in out if not x.endswith('/')]
+              print(f"::notice::{nom} : {len(fichiers)} fichiers, {len(out)-len(fichiers)} dossiers")
+              for x in sorted(out):
+                  if '/images/' in x or '/assets/polices/' in x: continue
+                  print("  " + x)
+          PY
