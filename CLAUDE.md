@@ -347,13 +347,16 @@ ovh choix B ».
   par `contact.php` (serveur PHP local, sans configuration Gmail).
 - Pages légales : reprises le 22/12/2026 (voir ci-dessous).
 
-### Pages légales réécrites — 22/12/2026 (branche `claude/project-thread-6725y5`, en attente de l'accord de Jean)
+### Pages légales réécrites — 22/12/2026 (PR #11, mise en production demandée par Jean)
 
 Demande de Jean (22/12/2026) : « modifie tout et utilise les coordonnées de
 la page contact », après l'audit de Robert (skill robert-juridique).
 - Mentions légales, confidentialité et CGV entièrement réécrites, dans
   `refonte/donnees/pages.json` (clé `legaux`, blocs `[balise, html]`),
   puis régénérées. Coordonnées = page contact ; le 05 56 41 01 34 est retiré.
+- Accord de Jean (22/12/2026, 14:07) : « mets les nouvelles version en
+  ligne dès maintenant. On corrgiera si nécessaire ». CGV comprises, sans
+  attendre la validation de la cliente.
 - Hypothèses de Claude, à valider : Sara Jugla directrice de la
   publication (gérante depuis le 06/08/2026 selon Pappers) ; demandes
   gardées 3 ans ; fioul et GNR annulables jusqu'au remplissage de la cuve ;
