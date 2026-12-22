@@ -100,3 +100,14 @@ jobs:
             c=$(curl -s -o /dev/null -m 20 -w '%{http_code}' "https://jugla-combustibles.fr/$u"); case "$c" in 200) echo "::error::/$u servi en 200 !"; echec=1;; *) echo "::notice::/$u -> $c (non servi)";; esac
           done
           exit $echec
+      - name: Compression et cache navigateur (lot optimisation 1)
+        if: always()
+        run: |
+          echec=0
+          t(){ h=$(curl -s -o /dev/null -D - -m 20 -H 'Accept-Encoding: gzip' "$1" | tr -d '\r'); ct=$(echo "$h" | grep -i '^content-type' | head -1); ce=$(echo "$h" | grep -i '^content-encoding' | head -1); cc=$(echo "$h" | grep -i '^cache-control' | head -1); echo "::notice::$1 | $ct | ${ce:-sans compression} | ${cc:-sans cache}"; }
+          t https://jugla-combustibles.fr/
+          t https://jugla-combustibles.fr/assets/style.css
+          t https://jugla-combustibles.fr/images/chaleur-fioul.webp
+          curl -s -o /dev/null -D - -m 20 -H 'Accept-Encoding: gzip' https://jugla-combustibles.fr/ | grep -qi '^content-encoding: gzip' || { echo "::error::page d'accueil servie sans compression"; echec=1; }
+          curl -s -o /dev/null -D - -m 20 https://jugla-combustibles.fr/images/chaleur-fioul.webp | grep -qi '^cache-control: max-age=[1-9]' || { echo "::error::images sans cache navigateur"; echec=1; }
+          exit $echec

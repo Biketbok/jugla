@@ -101,7 +101,7 @@ Ce fichier porte l'état du projet. Il se met à jour au fil des décisions.
 - Optionnel : retirer les 3 variantes inutiles du TXT Google du `.fr`.
 - Régénérer `GMAIL_REFRESH_TOKEN` (apparu sur une capture le
   12/12/2026), formulaire en production.
-- Search Console et changement d'adresse medoc → `.fr`. **Décision de
+- Search Console : **branchée le 22/12/2026** (voir ci-dessous). **Décision de
   Jean du 16/12/2026 : tout est créé chez le client** (compte Google
   `contact@sarajugla.com`, Jean ajouté propriétaire). Propriétés
   « domaine » `.fr` et medoc, vérifiées par TXT DNS posé par Claude via
@@ -109,6 +109,21 @@ Ce fichier porte l'état du projet. Il se met à jour au fil des décisions.
   la séance avec le client pour créer les propriétés (Google donne alors
   le jeton TXT). Ensuite : envoi du sitemap, outil de changement
   d'adresse, retrait de la balise `google-site-verification` héritée.
+  **22/12/2026 (déclaré par Jean, avec la cliente, non vérifié par
+  Claude)** : les deux propriétés « Domaine » (`.fr` et medoc) sont
+  validées dans la Search Console du compte client, **sans nouveau TXT
+  posé par Claude** (Google a reconnu une vérification existante,
+  probablement les TXT Google posés pour le Workspace). Puis, même
+  jour (déclaré par Jean, non vérifié) : **changement d'adresse medoc →
+  `.fr` lancé** depuis le compte client, et **Jean ajouté en accès
+  « Total »** sur les deux propriétés. La cliente reste seule
+  propriétaire, et c'est elle qui détient le changement d'adresse et la
+  gestion des utilisateurs. `sitemap.xml` envoyé sur la propriété `.fr`
+  (Jean, 22/12/2026). Reste : retirer la balise `google-site-verification`
+  héritée du WordPress, puis suivre l'indexation et le transfert medoc. Ne pas
+  retirer le TXT Google valide de chaque zone (`.fr` : `QndegbzA…cnBY`,
+  medoc : `5N4eP0IP…`) : il porte aussi la vérification Search Console
+  (les 3 variantes inutiles du `.fr` restent supprimables).
 - Optimisation, lots qui attendent le client (audit du 16/12/2026) :
   horaires réels (le site affiche 14h00–17h30 à l'accueil, 14h30–17h00
   au contact ; les données structurées n'en portent plus), prix
@@ -334,7 +349,7 @@ ovh choix B ».
   parlent encore de GA4 et de cookies (texte d'origine, à revoir avec
   Robert) ; le projet Vercel `jugla-v2-preprod` peut être supprimé.
 
-### Lot optimisation 1 du 16/12/2026 — sans le client (branche `claude/project-thread-czp67l`)
+### Lot optimisation 1 du 16/12/2026 — sans le client — en production, vérifié en ligne
 
 Demande de Jean (« lance tout ce que tu peux faire en attendant le
 client »), après l'audit du 16/12/2026.
@@ -364,6 +379,16 @@ client »), après l'audit du 16/12/2026.
   requêtes, 1 957 → 1 626 Ko décompressés, avant compression gzip.
 - `verifier-site.py` échoue désormais si `user-scalable=0` ou le script
   anti-bot est servi.
+- **En production le 16/12/2026** (PR #8, accord de Jean). Vérification
+  en ligne après déploiement (exécution
+  https://github.com/Biketbok/jugla/actions/runs/49857618015 ) : 8 pages
+  en 200, 101 ressources, 0 hors 200, redirections et formulaire OK,
+  nouvelles règles passées. En-têtes vérifiés en ligne (exécution
+  https://github.com/Biketbok/jugla/actions/runs/49858127775 ) : HTML
+  et JS compressés en gzip, HTML `max-age=0`, JS et images
+  `max-age=2592000`, scripts `.js@ver=…` en `application/javascript`,
+  WebP en `image/webp`. `verification-en-ligne.yml` contrôle désormais
+  compression et cache.
 
 ### Lot référencement du 11/12/2026 — en production, vérifié en ligne
 
