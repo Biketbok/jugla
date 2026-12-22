@@ -108,6 +108,16 @@ Ce fichier porte l'état du projet. Il se met à jour au fil des décisions.
   la séance avec le client pour créer les propriétés (Google donne alors
   le jeton TXT). Ensuite : envoi du sitemap, outil de changement
   d'adresse, retrait de la balise `google-site-verification` héritée.
+  **22/12/2026 (déclaré par Jean, avec la cliente, non vérifié par
+  Claude)** : les deux propriétés « Domaine » (`.fr` et medoc) sont
+  validées dans la Search Console du compte client, **sans nouveau TXT
+  posé par Claude** (Google a reconnu une vérification existante,
+  probablement les TXT Google posés pour le Workspace). Pas encore
+  confirmés : envoi de `sitemap.xml` sur la propriété `.fr`, changement
+  d'adresse medoc → `.fr`, ajout de Jean comme propriétaire. Ne pas
+  retirer le TXT Google valide de chaque zone (`.fr` : `QndegbzA…cnBY`,
+  medoc : `5N4eP0IP…`) : il porte aussi la vérification Search Console
+  (les 3 variantes inutiles du `.fr` restent supprimables).
 - Optimisation, lots qui attendent le client (audit du 16/12/2026) :
   horaires réels (le site affiche 14h00–17h30 à l'accueil, 14h30–17h00
   au contact ; les données structurées n'en portent plus), prix
