@@ -87,6 +87,12 @@ if (!is_dir($dossier . '/limites')) {
     @mkdir($dossier . '/limites', 0700, true);
 }
 $ip = (string) ($_SERVER['REMOTE_ADDR'] ?? '');
+// Les empreintes de plus de 24 h sont effacées (durée annoncée dans la politique de confidentialité).
+foreach (glob($dossier . '/limites/*.json') ?: [] as $f) {
+    if (@filemtime($f) < time() - 86400) {
+        @unlink($f);
+    }
+}
 $fichier_ip = $dossier . '/limites/' . hash('sha256', 'jugla|' . $ip) . '.json';
 $maintenant = time();
 $horodatages = [];

@@ -71,6 +71,7 @@ class Base:
   <div class="jf-champ"><label for="jf-comb">Combustible souhaité</label><select id="jf-comb" name="combustible" required><option value="">Choisir…</option><option>Bois</option><option>Fioul</option><option>Gazole</option></select></div>
   <div class="jf-champ jf-large"><label for="jf-msg">Votre message : commande, devis, question…</label><textarea id="jf-msg" name="message" rows="5" required></textarea></div>
   <div class="jf-piege" aria-hidden="true"><label>Ne pas remplir<input name="site_web" tabindex="-1" autocomplete="off"></label></div>
+  <p class="jf-large jf-info">Tous les champs sont obligatoires. Jugla Combustibles utilise ces informations uniquement pour répondre à votre demande. Vos droits et les durées de conservation : <a href="{self.lien('confidentialite')}">politique de confidentialité</a>.</p>
   <button type="submit" class="bouton">Envoyer la demande</button>
   <div class="jf-message" role="status" aria-live="polite"></div>
 </form>'''
