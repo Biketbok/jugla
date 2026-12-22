@@ -1,0 +1,129 @@
+/* A « Braise » : éditorial chaleureux. Crème, brun, orange braise. Fraunces + Source Sans 3. */
+:root{--creme:#f7f1e8;--encre:#2a211b;--braise:#b8461a;--cuivre:#e0a458;--nuit:#1c1714;--trait:#e2d6c4}
+body{background:var(--creme);color:var(--encre);font-family:"Source Sans 3",system-ui,sans-serif}
+h1,h2,h3,.a-num,.a-grand-num,.a-chiffres span,.a-pied-titre{font-family:Fraunces,Georgia,serif;font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(28px,3.4vw,42px)}
+h3{font-size:1.35em}
+.surtitre{text-transform:uppercase;letter-spacing:.16em;font-size:.8em;font-weight:700;color:var(--braise);margin-bottom:.8em}
+.bouton{background:var(--braise);color:#fff;padding:14px 24px;border-radius:2px}
+.bouton:hover{background:#8f3412}
+.bouton-clair{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+.bouton-clair:hover{background:rgba(255,255,255,.1)}
+/* en-tête : bandeau fin, logo centré, menu centré */
+.a-bandeau{background:var(--nuit);color:#e9ddcc;font-size:.88em;display:flex;justify-content:space-between;padding:7px max(20px,calc(50% - 590px))}
+.a-bandeau a{color:var(--cuivre);font-weight:700;text-decoration:none}
+.a-marque{display:flex;justify-content:center;padding:18px 0 8px}
+.a-logo img{width:118px}
+.a-nav{display:flex;justify-content:center;gap:36px;padding:10px 0 16px;border-bottom:1px solid var(--trait)}
+.a-nav a{text-decoration:none;font-weight:600;padding:4px 0;border-bottom:2px solid transparent}
+.a-nav a:hover,.a-nav a[aria-current]{border-color:var(--braise);color:var(--braise)}
+/* bandeau d'accueil coupé en deux : texte sur aplat, photo à côté */
+.a-hero{display:grid;grid-template-columns:1fr 1fr;min-height:560px;background:var(--nuit);color:#f3e9da}
+.a-hero-texte{padding:clamp(40px,6vw,88px) clamp(24px,5vw,72px);display:flex;flex-direction:column;justify-content:center}
+.a-hero h1{font-size:clamp(34px,4.4vw,58px);color:#fff}
+.a-hero .surtitre{color:var(--cuivre)}
+.a-intro{font-size:1.1em;max-width:36em}
+.a-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
+.a-note{margin-top:22px;font-size:.92em;color:#cdbca6;border-left:3px solid var(--cuivre);padding-left:12px}
+.a-hero-image img{width:100%;height:100%;object-fit:cover}
+/* produits en trois colonnes numérotées */
+.a-produits{padding:96px 0 72px}
+.a-tete{max-width:720px;margin:0 auto 48px;text-align:center}
+.a-produits-grille{display:grid;grid-template-columns:repeat(3,1fr)}
+.a-produit{padding:8px 34px 18px;text-decoration:none;border-left:1px solid var(--trait)}
+.a-produit:first-child{border-left:0}
+.a-num{font-size:56px;color:var(--cuivre);line-height:1;display:block;margin-bottom:14px}
+.a-lire{color:var(--braise);font-weight:700;display:inline-flex;gap:6px;align-items:center}
+.a-produit:hover h3{color:var(--braise)}
+/* chiffres */
+.a-chiffres{border-block:1px solid var(--trait);background:#efe5d6}
+.a-chiffres .conteneur{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;padding:40px 0}
+.a-chiffres p{margin:0;padding:0 12px;font-size:.95em}
+.a-chiffres span{display:block;font-size:clamp(34px,4vw,50px);color:var(--braise)}
+/* infos pratiques */
+.a-infos{padding:72px 0 24px;text-align:center}
+.a-infos-grille{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;text-align:left}
+.a-infos-grille p{background:#fff;padding:22px;border-top:3px solid var(--braise);margin:0}
+.a-infos-grille strong{display:block;font-family:Fraunces,serif;font-size:1.15em;margin-bottom:6px}
+/* atouts : liste numérotée éditoriale */
+.a-atouts{padding:72px 0}
+.a-atouts h2{text-align:center;margin-bottom:40px}
+.a-atouts ol{list-style:none;margin:0;padding:0}
+.a-atouts li{display:grid;grid-template-columns:90px 1fr;gap:20px;padding:30px 0;border-top:1px solid var(--trait)}
+.a-grand-num{font-size:72px;line-height:.9;color:var(--braise)}
+blockquote{margin:12px 0 0;font-family:Fraunces,serif;font-style:italic;font-size:1.12em;color:#6b4a33}
+/* blocs texte/image en alternance */
+.a-bloc{display:grid;grid-template-columns:1fr 1fr;align-items:stretch}
+.a-bloc:nth-of-type(even) .a-bloc-image{order:2}
+.a-bloc-image img{width:100%;height:100%;object-fit:cover;min-height:420px}
+.a-bloc-texte{padding:clamp(36px,5vw,80px)}
+.a-bloc:nth-of-type(odd) .a-bloc-texte{background:#fff}
+.a-tirets{padding:0;list-style:none}
+.a-tirets li{padding-left:24px;position:relative;margin-bottom:6px}
+.a-tirets li::before{content:"";position:absolute;left:0;top:.75em;width:12px;height:2px;background:var(--braise)}
+.a-lien{color:var(--braise);font-weight:700;display:inline-flex;gap:6px;align-items:center}
+/* appel à l'action */
+.a-cta{background:var(--braise);color:#fff;text-align:center;padding:72px 0}
+.a-cta .a-actions{justify-content:center}
+.a-cta .bouton{background:var(--nuit)}
+.a-cta .bouton-clair{background:transparent}
+/* points (pages produit) */
+.a-points ul{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 28px;list-style:none;padding:28px 0;margin:0;border-bottom:1px solid var(--trait)}
+.a-points li{font-family:Fraunces,serif;font-weight:600;font-size:1.1em}
+.a-points li::before{content:"✦ ";color:var(--braise)}
+/* essences, comparaison, avantages, raisons */
+.a-essences,.a-comparaison,.a-avantages,.a-raisons,.a-faq{padding:80px 0}
+.a-essences-grille,.a-avantages-grille,.a-raisons-grille{display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+.a-essence,.a-avantages-grille>div,.a-raisons-grille>div{padding:10px 30px;border-left:1px solid var(--trait)}
+.a-essence:first-child,.a-avantages-grille>div:first-child,.a-raisons-grille>div:first-child{border-left:0}
+.a-longueurs{margin-top:40px;text-align:center}
+.a-longueurs div{display:flex;justify-content:center;gap:14px}
+.a-longueurs span{font-family:Fraunces,serif;font-size:28px;font-weight:700;border:2px solid var(--encre);padding:8px 20px}
+.a-comparaison-grille{display:grid;grid-template-columns:1fr 1fr;gap:36px}
+.a-colonne{background:#fff;padding:36px}
+.a-conclusion{font-style:italic;color:#6b4a33;border-top:1px solid var(--trait);padding-top:14px}
+.a-avantages h2,.a-raisons h2,.a-faq h2{text-align:center;margin-bottom:40px}
+.a-encadre{padding:60px 40px;margin-block:40px;background:#fff;border:1px solid var(--trait);border-top:4px solid var(--braise)}
+.a-article{padding:80px 0 30px}
+.a-galerie{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding-bottom:40px}
+.a-galerie img{aspect-ratio:4/5;object-fit:cover;width:100%}
+/* FAQ : deux colonnes, tout visible */
+.a-faq-grille{display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
+.a-question{padding:22px 0;border-top:1px solid var(--trait)}
+.a-question h3{font-size:1.2em}
+.a-question ul{padding-left:1.1em}
+/* contact */
+.a-contact{display:grid;grid-template-columns:1fr 1.6fr;gap:48px;padding:72px 0}
+.a-contact-coord{background:var(--nuit);color:#f3e9da;padding:36px}
+.a-contact-coord a{color:var(--cuivre)}
+.a-contact-coord strong{font-family:Fraunces,serif;font-size:1.1em;color:#fff}
+.jf-form input,.jf-form select,.jf-form textarea{border:1px solid #cdbca6;border-radius:2px}
+/* pied */
+.a-pied{background:var(--nuit);color:#d9cbb7;padding:64px 0 0;margin-top:0}
+.a-pied-grille{width:min(1180px,100% - 40px);margin:auto;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
+.a-pied-titre{color:#fff;font-size:1.2em;margin-bottom:.6em}
+.a-pied a{color:#f0e2cf;text-decoration:none}
+.a-pied nav a{display:block;margin-bottom:4px}
+.a-pied-bas{width:min(1180px,100% - 40px);margin:48px auto 0;padding:18px 0 70px;border-top:1px solid #3a2f28;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:.9em}
+.a-pied-bas nav{display:flex;gap:18px;flex-wrap:wrap}
+.a-pied-bas nav a{display:inline}
+.page-legale{background:#fff}
+/* mobile */
+@media (max-width:900px){
+  .a-nav{display:none}
+  .menu-mobile{display:block;text-align:center;border-bottom:1px solid var(--trait);padding-bottom:10px}
+  .menu-mobile summary{display:inline-block;font-weight:700;padding:8px 22px;border:2px solid var(--encre)}
+  .menu-mobile nav{padding:10px 0}
+  .menu-mobile nav a{padding:10px}
+  .a-hero,.a-bloc,.a-comparaison-grille,.a-faq-grille,.a-contact{grid-template-columns:1fr}
+  .a-hero-image{order:-1;max-height:300px;overflow:hidden}
+  .a-bloc:nth-of-type(even) .a-bloc-image{order:0}
+  .a-bloc-image img{min-height:0;max-height:320px}
+  .a-produits-grille,.a-essences-grille,.a-avantages-grille,.a-raisons-grille,.a-infos-grille,.a-galerie{grid-template-columns:1fr}
+  .a-produit,.a-essence,.a-avantages-grille>div,.a-raisons-grille>div{border-left:0;border-top:1px solid var(--trait);padding:24px 0}
+  .a-chiffres .conteneur{grid-template-columns:1fr 1fr;gap:24px}
+  .a-pied-grille{grid-template-columns:1fr 1fr}
+  .a-atouts li{grid-template-columns:56px 1fr}
+  .a-grand-num{font-size:48px}
+  .a-bandeau span{display:none}
+}
