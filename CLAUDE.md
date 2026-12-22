@@ -7,15 +7,16 @@ Ce fichier porte l'état du projet. Il se met à jour au fil des décisions.
 
 - Client : Ets JUGLA (Jugla Combustibles, Lesparre-Médoc) — bois de
   chauffage, fioul domestique, gazole non routier.
-- Site : copie statique à l'identique (HTML/CSS/JS/images) de l'ancien
-  WordPress/Divi `jugla-combustibles-medoc.fr`, réalisée le 17/11/2026
-  avec l'accord du client. 8 pages, 11 Mo, aucun build.
+- Site : à l'origine copie statique de l'ancien WordPress/Divi
+  `jugla-combustibles-medoc.fr` (17/11/2026). Depuis le 22/12/2026 :
+  nouveau design « Estuaire », HTML/CSS propre généré par
+  `refonte/construire.py` (voir plus bas). 8 pages.
 - **Domaine principal : `jugla-combustibles.fr`** (décision de Jean du
   10/12/2026). `jugla-combustibles-medoc.fr` redirige en 301 vers lui,
   page par page.
 - Repo : `Biketbok/jugla` (privé), branche `main` = production.
 
-## État au 16/12/2026 (étape 1 et référencement faits — étape 2 terminée : `.fr` et medoc sur Google — étape 3 faite : formulaire en production, vérifié — optimisation : lot 1 sans le client en PR)
+## État au 22/12/2026 (étape 1 et référencement faits — étape 2 terminée : `.fr` et medoc sur Google — étape 3 faite : formulaire en production, vérifié — optimisation : lot 1 en production — nouveau design B « Estuaire » en production)
 
 ### Fait
 
@@ -227,6 +228,111 @@ s=google`, `spf=pass`, `dmarc=pass` (p=quarantine). Leçon : dans
 « Authentifier les e-mails », **vérifier le domaine sélectionné avant
 tout clic** ; générer une clé sur un domaine déjà authentifié coupe sa
 signature jusqu'à la publication de la nouvelle.
+
+### Version 2 du 21/12/2026 — rupture avec l'ancienne agence (branche `claude/project-thread-jk3m4r`, en préproduction)
+
+Demande de Jean : l'ancienne agence reproche la réutilisation de son
+travail. Même architecture et mêmes sections, textes reformulés, photos
+remplacées, livré en préproduction pour critique. Réponses de Jean
+(21/12) : photos à trouver par Claude, **le logo appartient à la
+cliente** (gardé), « fais juste une preview ».
+- Relevé : les 13 photos de l'agence étaient des photos de banque
+  d'images (aucune du client) ; le favicon portait « Canva, Artist :
+  Poulpe Média » dans ses métadonnées (retirées).
+- Hypothèses de Claude, non tranchées par Jean : design Divi conservé
+  (seuls textes et photos changent) ; faits inchangés (horaires, zone,
+  produits, incohérences connues comprises) ; **CGV, mentions légales et
+  confidentialité non reformulées** (texte juridique propre au client ou
+  modèle, à revoir avec Robert) ; medoc non concerné (redirection seule).
+- Textes reformulés : accueil, bois, fioul, GNR, contact (titres,
+  paragraphes, FAQ, listes, libellés du formulaire, titres et
+  descriptions Google des pages accueil, fioul, contact).
+- Photos : 13 photos Unsplash (licence Unsplash), icônes Lucide (ISC),
+  cadre et motif redessinés ; registre dans `images/LICENCES.md`. Les
+  anciennes images de `wp-content/uploads/2025/01/` sont supprimées
+  (restent logo et favicon).
+- Préproduction : projet Vercel `jugla-v2-preprod` (équipe LOCUS VERCEL,
+  créé le 21/12/2026), protection Vercel Authentication sur **tous** les
+  déploiements (production comprise), aperçu par branche ; `vercel.json`
+  (noindex, type MIME des scripts `.js@ver=`). Éprouvé en local sous
+  Apache : 8 pages en 200, 101 ressources, 0 hors 200, aucune erreur
+  console.
+
+### Trois nouveaux designs — 22/12/2026 (même branche, préproduction)
+
+Retours de Jean (22/12) : la v2 et le site en ligne sont trop proches ;
+trois habillages (couleurs, polices) sur la mise en page Divi ont été
+faits le matin (A Braise, B Estuaire, C Atelier), puis jugés
+insuffisants : « vu que tu as gardé la même arborescence et le même
+design, ce n'est pas suffisant. Il faut que tu changes aussi le design.
+Pareil, fais trois versions. » Les habillages sont retirés.
+- Refonte en HTML/CSS propre, **sans Divi ni une ligne du code de
+  l'agence**, dans `refonte/` :
+  - `contenu.py` : textes de la v2 en sections typées (bandeau, produits,
+    chiffres, atouts, texte + image, FAQ…), indépendants du design.
+    Photos désignées par leur nom (`images/<nom>.webp`) : remplacer une
+    photo = remplacer le fichier ou changer le nom ici.
+  - `gabarits.py` : trois compositions différentes, chacune avec son
+    en-tête, son bandeau, l'ordre et la forme de ses sections, son pied.
+    A « Braise » (logo centré, bandeau coupé texte/photo, colonnes
+    numérotées, alternance texte/photo, FAQ ouverte en deux colonnes) ;
+    B « Estuaire » (barre fixe, photo arrondie et carte qui la chevauche,
+    tuiles de chiffres, cartes, FAQ dépliable) ; C « Atelier » (menu en
+    colonne fixe à gauche, titre géant sans photo, sections numérotées,
+    tableaux, traits épais).
+  - `commun.css`, `a.css`, `b.css`, `c.css`, `polices/` (OFL),
+    `formulaire.js` (mêmes champs vers `/contact.php`, sans Divi).
+  - `construire.py` : produit `dist/a/`, `dist/b/`, `dist/c/` (mêmes
+    adresses de pages sous chaque préfixe), reprend des pages actuelles
+    titres, descriptions, canoniques, Open Graph, JSON-LD et le texte des
+    pages légales ; sélecteur de version en bas de page. Sans dépendance
+    Python externe (build Vercel).
+- Hypothèses de Claude, signalées à Jean : **adresses des pages
+  conservées** (référencement) ; faits et pages légales inchangés ; le
+  formulaire ne marche pas en préproduction (pas de PHP chez Vercel) ;
+  GA4 et bandeau cookies non repris dans les maquettes.
+- Jean cherche des photos réelles chez la cliente (22/12) ; en attendant,
+  photos Unsplash.
+- Vercel `jugla-v2-preprod` : `buildCommand` = `python3
+  refonte/construire.py`, `outputDirectory` = `dist`.
+- Éprouvé en local sous Apache (`dist/`) : 3 designs × 8 pages, bureau
+  et mobile, aucune ressource en erreur, aucune erreur console, aucun
+  débordement horizontal.
+
+### Design B « Estuaire » en production — 22/12/2026
+
+Décision de Jean (22/12/2026, 10:32) : « mets l'estuaire en ligne sur
+ovh choix B ».
+- Le site servi est désormais généré : `python3 refonte/construire.py
+  --production b` écrit les 8 pages à la racine, plus `assets/`
+  (`style.css`, `formulaire.js`, polices Manrope), avec un paramètre de
+  version `?v=<empreinte>` contre le cache navigateur. **Toute
+  modification de texte ou de style se fait dans `refonte/`, puis on
+  régénère** ; ne pas éditer les `index.html` à la main.
+- Métadonnées (titres, descriptions, canoniques, Open Graph, JSON-LD,
+  balise `google-site-verification`) et texte des pages légales :
+  `refonte/donnees/pages.json`, extrait des anciennes pages le
+  22/12/2026.
+- Retirés : thème et extensions Divi/WordPress (`wp-content/themes`,
+  `plugins`, `et-cache`, `wp-includes`), bandeau cookies Complianz,
+  **GA4 `G-VKQ2EYQ6GJ`** (aucun cookie déposé, donc plus de bandeau ;
+  hypothèse de Claude, à confirmer par Jean), ancien
+  `formulaire-contact.js`, `images/cadre.png` et `motif-points.png`.
+  Restent dans `wp-content/uploads/2025/01/` : logo (png, webp) et
+  favicon, aux mêmes adresses (JSON-LD).
+- Conservés : `contact.php`, `.htaccess`, `robots.txt`, `sitemap.xml`
+  (`lastmod` au 22/12/2026), adresses des 8 pages.
+- `deploiement-ovh.yml` n'envoie pas `refonte/`, `vercel.json`, `dist/`.
+  `verification-en-ligne.yml` contrôle `/assets/formulaire.js`.
+  `verifier-site.py` échoue si une trace de Divi/WordPress, le
+  sélecteur ou un `noindex` de la préproduction est servi.
+- Éprouvé en local sous Apache avec le `.htaccess` : 8 pages en 200,
+  41 ressources, 0 hors 200, aucune erreur console, aucun débordement
+  (bureau et mobile) ; formulaire : champs vides signalés, envoi reçu
+  par `contact.php` (serveur PHP local, sans configuration Gmail).
+- À reprendre : les mentions légales et la politique de confidentialité
+  parlent encore de GA4 et de cookies (texte d'origine, à revoir avec
+  Robert) ; le projet Vercel `jugla-v2-preprod` peut être supprimé.
 
 ### Lot optimisation 1 du 16/12/2026 — sans le client (branche `claude/project-thread-czp67l`)
 
