@@ -133,8 +133,7 @@ def main():
     os.makedirs(DIST)
     shutil.copytree(os.path.join(RACINE, 'images'), os.path.join(DIST, 'images'),
                     ignore=shutil.ignore_patterns('*.md'))
-    for f in ('logo-Jugla-Combustibles-.webp', 'logo-Jugla-Combustibles-.png', 'favicon.png'):
-        copier(os.path.join(RACINE, 'wp-content/uploads/2025/01', f), os.path.join(DIST, 'wp-content/uploads/2025/01', f))
+    copier(os.path.join(RACINE, 'favicon.ico'), os.path.join(DIST, 'favicon.ico'))
     for D in G.DESIGNS:
         base = os.path.join(DIST, D.cle)
         version = assets(D, base)

@@ -89,12 +89,12 @@ PAGES['accueil'] = {
 }
 
 FAQ_BOIS = [
-    ('Combien de bois faut-il prévoir ?', '<p>Tout dépend de la surface à chauffer et de votre usage :</p><ul><li><strong>Petite maison ou chauffage d’appoint :</strong> comptez 5 à 8 stères par an.</li><li><strong>Maison de taille moyenne chauffée surtout au bois :</strong> entre 8 et 12 stères par an.</li><li><strong>Grande maison ou usage soutenu :</strong> 12 stères par an, voire davantage.</li></ul>'),
-    ('Quelle essence pour quel appareil ?', '<p>L’essence se choisit selon votre équipement :</p><ul><li><strong>Poêle ou insert :</strong> le chêne, qui se consume lentement et longtemps.</li><li><strong>Cheminée ouverte :</strong> l’acacia, qui chauffe vite et fort en crépitant peu.</li><li><strong>Équipement polyvalent :</strong> un mélange d’essences, bon compromis entre prix et rendement.</li></ul>'),
-    ('Comment bien ranger son bois ?', '<p>Quelques règles simples :</p><ul><li><strong>Où :</strong> dans un lieu sec, où l’air circule.</li><li><strong>Couverture :</strong> une bâche sur le dessus contre la pluie, mais des côtés dégagés pour laisser l’air passer.</li><li><strong>Au sec :</strong> jamais à même le sol, posez le bois sur des palettes.</li></ul>'),
-    ('Quelle longueur de bûche choisir ?', '<p>Elle dépend de la taille du foyer de votre appareil :</p><ul><li><strong>50 cm et 33 cm :</strong> les longueurs courantes, qui conviennent à la majorité des poêles et inserts.</li><li><strong>25 cm :</strong> pour les petits foyers ou les usages particuliers.</li></ul>'),
-    ('Combien de temps faut-il laisser sécher le bois ?', '<p>Comptez <strong>18 à 24 mois au minimum</strong> pour que l’humidité du bois descende sous les 20 % : c’est la condition d’une combustion efficace et économique. Le bois que nous livrons est déjà sec et prêt à brûler.</p>'),
-    ('Pourquoi acheter son bois près de chez soi ?', '<p>Un fournisseur proche vous apporte :</p><ul><li><strong>De la réactivité :</strong> une livraison rapide et sûre dans votre secteur.</li><li><strong>Des économies :</strong> moins de transport à payer, des prix plus serrés.</li><li><strong>Un geste pour la planète :</strong> moins de kilomètres parcourus, moins de carbone émis.</li></ul>'),
+    ('Le bois arrive-t-il prêt à brûler ?', '<p>Oui. Il a séché <strong>18 à 24 mois</strong> et son humidité est passée sous les 20 % : il s’allume facilement et donne toute sa chaleur. Pour qu’il le reste, rangez-le à l’abri de la pluie, sur des palettes, et laissez l’air passer sur les côtés du tas.</p>'),
+    ('Mes bûches rentreront-elles dans mon poêle ?', '<p>Mesurez la profondeur de votre foyer avant de commander, puis retirez quelques centimètres pour pouvoir charger sans forcer. Nous coupons en <strong>50 cm</strong> et <strong>33 cm</strong>, ce qui convient à la plupart des appareils, et en <strong>25 cm</strong> pour les petits foyers.</p>'),
+    ('Combien de stères pour passer l’hiver ?', '<p>Repères pour une année :</p><ul><li><strong>Appoint ou petite surface :</strong> 5 à 8 stères.</li><li><strong>Maison moyenne chauffée au bois :</strong> 8 à 12 stères.</li><li><strong>Grande maison ou chauffage principal intensif :</strong> 12 stères et plus.</li></ul><p>Dans le doute, appelez-nous : on vous aide à estimer.</p>'),
+    ('Chêne, acacia ou bois blanc : que choisir ?', '<p>Pour un poêle ou un insert qui tourne longtemps, le chêne. Pour une cheminée ouverte et une chaleur vive, l’acacia. Pour allumer et relancer le feu, le bois blanc. Un mélange d’essences reste le choix le plus économique pour un usage courant.</p>'),
+    ('Que faut-il prévoir le jour de la livraison ?', '<p>Le bois est livré en vrac, dès 1 stère, par un camion de 7,5 tonnes. Prévoyez un accès dégagé jusqu’à l’endroit où il sera déchargé, signalez-nous toute difficulté d’accès à la commande, et soyez présent au créneau convenu.</p>'),
+    ('Puis-je annuler ma commande de bois ?', '<p>Si vous êtes un particulier et avez commandé à distance (téléphone, e-mail, formulaire), vous disposez de 14 jours après la livraison pour changer d’avis. Les conditions sont détaillées dans nos <a href="/conditions-generales-de-vente/">conditions générales de vente</a>.</p>'),
 ]
 
 PAGES['bois'] = {
@@ -103,15 +103,7 @@ PAGES['bois'] = {
          'titre': 'Bois de chauffage de premier choix : vente et livraison dans tout le Médoc',
          'intro': 'Un bois de chauffage de premier choix, pour chaque besoin et chaque appareil. Plusieurs essences, des longueurs à la carte et une livraison rapide à Lesparre-Médoc, Hourtin, Saint-Vivien-Médoc, Pauillac, Soulac et partout dans le Médoc : tout est fait pour que vous ayez chaud sans trop dépenser.',
          'image': 'bois-buches-empilees', 'alt': 'Bûches de bois de chauffage empilées'},
-        {'type': 'points', 'items': ['Une qualité contrôlée', 'Livré sans attendre', 'À la mesure de votre appareil', 'Bon pour le budget et la planète', 'Le métier dans la famille']},
-        {'type': 'essences', 'titre': 'Votre bois de chauffage à Vendays-Montalivet, Hourtin et partout dans le Médoc',
-         'intro': 'Notre bois de chauffage est trié avec soin pour chauffer efficacement et brûler de façon régulière. Prenez l’essence qui correspond à votre usage :',
-         'essences': [('Chêne', 'Un bois dense qui se consume lentement et chauffe longtemps.'),
-                      ('Acacia', 'Pour une chaleur forte et soutenue.'),
-                      ('Bois blanc', 'Il s’enflamme vite, parfait pour démarrer le feu et chauffer rapidement.')],
-         'longueurs_intro': 'Autre avantage : vous choisissez aussi la longueur de vos bûches, pour qu’elles entrent sans peine dans votre appareil.',
-         'longueurs': ['50 cm', '33 cm', '25 cm']},
-        {'type': 'texte_image', 'id': 'pourquoi', 'titre': 'Ce qui distingue le bois de chauffage Jugla',
+        {'type': 'texte_image', 'id': 'pourquoi', 'titre': 'Le bois Jugla en quatre points',
          'paragraphes': ['Choisir le bois de Jugla Combustibles, c’est miser sur un combustible de qualité, qui chauffe bien et respecte la forêt. Poêle, cheminée ou insert : notre bois sec et certifié brûle proprement et vous fait faire des économies. Plusieurs essences, plusieurs longueurs, et un approvisionnement responsable : vous trouvez forcément le bois qu’il vous faut.'],
          'liste': [('Premier choix', 'un bois sec, prêt à brûler, venu de forêts certifiées.'),
                    ('Bon rendement', 'une chaleur régulière et durable, pour une facture allégée.'),
@@ -122,11 +114,18 @@ PAGES['bois'] = {
          'paragraphes': ['Nous livrons votre bois rapidement et à la date convenue, chez vous ou sur votre site professionnel. Depuis Lesparre-Médoc, nous couvrons 40 km à la ronde : Hourtin, Saint-Vivien-Médoc, Vendays-Montalivet, Pauillac et de nombreuses autres communes de Gironde. Nos camions sont équipés pour livrer le bois en vrac dans de bonnes conditions, dès 1 stère commandé.'],
          'points': ['Bois livré en vrac, chez vous ou sur votre lieu de travail.', 'Des camions de 7,5 tonnes, qui passent partout.'],
          'image': 'bois-fendu', 'alt': 'Bois de chauffage fendu et empilé'},
-        {'type': 'encadre', 'titre': 'Nos autres combustibles',
+        {'type': 'faq', 'titre': 'Avant de commander votre bois', 'items': FAQ_BOIS},
+        {'type': 'essences', 'titre': 'Le petit guide pour choisir son bois',
+         'intro': 'Notre bois de chauffage est trié avec soin pour chauffer efficacement et brûler de façon régulière. Prenez l’essence qui correspond à votre usage :',
+         'essences': [('Chêne', 'Un bois dense qui se consume lentement et chauffe longtemps.'),
+                      ('Acacia', 'Pour une chaleur forte et soutenue.'),
+                      ('Bois blanc', 'Il s’enflamme vite, parfait pour démarrer le feu et chauffer rapidement.')],
+         'longueurs_intro': 'Autre avantage : vous choisissez aussi la longueur de vos bûches, pour qu’elles entrent sans peine dans votre appareil.',
+         'longueurs': ['50 cm', '33 cm', '25 cm']},
+        {'type': 'encadre', 'titre': 'Pour allumer le feu : rognures et chutes de bois',
          'paragraphes': ['Le bois de chauffage n’est pas notre seul produit. Jugla Combustibles propose aussi d’autres combustibles, pour le chauffage de la maison comme pour des usages plus particuliers, toujours avec la même exigence de qualité.',
                          '<strong>Dans notre offre :</strong> rognures et chutes de bois, vendues au m³ ; elles s’allument vite et coûtent peu.',
                          'Chaque produit existe en sacs pratiques de 25 kg, pour les particuliers comme pour les professionnels.']},
-        {'type': 'faq', 'titre': 'Vos questions sur le bois de chauffage', 'items': FAQ_BOIS},
         {'type': 'cta'},
     ]
 }
@@ -137,17 +136,11 @@ PAGES['fioul'] = {
          'titre': 'Fioul domestique en Gironde : la chaleur chez vous, sans se ruiner',
          'intro': 'Pour un hiver au chaud sans souci, nous vous livrons un fioul domestique de qualité, disponible en version premium. Livraison rapide dès 250 litres à Lesparre-Médoc, Hourtin, Pauillac et partout en Gironde. Un chauffage efficace, maîtrisé côté budget et taillé pour les hivers du Médoc.',
          'image': 'chaleur-fioul', 'alt': 'Radiateur dans une pièce chauffée'},
-        {'type': 'points', 'items': ['Un fioul de premier choix', 'Livré vite, à la date voulue', 'Simple et économique', 'Ordinaire ou premium']},
-        {'type': 'texte_image', 'id': 'offre', 'titre': 'Un fioul premium pour tous les usages',
-         'paragraphes': ['Chaque maison se chauffe à sa façon. Nous avons donc fait le choix d’un seul fioul domestique, sélectionné avec soin pour convenir à tous les usages.',
-                         '<strong>Fioul premium :</strong> grâce à ses additifs performants, il fait mieux travailler votre chaudière, limite l’encrassement du circuit et ménage vos équipements dans la durée. De quoi consommer moins et espacer l’entretien.'],
-         'citation': 'Choisir le fioul premium, c’est opter pour un chauffage sûr et bien dimensionné, avec la qualité et le service de Jugla Combustibles.',
-         'image': 'camion-citerne', 'alt': 'Camion-citerne de livraison'},
-        {'type': 'avantages', 'titre': 'Pourquoi se chauffer au fioul', 'items': [
+        {'type': 'avantages', 'titre': 'Le fioul en trois atouts', 'items': [
             ('Une chaleur égale et agréable', 'Le fioul diffuse une chaleur stable, même quand le froid s’installe pour de bon.'),
             ('Une vraie tranquillité', 'Une cuve bien remplie, et vous voilà chauffé pour longtemps, sans penser au prochain plein.'),
             ('Un choix raisonnable', 'Pour une maison équipée d’une chaudière, le fioul domestique reste rentable, entre bon rendement et coût maîtrisé.')]},
-        {'type': 'comparaison', 'titre': 'Bois ou fioul : comment choisir ?',
+        {'type': 'comparaison', 'titre': 'Bois ou fioul, que choisir pour votre maison ?',
          'intro': 'Bois ou fioul, la bonne réponse dépend de votre maison, de votre quotidien et de ce qui compte le plus pour vous. Voici, point par point, les atouts et les limites de chaque énergie.',
          'colonnes': [
              {'titre': 'Le fioul : simple et autonome', 'intro': 'Le fioul domestique convient aux foyers qui veulent une chaleur fiable et régulière, sans avoir à s’en occuper.',
@@ -161,6 +154,11 @@ PAGES['fioul'] = {
                         ('De la place pour le stocker', 'il faut un abri sec et aéré pour garder son bois en bon état.'),
                         ('Un peu plus d’attention', 'à la différence du fioul, il faut recharger soi-même le poêle ou la cheminée, ce qui prend du temps et de l’énergie.')],
               'conclusion': 'Le bois s’adresse donc à ceux qui aiment la chaleur d’un vrai feu et qui ont la place et le temps de s’en occuper.'}]},
+        {'type': 'texte_image', 'id': 'offre', 'titre': 'Notre fioul : un seul, en qualité premium',
+         'paragraphes': ['Chaque maison se chauffe à sa façon. Nous avons donc fait le choix d’un seul fioul domestique, sélectionné avec soin pour convenir à tous les usages.',
+                         '<strong>Fioul premium :</strong> grâce à ses additifs performants, il fait mieux travailler votre chaudière, limite l’encrassement du circuit et ménage vos équipements dans la durée. De quoi consommer moins et espacer l’entretien.'],
+         'citation': 'Choisir le fioul premium, c’est opter pour un chauffage sûr et bien dimensionné, avec la qualité et le service de Jugla Combustibles.',
+         'image': 'camion-citerne', 'alt': 'Camion-citerne de livraison'},
         {'type': 'cta'},
     ]
 }
@@ -171,31 +169,27 @@ PAGES['gnr'] = {
          'titre': 'Gazole non routier (GNR) dans le Médoc : le carburant des agriculteurs et des professionnels',
          'intro': 'Agriculture, industrie, travaux publics : dans le Médoc, le gazole non routier (GNR) fait tourner les machines. Tracteurs, moissonneuses-batteuses, engins de chantier et tous les véhicules qui ne roulent pas sur la route trouvent en lui un carburant solide, sur lequel on peut compter.',
          'image': 'gnr-tracteur-labour', 'alt': 'Tracteur labourant un champ'},
-        {'type': 'points', 'items': ['Des moteurs à plein rendement', 'Des machines qui durent', 'Conforme aux normes environnementales']},
-        {'type': 'article', 'titre': 'Un carburant pensé pour les engins hors route', 'paragraphes': [
-            'Agriculteurs, industriels, entreprises du bâtiment : le gazole non routier (GNR) est le carburant de vos engins hors route, du tracteur à la moissonneuse-batteuse, de la pelleteuse à la grue. Il donne à vos machines la puissance qu’elles attendent et les aide à durer. Aux champs, sur le chantier ou à l’usine, il tient le rythme des journées les plus chargées.',
-            'Sa composition particulière permet à vos moteurs de tourner rond et efficacement, même après de longues heures d’utilisation. Il limite l’encrassement et maintient la puissance de vos engins : un atout au quotidien pour en tirer le meilleur.',
-            'Au-delà de ses qualités techniques, le GNR aide aussi vos machines à vivre plus longtemps. Les pièces mécaniques s’usent moins vite : l’entretien se fait plus rare et les pannes aussi. Pour un agriculteur ou une entreprise du bâtiment, c’est l’assurance de travailler sans temps mort.',
-            'Enfin, avec sa faible teneur en soufre, le GNR respecte les normes environnementales européennes actuelles. Il rejette moins de polluants et répond aux attentes des entreprises, agricoles ou industrielles, qui veulent conjuguer efficacité et respect de l’environnement.',
-            'Agriculteur, entrepreneur du bâtiment ou industriel : avec le GNR, vous disposez d’une énergie sûre et efficace, qui fait avancer vos chantiers et vos récoltes sans interruption.'],
-         'galerie': [('gnr-pelleteuse', 'Pelleteuse sur un chantier'), ('gnr-champ', 'Tracteur au travail dans un champ'), ('gnr-tracteur-prairie', 'Tracteur dans une prairie')]},
-        {'type': 'raisons', 'titre': 'Les bonnes raisons de passer au GNR', 'groupes': [
+        {'type': 'raisons', 'titre': 'Ce que le GNR change pour vos engins', 'groupes': [
             ('Des moteurs qui donnent tout', ['Sa formule permet à vos moteurs de tourner sans à-coups et avec efficacité, même sous forte charge.', 'Sa combustion propre limite l’encrassement du moteur, qui garde sa puissance et sa nervosité.']),
             ('Des engins qui vieillissent mieux', ['Sa composition ménage les pièces mécaniques et allonge la vie de vos engins.', 'Moins d’entretien, moins de pannes : vos machines travaillent davantage.']),
             ('En règle avec l’environnement', ['Pauvre en soufre, le GNR respecte les normes européennes en vigueur et rejette moins de polluants.', 'Il convient tout particulièrement aux entreprises attentives à leur impact sur l’environnement et aux exigences réglementaires.'])]},
-        {'type': 'encadre', 'titre': 'Un carburant qui vous laisse l’esprit tranquille',
-         'paragraphes': ['Agriculteur, artisan du bâtiment ou industriel : le GNR est devenu le carburant de référence pour travailler sans interruption. Disponible, performant et conforme aux normes, il alimente vos engins en toute confiance.']},
+        {'type': 'article', 'titre': 'Aux champs, sur les chantiers, à l’atelier', 'paragraphes': [
+            '<strong>Aux champs.</strong> Tracteurs et moissonneuses-batteuses passent de longues journées en charge. Le GNR leur garde leur puissance, du labour à la récolte.',
+            '<strong>Sur les chantiers.</strong> Pelleteuses, grues et engins de terrassement ont besoin d’un carburant régulier, qui limite l’encrassement et espace les immobilisations.',
+            '<strong>À l’atelier et à l’usine.</strong> Le matériel industriel tourne sans à-coups, avec un carburant pauvre en soufre, conforme aux normes européennes.',
+            'Nous vous livrons sur votre exploitation ou votre site : appelez-nous pour convenir de la quantité et de la date.'],
+         'galerie': [('gnr-pelleteuse', 'Pelleteuse sur un chantier'), ('gnr-champ', 'Tracteur au travail dans un champ'), ('gnr-tracteur-prairie', 'Tracteur dans une prairie')]},
         {'type': 'cta'},
     ]
 }
 
 FAQ_CONTACT = [
-    ('Quelles essences de bois vendez-vous ?', '<p>Nous avons plusieurs essences, selon l’usage : du chêne, qui brûle lentement et longtemps, de l’acacia, qui chauffe vite et fort, et des mélanges d’essences au meilleur rapport qualité-prix. Les bûches sont coupées en 50, 33 ou 25 cm, pour s’adapter à chaque appareil.</p>'),
-    ('Jusqu’où livrez-vous ?', '<p>Nous livrons dans un rayon de 40 km autour de Lesparre-Médoc : Hourtin, Vendays-Montalivet, Pauillac, Saint-Vivien-Médoc et bien d’autres communes. Nous allons aussi partout en Gironde, avec la même réactivité.</p>'),
-    ('Comment conserver son bois de chauffage ?', '<p>Pour qu’il brûle bien, gardez votre bois au sec, dans un endroit aéré. Surélevez-le sur des palettes ou un support pour qu’il ne touche pas le sol, et protégez le dessus du tas avec une bâche en laissant les côtés libres pour que l’air circule.</p>'),
-    ('Quelle quantité de fioul domestique commander ?', '<p>La livraison commence à 250 litres. Sur une année, tout dépend de la surface de la maison et de vos habitudes : une maison moyenne consomme en général entre 1 000 et 2 000 litres, selon son isolation et la longueur de l’hiver.</p>'),
-    ('Qu’apporte le gazole non routier (GNR) ?', '<p>Le GNR est fait pour les machines agricoles, les engins de chantier et le matériel industriel. Sa composition ménage les moteurs, leur garde toute leur puissance et, grâce à sa faible teneur en soufre, respecte les normes environnementales.</p>'),
-    ('Comment commander chez Jugla Combustibles ?', '<p>Trois possibilités : appelez-nous au <strong>06 37 44 78 03</strong>, écrivez à <strong>contact@jugla-combustibles.fr</strong> ou remplissez le formulaire de cette page. Nous vous conseillons et nous fixons ensemble la date de livraison, sans tarder.</p>'),
+    ('Comment se passe une commande ?', '<p>Appelez-nous au <strong>06 37 44 78 03</strong>, écrivez à <strong>contact@jugla-combustibles.fr</strong> ou utilisez le formulaire ci-dessus. Avant de vous engager, nous vous confirmons le produit, la quantité, le prix total et la date de livraison.</p>'),
+    ('Y a-t-il une quantité minimum ?', '<p>Le bois se livre à partir de <strong>1 stère</strong>, le fioul domestique à partir de <strong>250 litres</strong>. Pour le gazole non routier, appelez-nous : la quantité dépend de votre matériel et de votre stockage.</p>'),
+    ('Dans quelles communes livrez-vous ?', '<p>Dans un rayon de 40 km autour de Lesparre-Médoc : Hourtin, Vendays-Montalivet, Pauillac, Saint-Vivien-Médoc, Soulac et les communes voisines. Nous livrons aussi ailleurs en Gironde : demandez-nous.</p>'),
+    ('Dois-je être présent à la livraison ?', '<p>Oui, vous ou une personne de confiance, au créneau convenu. Pour le fioul et le GNR, indiquez-nous la place disponible dans votre cuve ; pour le bois, l’endroit où le décharger et la façon d’y accéder.</p>'),
+    ('Comment puis-je payer ?', '<p>Les particuliers règlent à la livraison, par carte bancaire, chèque, virement ou en espèces dans la limite légale. Les professionnels reçoivent une facture payable à 20 jours, sauf accord différent.</p>'),
+    ('Livrez-vous aussi les professionnels ?', '<p>Oui : exploitations agricoles, entreprises du bâtiment et des travaux publics et artisans. Nous livrons le gazole non routier pour vos engins et le bois directement sur votre site.</p>'),
 ]
 
 PAGES['contact'] = {
@@ -205,7 +199,7 @@ PAGES['contact'] = {
          'intro': 'Appelez-nous, écrivez-nous ou passez au dépôt de Lesparre-Médoc : nous vous répondons et nous fixons ensemble la date de livraison.',
          'image': 'bois-contact', 'alt': 'Bûches de bois de chauffage empilées'},
         {'type': 'contact'},
-        {'type': 'faq', 'titre': 'Les réponses aux questions qu’on nous pose le plus souvent', 'items': FAQ_CONTACT},
+        {'type': 'faq', 'titre': 'Commander, être livré, payer : l’essentiel', 'items': FAQ_CONTACT},
     ]
 }
 
