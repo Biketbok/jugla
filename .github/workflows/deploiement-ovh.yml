@@ -50,6 +50,9 @@ jobs:
             CLAUDE.md
             README.md
             .nojekyll
+            refonte/**
+            vercel.json
+            dist/**
 
       # Secrets du formulaire de contact : écrits dans formulaire/config.php, HORS de www/
       # (non servi par le web), à partir des secrets GitHub. Sur claude/** : fichier

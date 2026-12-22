@@ -7,15 +7,16 @@ Ce fichier porte l'état du projet. Il se met à jour au fil des décisions.
 
 - Client : Ets JUGLA (Jugla Combustibles, Lesparre-Médoc) — bois de
   chauffage, fioul domestique, gazole non routier.
-- Site : copie statique à l'identique (HTML/CSS/JS/images) de l'ancien
-  WordPress/Divi `jugla-combustibles-medoc.fr`, réalisée le 17/11/2026
-  avec l'accord du client. 8 pages, 11 Mo, aucun build.
+- Site : à l'origine copie statique de l'ancien WordPress/Divi
+  `jugla-combustibles-medoc.fr` (17/11/2026). Depuis le 22/12/2026 :
+  nouveau design « Estuaire », HTML/CSS propre généré par
+  `refonte/construire.py` (voir plus bas). 8 pages.
 - **Domaine principal : `jugla-combustibles.fr`** (décision de Jean du
   10/12/2026). `jugla-combustibles-medoc.fr` redirige en 301 vers lui,
   page par page.
 - Repo : `Biketbok/jugla` (privé), branche `main` = production.
 
-## État au 16/12/2026 (étape 1 et référencement faits — étape 2 terminée : `.fr` et medoc sur Google — étape 3 faite : formulaire en production, vérifié — optimisation : lot 1 sans le client en PR)
+## État au 22/12/2026 (étape 1 et référencement faits — étape 2 terminée : `.fr` et medoc sur Google — étape 3 faite : formulaire en production, vérifié — optimisation : lot 1 en production — nouveau design B « Estuaire » en production)
 
 ### Fait
 
@@ -294,14 +295,44 @@ Pareil, fais trois versions. » Les habillages sont retirés.
   photos Unsplash.
 - Vercel `jugla-v2-preprod` : `buildCommand` = `python3
   refonte/construire.py`, `outputDirectory` = `dist`.
-- **Avant toute fusion sur `main`** : générer le design choisi à la
-  racine (préfixe vide) à la place des pages Divi, retirer `refonte/`
-  du déploiement, `vercel.json` et les restes WordPress inutiles, mettre
-  à jour `verifier-site.py` et vérifier ce que `deploiement-ovh.yml`
-  envoie.
 - Éprouvé en local sous Apache (`dist/`) : 3 designs × 8 pages, bureau
   et mobile, aucune ressource en erreur, aucune erreur console, aucun
   débordement horizontal.
+
+### Design B « Estuaire » en production — 22/12/2026
+
+Décision de Jean (22/12/2026, 10:32) : « mets l'estuaire en ligne sur
+ovh choix B ».
+- Le site servi est désormais généré : `python3 refonte/construire.py
+  --production b` écrit les 8 pages à la racine, plus `assets/`
+  (`style.css`, `formulaire.js`, polices Manrope), avec un paramètre de
+  version `?v=<empreinte>` contre le cache navigateur. **Toute
+  modification de texte ou de style se fait dans `refonte/`, puis on
+  régénère** ; ne pas éditer les `index.html` à la main.
+- Métadonnées (titres, descriptions, canoniques, Open Graph, JSON-LD,
+  balise `google-site-verification`) et texte des pages légales :
+  `refonte/donnees/pages.json`, extrait des anciennes pages le
+  22/12/2026.
+- Retirés : thème et extensions Divi/WordPress (`wp-content/themes`,
+  `plugins`, `et-cache`, `wp-includes`), bandeau cookies Complianz,
+  **GA4 `G-VKQ2EYQ6GJ`** (aucun cookie déposé, donc plus de bandeau ;
+  hypothèse de Claude, à confirmer par Jean), ancien
+  `formulaire-contact.js`, `images/cadre.png` et `motif-points.png`.
+  Restent dans `wp-content/uploads/2025/01/` : logo (png, webp) et
+  favicon, aux mêmes adresses (JSON-LD).
+- Conservés : `contact.php`, `.htaccess`, `robots.txt`, `sitemap.xml`
+  (`lastmod` au 22/12/2026), adresses des 8 pages.
+- `deploiement-ovh.yml` n'envoie pas `refonte/`, `vercel.json`, `dist/`.
+  `verification-en-ligne.yml` contrôle `/assets/formulaire.js`.
+  `verifier-site.py` échoue si une trace de Divi/WordPress, le
+  sélecteur ou un `noindex` de la préproduction est servi.
+- Éprouvé en local sous Apache avec le `.htaccess` : 8 pages en 200,
+  41 ressources, 0 hors 200, aucune erreur console, aucun débordement
+  (bureau et mobile) ; formulaire : champs vides signalés, envoi reçu
+  par `contact.php` (serveur PHP local, sans configuration Gmail).
+- À reprendre : les mentions légales et la politique de confidentialité
+  parlent encore de GA4 et de cookies (texte d'origine, à revoir avec
+  Robert) ; le projet Vercel `jugla-v2-preprod` peut être supprimé.
 
 ### Lot optimisation 1 du 16/12/2026 — sans le client (branche `claude/project-thread-czp67l`)
 

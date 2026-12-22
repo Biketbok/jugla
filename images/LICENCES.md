@@ -25,13 +25,12 @@ converties en WebP/JPEG pour le site.
 Icônes `icone-bois.svg`, `icone-fioul.svg`, `icone-gnr.svg` : Lucide
 (lucide-static 1.94.0, `flame-kindling`, `truck`, `fuel`), licence ISC.
 
-`cadre.png` et `motif-points.png` : dessinés pour le site (Pillow).
-
 Logo et favicon (`wp-content/uploads/2025/01/logo-*`, `favicon*`) :
 propriété de la cliente (déclaration de Jean, 21/12/2026). Les
 métadonnées d'auteur de l'ancien prestataire ont été retirées du favicon.
 
-Polices des variantes graphiques (`variantes/polices/`, paquets
-@fontsource) : Fraunces, Source Sans 3, Manrope, Oswald, IBM Plex Sans,
-toutes sous licence SIL Open Font License 1.1. Auto-hébergées (aucun
+Polices (`refonte/polices/`, paquets @fontsource) : Fraunces, Source
+Sans 3, Manrope, Oswald, IBM Plex Sans, toutes sous licence SIL Open
+Font License 1.1. Le site en ligne (design B) n'utilise que Manrope
+(`assets/polices/`). Auto-hébergées (aucun
 appel à Google Fonts).

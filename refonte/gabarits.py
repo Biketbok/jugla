@@ -50,8 +50,9 @@ class Base:
     cle = ''
     nom = ''
 
-    def __init__(self, base):
-        self.base = base  # préfixe des liens internes, ex. '/a'
+    def __init__(self, base, version=''):
+        self.base = base  # préfixe des liens internes : '/b' en préproduction, '' en production
+        self.v = f'?v={version}' if version else ''
 
     def lien(self, cle):
         return self.base + C.CHEMINS[cle]
@@ -104,11 +105,11 @@ class Base:
         return (f'<!DOCTYPE html>\n<html lang="fr">\n<head>\n<meta charset="utf-8">\n'
                 f'<meta name="viewport" content="width=device-width, initial-scale=1">\n{tete}\n'
                 f'<link rel="icon" href="/wp-content/uploads/2025/01/favicon.png">\n'
-                f'<link rel="stylesheet" href="{self.base}/assets/style.css">\n</head>\n'
+                f'<link rel="stylesheet" href="{self.base}/assets/style.css{self.v}">\n</head>\n'
                 f'<body class="design-{self.cle} page-{cle_page}">\n'
                 f'<a class="evitement" href="#contenu">Aller au contenu</a>\n'
                 f'{self.entete(cle_page)}\n<main id="contenu">{self.corps(cle_page, blocs_legaux)}</main>\n'
-                f'{self.pied()}\n<script src="{self.base}/assets/formulaire.js" defer></script>\n</body>\n</html>\n')
+                f'{self.pied()}\n<script src="{self.base}/assets/formulaire.js{self.v}" defer></script>\n</body>\n</html>\n')
 
 
 # =====================================================================
@@ -353,8 +354,8 @@ class Cc(Base):
 <div class="c-pied-grille"><p>{"<br>".join(C.ADRESSE)}</p><p><a href="{C.TEL_LIEN}">{C.TEL}</a><br><a href="mailto:{C.EMAIL}">{C.EMAIL}</a></p><p>{"<br>".join(C.HORAIRES)}</p><nav>{legaux}</nav></div>
 <p class="c-copy">© 2026 Jugla Combustibles</p></footer>'''
 
-    def __init__(self, base):
-        super().__init__(base)
+    def __init__(self, base, version=''):
+        super().__init__(base, version)
         self.n = 0
 
     def num(self):

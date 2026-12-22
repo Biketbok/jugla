@@ -1,9 +1,15 @@
 #!/usr/bin/env python3
-"""Construit dist/ pour la préproduction : trois designs (/a/, /b/, /c/),
-mêmes contenus, mêmes adresses de pages sous chaque préfixe.
-Les métadonnées (titre, description, canonique, Open Graph, JSON-LD) sont
-reprises des pages actuelles ; le texte des pages légales aussi."""
+"""Construit le site à partir de contenu.py et gabarits.py.
+
+  python3 refonte/construire.py               -> dist/ (préproduction : /a/, /b/, /c/)
+  python3 refonte/construire.py --production b -> design B à la racine du dépôt (OVH)
+
+Les métadonnées (titre, description, canonique, Open Graph, JSON-LD) et le
+texte des pages légales sont dans donnees/pages.json, extraits le 22/12/2026
+des anciennes pages (fonctions source, tete et legal, gardées pour mémoire)."""
+import hashlib
 import html
+import json
 import os
 import re
 import shutil
@@ -81,7 +87,47 @@ def copier(src, dst):
     shutil.copy2(src, dst)
 
 
+def assets(D, base_dir):
+    """Polices, feuille de style et script du formulaire d'un design. Renvoie
+    une empreinte courte du contenu (paramètre de version contre le cache)."""
+    faces = ''.join(
+        f'@font-face{{font-family:"{fam}";src:url(polices/{fic}.woff2) format("woff2");font-weight:{w};font-style:normal;font-display:swap}}\n'
+        for fam, fic, w in POLICES[D.cle])
+    for fam, fic, w in POLICES[D.cle]:
+        copier(os.path.join(ICI, 'polices', fic + '.woff2'), os.path.join(base_dir, 'assets/polices', fic + '.woff2'))
+    commun = open(os.path.join(ICI, 'commun.css'), encoding='utf-8').read()
+    css = faces + commun + open(os.path.join(ICI, D.cle + '.css'), encoding='utf-8').read()
+    js = open(os.path.join(ICI, 'formulaire.js'), encoding='utf-8').read()
+    os.makedirs(os.path.join(base_dir, 'assets'), exist_ok=True)
+    with open(os.path.join(base_dir, 'assets/style.css'), 'w', encoding='utf-8') as f:
+        f.write(css)
+    with open(os.path.join(base_dir, 'assets/formulaire.js'), 'w', encoding='utf-8') as f:
+        f.write(js)
+    return hashlib.sha256((css + js).encode()).hexdigest()[:8]
+
+
+def ecrire_pages(d, base_dir, donnees, avec_selecteur):
+    for cle in C.PAGES:
+        page = d.page(cle, donnees['tetes'][cle], donnees['legaux'].get(cle))
+        if avec_selecteur:
+            page = page.replace('</body>', selecteur(d.cle, C.CHEMINS[cle]) + '\n</body>')
+        dossier = os.path.join(base_dir, C.CHEMINS[cle].strip('/'))
+        os.makedirs(dossier, exist_ok=True)
+        with open(os.path.join(dossier, 'index.html'), 'w', encoding='utf-8') as f:
+            f.write(page)
+
+
+def production(cle_design):
+    """Écrit le design choisi à la racine du dépôt (site servi par OVH)."""
+    donnees = json.load(open(os.path.join(ICI, 'donnees/pages.json'), encoding='utf-8'))
+    D = next(x for x in G.DESIGNS if x.cle == cle_design)
+    version = assets(D, RACINE)
+    ecrire_pages(D('', version), RACINE, donnees, False)
+    print(f'production : design {D.cle.upper()} « {D.nom} » écrit à la racine (version {version})')
+
+
 def main():
+    donnees = json.load(open(os.path.join(ICI, 'donnees/pages.json'), encoding='utf-8'))
     if os.path.exists(DIST):
         shutil.rmtree(DIST)
     os.makedirs(DIST)
@@ -89,37 +135,10 @@ def main():
                     ignore=shutil.ignore_patterns('*.md'))
     for f in ('logo-Jugla-Combustibles-.webp', 'logo-Jugla-Combustibles-.png', 'favicon.png'):
         copier(os.path.join(RACINE, 'wp-content/uploads/2025/01', f), os.path.join(DIST, 'wp-content/uploads/2025/01', f))
-    for f in ('robots.txt',):
-        if os.path.exists(os.path.join(RACINE, f)):
-            copier(os.path.join(RACINE, f), os.path.join(DIST, f))
-
-    sources = {k: source(k) for k in C.PAGES}
-    tetes = {k: tete(k, s) for k, s in sources.items()}
-    legaux = {k: legal(sources[k]) for k in ('mentions', 'confidentialite', 'cgv')}
-    commun = open(os.path.join(ICI, 'commun.css'), encoding='utf-8').read()
-
     for D in G.DESIGNS:
-        d = D('/' + D.cle)
         base = os.path.join(DIST, D.cle)
-        faces = ''.join(
-            f'@font-face{{font-family:"{fam}";src:url(polices/{fic}.woff2) format("woff2");font-weight:{w};font-style:normal;font-display:swap}}\n'
-            for fam, fic, w in POLICES[D.cle])
-        for fam, fic, w in POLICES[D.cle]:
-            copier(os.path.join(ICI, 'polices', fic + '.woff2'), os.path.join(base, 'assets/polices', fic + '.woff2'))
-        css = faces + commun + open(os.path.join(ICI, D.cle + '.css'), encoding='utf-8').read()
-        os.makedirs(os.path.join(base, 'assets'), exist_ok=True)
-        with open(os.path.join(base, 'assets/style.css'), 'w', encoding='utf-8') as f:
-            f.write(css)
-        copier(os.path.join(ICI, 'formulaire.js'), os.path.join(base, 'assets/formulaire.js'))
-        for cle in C.PAGES:
-            page = d.page(cle, tetes[cle], legaux.get(cle))
-            page = page.replace('</body>', selecteur(D.cle, C.CHEMINS[cle]) + '\n</body>')
-            dossier = os.path.join(base, C.CHEMINS[cle].strip('/'))
-            os.makedirs(dossier, exist_ok=True)
-            with open(os.path.join(dossier, 'index.html'), 'w', encoding='utf-8') as f:
-                f.write(page)
-
-    # page d'entrée de la préproduction
+        version = assets(D, base)
+        ecrire_pages(D('/' + D.cle, version), base, donnees, True)
     cartes = ''.join(f'<li><a href="/{D.cle}/"><strong>{D.cle.upper()} · {D.nom}</strong></a></li>' for D in G.DESIGNS)
     with open(os.path.join(DIST, 'index.html'), 'w', encoding='utf-8') as f:
         f.write('<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
@@ -130,4 +149,7 @@ def main():
 
 
 if __name__ == '__main__':
-    main()
+    if len(sys.argv) == 3 and sys.argv[1] == '--production':
+        production(sys.argv[2])
+    else:
+        main()
