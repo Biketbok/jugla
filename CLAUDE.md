@@ -345,9 +345,32 @@ ovh choix B ».
   41 ressources, 0 hors 200, aucune erreur console, aucun débordement
   (bureau et mobile) ; formulaire : champs vides signalés, envoi reçu
   par `contact.php` (serveur PHP local, sans configuration Gmail).
-- À reprendre : les mentions légales et la politique de confidentialité
-  parlent encore de GA4 et de cookies (texte d'origine, à revoir avec
-  Robert) ; le projet Vercel `jugla-v2-preprod` peut être supprimé.
+- Pages légales : reprises le 22/12/2026 (voir ci-dessous).
+
+### Pages légales réécrites — 22/12/2026 (branche `claude/project-thread-6725y5`, en attente de l'accord de Jean)
+
+Demande de Jean (22/12/2026) : « modifie tout et utilise les coordonnées de
+la page contact », après l'audit de Robert (skill robert-juridique).
+- Mentions légales, confidentialité et CGV entièrement réécrites, dans
+  `refonte/donnees/pages.json` (clé `legaux`, blocs `[balise, html]`),
+  puis régénérées. Coordonnées = page contact ; le 05 56 41 01 34 est retiré.
+- Hypothèses de Claude, à valider : Sara Jugla directrice de la
+  publication (gérante depuis le 06/08/2026 selon Pappers) ; demandes
+  gardées 3 ans ; fioul et GNR annulables jusqu'au remplissage de la cuve ;
+  bois rétractable 14 jours ; 20 % d'absence remplacés par le coût réel
+  annoncé ; pénalités des professionnels à 3 fois le taux légal ; gasoil
+  retiré (absent du site).
+- **À compléter par la cliente** : coordonnées du médiateur de la
+  consommation (obligatoires, L. 616-1), estimation du coût de retour du
+  bois, accord sur les CGV.
+- Formulaire de contact : mention d'information et lien vers la
+  confidentialité. `contact.php` efface les empreintes d'IP de plus de
+  24 h (durée annoncée dans la politique).
+- `verifier-site.py` échoue si un ancien texte légal est servi.
+- Téléphone d'OVH (09 72 10 10 07) relevé sur le forum OVHcloud, pas sur
+  une page officielle.
+- Le projet Vercel `jugla-v2-preprod` est supprimé ; les prochaines
+  préproductions se feront sur OVH (décision de Jean du 22/12/2026).
 
 ### Lot optimisation 1 du 16/12/2026 — sans le client — en production, vérifié en ligne
 

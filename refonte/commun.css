@@ -21,6 +21,8 @@ details>summary{cursor:pointer}
 .jf-form{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}
 .jf-champ{display:flex;flex-direction:column;gap:6px}
 .jf-large,.jf-form .bouton,.jf-message{grid-column:1/-1}
+.jf-info{margin:0;font-size:.88em}
+.legal ul{margin:0 0 1em;padding:0}
 .jf-form label{font-weight:600;font-size:.95em}
 .jf-form input,.jf-form select,.jf-form textarea{font:inherit;padding:12px 14px;width:100%;color:inherit;background:#fff}
 .jf-form [aria-invalid="true"]{outline:2px solid #c0262d;outline-offset:1px}

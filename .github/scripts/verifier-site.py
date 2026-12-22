@@ -53,4 +53,10 @@ REGRESSIONS=["user-scalable=0","silentcaptcha","et_pb_","/wp-content/themes/","/
 for p,t in corps.items():
     for x in REGRESSIONS:
         if x in t: vieux.append(p); print("::error::%s encore servi sur %s"%(x,p))
+# 22/12/2026 (pages légales réécrites) : plus rien du texte d'origine, faux ou hors sujet.
+LEGALES=["/mention-legales/","/politique-de-confidentialite/","/conditions-generales-de-vente/"]
+for p in LEGALES:
+    for x in ["JUGLE","allorayures","titre d’exemple","Google Analytics","GOOGLE ANALYTICS","05 56 41 01 34","20% de la commande"]:
+        if x in corps[p]: vieux.append(p); print("::error::ancien texte légal « %s » encore servi sur %s"%(x,p))
+if "Sara Jugla" not in corps["/mention-legales/"]: vieux.append("directrice de la publication"); print("::error::directrice de la publication absente des mentions légales")
 sys.exit(1 if bad or vieux or not mail_ok else 0)
