@@ -54,9 +54,15 @@ for p,t in corps.items():
     for x in REGRESSIONS:
         if x in t: vieux.append(p); print("::error::%s encore servi sur %s"%(x,p))
 # 22/12/2026 (pages légales réécrites) : plus rien du texte d'origine, faux ou hors sujet.
+# Sur une branche claude/**, le site en ligne est encore celui de main : simple avertissement.
+import os
+BRANCHE=os.environ.get("GITHUB_REF","").startswith("refs/heads/claude/")
+def ancien_legal(msg):
+    print("::%s::%s"%("warning" if BRANCHE else "error",msg))
+    if not BRANCHE: vieux.append(msg)
 LEGALES=["/mention-legales/","/politique-de-confidentialite/","/conditions-generales-de-vente/"]
 for p in LEGALES:
     for x in ["JUGLE","allorayures","titre d’exemple","Google Analytics","GOOGLE ANALYTICS","05 56 41 01 34","20% de la commande"]:
-        if x in corps[p]: vieux.append(p); print("::error::ancien texte légal « %s » encore servi sur %s"%(x,p))
-if "Sara Jugla" not in corps["/mention-legales/"]: vieux.append("directrice de la publication"); print("::error::directrice de la publication absente des mentions légales")
+        if x in corps[p]: ancien_legal("ancien texte légal « %s » encore servi sur %s"%(x,p))
+if "Sara Jugla" not in corps["/mention-legales/"]: ancien_legal("directrice de la publication absente des mentions légales")
 sys.exit(1 if bad or vieux or not mail_ok else 0)
