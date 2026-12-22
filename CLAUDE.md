@@ -119,8 +119,11 @@ Ce fichier porte l'état du projet. Il se met à jour au fil des décisions.
   « Total »** sur les deux propriétés. La cliente reste seule
   propriétaire, et c'est elle qui détient le changement d'adresse et la
   gestion des utilisateurs. `sitemap.xml` envoyé sur la propriété `.fr`
-  (Jean, 22/12/2026). Reste : retirer la balise `google-site-verification`
-  héritée du WordPress, puis suivre l'indexation et le transfert medoc. Ne pas
+  (Jean, 22/12/2026). Balise `google-site-verification` héritée du
+  WordPress (propriétaire inconnu, peut-être l'ancien prestataire)
+  **retirée des 8 pages le 22/12/2026** à la demande de Jean ;
+  `verifier-site.py` échoue si elle revient. Reste : suivre l'indexation
+  et le transfert medoc. Ne pas
   retirer le TXT Google valide de chaque zone (`.fr` : `QndegbzA…cnBY`,
   medoc : `5N4eP0IP…`) : il porte aussi la vérification Search Console
   (les 3 variantes inutiles du `.fr` restent supprimables).
@@ -324,8 +327,8 @@ ovh choix B ».
   version `?v=<empreinte>` contre le cache navigateur. **Toute
   modification de texte ou de style se fait dans `refonte/`, puis on
   régénère** ; ne pas éditer les `index.html` à la main.
-- Métadonnées (titres, descriptions, canoniques, Open Graph, JSON-LD,
-  balise `google-site-verification`) et texte des pages légales :
+- Métadonnées (titres, descriptions, canoniques, Open Graph, JSON-LD)
+  et texte des pages légales :
   `refonte/donnees/pages.json`, extrait des anciennes pages le
   22/12/2026.
 - Retirés : thème et extensions Divi/WordPress (`wp-content/themes`,

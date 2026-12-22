@@ -32,7 +32,7 @@ POLICES = {
           ('IBM Plex Sans', 'ibm-plex-sans-latin-400-normal', 400), ('IBM Plex Sans', 'ibm-plex-sans-latin-600-normal', 600)],
 }
 
-META = re.compile(r'<(?:title>[\s\S]*?</title>|meta\s+(?:name|property)="(?:description|robots|og:[^"]+|twitter:[^"]+|article:[^"]+|google-site-verification)"[^>]*>|link\s+rel="canonical"[^>]*>|script\s+type="application/ld\+json"[^>]*>[\s\S]*?</script>)')
+META = re.compile(r'<(?:title>[\s\S]*?</title>|meta\s+(?:name|property)="(?:description|robots|og:[^"]+|twitter:[^"]+|article:[^"]+)"[^>]*>|link\s+rel="canonical"[^>]*>|script\s+type="application/ld\+json"[^>]*>[\s\S]*?</script>)')
 
 
 def source(cle):

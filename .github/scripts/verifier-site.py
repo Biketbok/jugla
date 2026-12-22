@@ -48,8 +48,8 @@ if "OVH SAS" not in corps["/mention-legales/"]: vieux.append("hébergeur OVH abs
 mail_ok=all(MAIL in corps[p] for p in ["/contactez-jugla-combustibles-energie/","/conditions-generales-de-vente/","/mention-legales/"])
 print("::notice::adresse %s servie sur contact, CGV et mentions légales : %s ; pages avec une trace de l'ancien site : %d"%(MAIL,"oui" if mail_ok else "NON",len(vieux)))
 # 16/12/2026 (lot optimisation 1) : zoom mobile autorisé, plus de script anti-bot WordPress mort.
-# 22/12/2026 (design B « Estuaire ») : plus rien de Divi ni de WordPress, ni le sélecteur ou le noindex de la préproduction.
-REGRESSIONS=["user-scalable=0","silentcaptcha","et_pb_","/wp-content/themes/","/wp-includes/","jugla-versions","noindex"]
+# 22/12/2026 (design B « Estuaire ») : plus de balise google-site-verification héritée (Jean) ; plus rien de Divi ni de WordPress, ni le sélecteur ou le noindex de la préproduction.
+REGRESSIONS=["user-scalable=0","silentcaptcha","et_pb_","/wp-content/themes/","/wp-includes/","jugla-versions","noindex","google-site-verification"]
 for p,t in corps.items():
     for x in REGRESSIONS:
         if x in t: vieux.append(p); print("::error::%s encore servi sur %s"%(x,p))
