@@ -4,3 +4,4 @@ config.php
 
 # Préproduction construite par variantes/construire.py
 dist/
+__pycache__/

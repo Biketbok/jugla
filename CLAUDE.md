@@ -257,31 +257,51 @@ cliente** (gardé), « fais juste une preview ».
   Apache : 8 pages en 200, 101 ressources, 0 hors 200, aucune erreur
   console.
 
-### Trois variantes graphiques de la v2 — 22/12/2026 (même branche, préproduction)
+### Trois nouveaux designs — 22/12/2026 (même branche, préproduction)
 
-Retour de Jean (22/12) : la v2 et le site en ligne sont trop proches
-graphiquement ; il demande trois versions aux couleurs et au style
-différents.
-- `variantes/construire.py` construit `dist/` (ignoré par Git) : la v2 à
-  la racine, et `/a/`, `/b/`, `/c/`, chacune avec ses couleurs (le vert
-  `#0db864`, le jaune `#fcaf17`, le brun `#210b00` et le noir remplacés
-  dans le HTML et le CSS Divi), ses polices auto-hébergées
-  (`variantes/polices/`, OFL) et sa feuille `variantes/<x>.css`
-  (boutons, angles, titres, en-tête, FAQ). Un sélecteur flottant en bas
-  de chaque page passe d'une version à l'autre sur la même page.
-  - A « Braise » : crème, brun et orange braise, titres Fraunces
-    (empattements), boutons au trait, angles nets.
-  - B « Estuaire » : sable et bleu marine, tout en Manrope, boutons en
-    pilule, cartes arrondies avec ombre.
-  - C « Atelier » : papier crème, noir et rouge, titres Oswald en
-    capitales soulignés, boutons à ombre portée, cadres épais.
+Retours de Jean (22/12) : la v2 et le site en ligne sont trop proches ;
+trois habillages (couleurs, polices) sur la mise en page Divi ont été
+faits le matin (A Braise, B Estuaire, C Atelier), puis jugés
+insuffisants : « vu que tu as gardé la même arborescence et le même
+design, ce n'est pas suffisant. Il faut que tu changes aussi le design.
+Pareil, fais trois versions. » Les habillages sont retirés.
+- Refonte en HTML/CSS propre, **sans Divi ni une ligne du code de
+  l'agence**, dans `refonte/` :
+  - `contenu.py` : textes de la v2 en sections typées (bandeau, produits,
+    chiffres, atouts, texte + image, FAQ…), indépendants du design.
+    Photos désignées par leur nom (`images/<nom>.webp`) : remplacer une
+    photo = remplacer le fichier ou changer le nom ici.
+  - `gabarits.py` : trois compositions différentes, chacune avec son
+    en-tête, son bandeau, l'ordre et la forme de ses sections, son pied.
+    A « Braise » (logo centré, bandeau coupé texte/photo, colonnes
+    numérotées, alternance texte/photo, FAQ ouverte en deux colonnes) ;
+    B « Estuaire » (barre fixe, photo arrondie et carte qui la chevauche,
+    tuiles de chiffres, cartes, FAQ dépliable) ; C « Atelier » (menu en
+    colonne fixe à gauche, titre géant sans photo, sections numérotées,
+    tableaux, traits épais).
+  - `commun.css`, `a.css`, `b.css`, `c.css`, `polices/` (OFL),
+    `formulaire.js` (mêmes champs vers `/contact.php`, sans Divi).
+  - `construire.py` : produit `dist/a/`, `dist/b/`, `dist/c/` (mêmes
+    adresses de pages sous chaque préfixe), reprend des pages actuelles
+    titres, descriptions, canoniques, Open Graph, JSON-LD et le texte des
+    pages légales ; sélecteur de version en bas de page. Sans dépendance
+    Python externe (build Vercel).
+- Hypothèses de Claude, signalées à Jean : **adresses des pages
+  conservées** (référencement) ; faits et pages légales inchangés ; le
+  formulaire ne marche pas en préproduction (pas de PHP chez Vercel) ;
+  GA4 et bandeau cookies non repris dans les maquettes.
+- Jean cherche des photos réelles chez la cliente (22/12) ; en attendant,
+  photos Unsplash.
 - Vercel `jugla-v2-preprod` : `buildCommand` = `python3
-  variantes/construire.py`, `outputDirectory` = `dist`.
-- **Avant toute fusion sur `main`** : figer la variante choisie dans les
-  vrais fichiers, retirer `variantes/` et `vercel.json`, et vérifier que
-  `deploiement-ovh.yml` n'envoie rien d'autre.
-- Éprouvé en local sous Apache (`dist/`) : 3 variantes × 5 pages,
-  aucune ressource en erreur, aucune erreur console.
+  refonte/construire.py`, `outputDirectory` = `dist`.
+- **Avant toute fusion sur `main`** : générer le design choisi à la
+  racine (préfixe vide) à la place des pages Divi, retirer `refonte/`
+  du déploiement, `vercel.json` et les restes WordPress inutiles, mettre
+  à jour `verifier-site.py` et vérifier ce que `deploiement-ovh.yml`
+  envoie.
+- Éprouvé en local sous Apache (`dist/`) : 3 designs × 8 pages, bureau
+  et mobile, aucune ressource en erreur, aucune erreur console, aucun
+  débordement horizontal.
 
 ### Lot optimisation 1 du 16/12/2026 — sans le client (branche `claude/project-thread-czp67l`)
 

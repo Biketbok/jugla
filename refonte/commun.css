@@ -1,0 +1,38 @@
+/* Base commune aux trois designs */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;font-size:17px;line-height:1.6}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+h1,h2,h3{margin:0 0 .5em;line-height:1.15}
+p{margin:0 0 1em}
+figure{margin:0}
+.conteneur{width:min(1180px,100% - 40px);margin-inline:auto}
+.conteneur-etroit{width:min(820px,100% - 40px);margin-inline:auto}
+.evitement{position:absolute;left:-9999px;top:0;z-index:100;background:#000;color:#fff;padding:10px 16px}
+.evitement:focus{left:10px;top:10px}
+.bouton{display:inline-flex;align-items:center;justify-content:center;gap:.5em;text-decoration:none;cursor:pointer;border:0;font:inherit;font-weight:700}
+.menu-mobile{display:none}
+.menu-mobile summary{list-style:none;cursor:pointer}
+.menu-mobile summary::-webkit-details-marker{display:none}
+.menu-mobile nav a{display:block;text-decoration:none}
+details>summary{cursor:pointer}
+/* formulaire */
+.jf-form{display:grid;grid-template-columns:1fr 1fr;gap:16px 18px}
+.jf-champ{display:flex;flex-direction:column;gap:6px}
+.jf-large,.jf-form .bouton,.jf-message{grid-column:1/-1}
+.jf-form label{font-weight:600;font-size:.95em}
+.jf-form input,.jf-form select,.jf-form textarea{font:inherit;padding:12px 14px;width:100%;color:inherit;background:#fff}
+.jf-form [aria-invalid="true"]{outline:2px solid #c0262d;outline-offset:1px}
+.jf-piege{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+.jf-message:empty{display:none}
+.jf-erreur{color:#a3161c;font-weight:600}
+.jf-succes{font-weight:700;padding:18px;background:#e7f4ea;color:#14532d}
+/* pages légales */
+.legal{max-width:820px;margin:0 auto;padding:56px 20px 80px}
+.legal h1{font-size:clamp(30px,5vw,46px)}
+.legal h2{font-size:1.45em;margin-top:1.6em}
+.legal h3{font-size:1.15em;margin-top:1.3em}
+.legal li{margin:0 0 .4em 1.2em;display:list-item;list-style:disc}
+.legal p,.legal li,.legal a{overflow-wrap:anywhere}
+@media (max-width:640px){.jf-form{grid-template-columns:1fr}}
