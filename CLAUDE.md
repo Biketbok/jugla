@@ -257,6 +257,32 @@ cliente** (gardé), « fais juste une preview ».
   Apache : 8 pages en 200, 101 ressources, 0 hors 200, aucune erreur
   console.
 
+### Trois variantes graphiques de la v2 — 22/12/2026 (même branche, préproduction)
+
+Retour de Jean (22/12) : la v2 et le site en ligne sont trop proches
+graphiquement ; il demande trois versions aux couleurs et au style
+différents.
+- `variantes/construire.py` construit `dist/` (ignoré par Git) : la v2 à
+  la racine, et `/a/`, `/b/`, `/c/`, chacune avec ses couleurs (le vert
+  `#0db864`, le jaune `#fcaf17`, le brun `#210b00` et le noir remplacés
+  dans le HTML et le CSS Divi), ses polices auto-hébergées
+  (`variantes/polices/`, OFL) et sa feuille `variantes/<x>.css`
+  (boutons, angles, titres, en-tête, FAQ). Un sélecteur flottant en bas
+  de chaque page passe d'une version à l'autre sur la même page.
+  - A « Braise » : crème, brun et orange braise, titres Fraunces
+    (empattements), boutons au trait, angles nets.
+  - B « Estuaire » : sable et bleu marine, tout en Manrope, boutons en
+    pilule, cartes arrondies avec ombre.
+  - C « Atelier » : papier crème, noir et rouge, titres Oswald en
+    capitales soulignés, boutons à ombre portée, cadres épais.
+- Vercel `jugla-v2-preprod` : `buildCommand` = `python3
+  variantes/construire.py`, `outputDirectory` = `dist`.
+- **Avant toute fusion sur `main`** : figer la variante choisie dans les
+  vrais fichiers, retirer `variantes/` et `vercel.json`, et vérifier que
+  `deploiement-ovh.yml` n'envoie rien d'autre.
+- Éprouvé en local sous Apache (`dist/`) : 3 variantes × 5 pages,
+  aucune ressource en erreur, aucune erreur console.
+
 ### Lot optimisation 1 du 16/12/2026 — sans le client (branche `claude/project-thread-czp67l`)
 
 Demande de Jean (« lance tout ce que tu peux faire en attendant le
