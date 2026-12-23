@@ -128,8 +128,7 @@ Ce fichier porte l'état du projet. Il se met à jour au fil des décisions.
   medoc : `5N4eP0IP…`) : il porte aussi la vérification Search Console
   (les 3 variantes inutiles du `.fr` restent supprimables).
 - Optimisation, lots qui attendent le client (audit du 16/12/2026) :
-  horaires réels (le site affiche 14h00–17h30 à l'accueil, 14h30–17h00
-  au contact ; les données structurées n'en portent plus), prix
+  prix
   indicatifs, types de fioul (« Ordinaire & Premium » contre « un seul
   type »), rognures (« au m³ » contre « 25 kg »), sens de « bois
   certifié », zone réelle (40 km ou toute la Gironde), photos réelles,
@@ -401,6 +400,31 @@ la page contact », après l'audit de Robert (skill robert-juridique).
   une page officielle.
 - Le projet Vercel `jugla-v2-preprod` est supprimé ; les prochaines
   préproductions se feront sur OVH (décision de Jean du 22/12/2026).
+
+### Réponses de la cliente reportées — 23/12/2026 (accord de Jean : « mets en ligne »)
+
+Réponses de Sara Jugla par mail (22/12/2026) :
+- Validés : annulation du fioul et du GNR jusqu'au remplissage, bois
+  rétractable 14 jours avec retour aux frais du client, coût réel du second
+  passage, pénalités des professionnels à 3 fois le taux légal, directrice de
+  la publication, coordonnées, conservation de 3 ans.
+- CGV : gasoil réintroduit (ventes occasionnelles) ; second passage = coût
+  d'une livraison identique + manutention ; retour du bois = transport +
+  temps de chargement, **montant estimé communiqué avant la commande** (Sara
+  n'a donné aucun montant).
+- Confidentialité : la gérante est seule à lire `contact@`.
+- Horaires justes : lundi-vendredi, 8h30-12h et 14h-17h30. Page contact
+  corrigée (elle affichait 14h30-17h00), horaires ajoutés au JSON-LD.
+- FAQ bois : « formulaire » retiré des commandes à distance (les CGV disent
+  que ce n'est pas une commande), frais de retour ajoutés.
+- 05 56 41 01 34 : encore actif, mais non affiché (coordonnées = page contact).
+- **Médiateur : adhésion en cours auprès de la Société de médiation
+  professionnelle, à ne pas citer pour le moment.** Les CGV rappellent
+  seulement le droit à la médiation et la liste officielle. À compléter dès
+  l'adhésion.
+- Demandes du formulaire : conservées dans la boîte Google Workspace de la
+  cliente, rien sur OVH. Suppression à 3 ans **manuelle** (recherche Gmail
+  `subject:"Demande site" older_than:3y`).
 
 ### Lot optimisation 1 du 16/12/2026 — sans le client — en production, vérifié en ligne
 
