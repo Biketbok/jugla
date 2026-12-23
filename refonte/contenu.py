@@ -7,7 +7,7 @@ TEL_LIEN = 'tel:0637447803'
 EMAIL = 'contact@jugla-combustibles.fr'
 ADRESSE = ['29 Cours Perrier de Larsan', '33340 Lesparre-Médoc']
 ITINERAIRE = 'https://www.google.com/maps/search/?api=1&query=29+Cours+Perrier+de+Larsan+33340+Lesparre-M%C3%A9doc'
-HORAIRES = ['Du lundi au vendredi', '8 h 30 – 12 h 00', '14 h 30 – 17 h 00']
+HORAIRES = ['Du lundi au vendredi', '8 h 30 – 12 h 00', '14 h 00 – 17 h 30']
 
 NAV = [
     ('accueil', '/', 'Accueil'),
@@ -94,7 +94,7 @@ FAQ_BOIS = [
     ('Combien de stères pour passer l’hiver ?', '<p>Repères pour une année :</p><ul><li><strong>Appoint ou petite surface :</strong> 5 à 8 stères.</li><li><strong>Maison moyenne chauffée au bois :</strong> 8 à 12 stères.</li><li><strong>Grande maison ou chauffage principal intensif :</strong> 12 stères et plus.</li></ul><p>Dans le doute, appelez-nous : on vous aide à estimer.</p>'),
     ('Chêne, acacia ou bois blanc : que choisir ?', '<p>Pour un poêle ou un insert qui tourne longtemps, le chêne. Pour une cheminée ouverte et une chaleur vive, l’acacia. Pour allumer et relancer le feu, le bois blanc. Un mélange d’essences reste le choix le plus économique pour un usage courant.</p>'),
     ('Que faut-il prévoir le jour de la livraison ?', '<p>Le bois est livré en vrac, dès 1 stère, par un camion de 7,5 tonnes. Prévoyez un accès dégagé jusqu’à l’endroit où il sera déchargé, signalez-nous toute difficulté d’accès à la commande, et soyez présent au créneau convenu.</p>'),
-    ('Puis-je annuler ma commande de bois ?', '<p>Si vous êtes un particulier et avez commandé à distance (téléphone, e-mail, formulaire), vous disposez de 14 jours après la livraison pour changer d’avis. Les conditions sont détaillées dans nos <a href="/conditions-generales-de-vente/">conditions générales de vente</a>.</p>'),
+    ('Puis-je annuler ma commande de bois ?', '<p>Si vous êtes un particulier et avez commandé à distance (par téléphone ou par e-mail), vous disposez de 14 jours après la livraison pour changer d’avis. Le retour du bois est à vos frais ; nous vous en indiquons le montant estimé avant la commande. Les conditions sont détaillées dans nos <a href="/conditions-generales-de-vente/">conditions générales de vente</a>.</p>'),
 ]
 
 PAGES['bois'] = {
