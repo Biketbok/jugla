@@ -1,0 +1,30 @@
+# Temporaire, lecture seule : codes HTTP vus par un robot (agent Googlebot) sur les anciennes et nouvelles adresses.
+name: Diagnostic 403
+on:
+  push:
+    branches: ["claude/project-thread-uvamr0"]
+    paths: [".github/workflows/diagnostic-403.yml"]
+permissions:
+  contents: read
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Codes HTTP
+        run: |
+          UA="Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"
+          t(){ curl -s -o /dev/null -m 20 -A "$UA" -w '%{http_code} %{redirect_url}' "$1"; }
+          M=https://jugla-combustibles-medoc.fr; F=https://jugla-combustibles.fr
+          echo "== pages du sitemap"
+          for u in $(curl -s $F/sitemap.xml | grep -o '<loc>[^<]*' | cut -c6-); do p=${u#$F}; echo "$p | fr: $(t $F$p) | medoc: $(t $M$p)"; done
+          echo "== autres"
+          for p in /robots.txt /sitemap.xml /sitemap_index.xml /index.html /feed/ /comments/feed/ /wp-json/ /wp-login.php /wp-admin/ /xmlrpc.php /wp-content/ /wp-content/uploads/ /wp-content/uploads/2025/01/ /wp-includes/ /images/ /assets/ /assets/polices/ /category/non-classe/ /author/poulpe/ '/?p=1' '/?s=bois' /contact.php /bois-chauffage-qualite-vente-gironde /page-inexistante/; do echo "$p | fr: $(t "$F$p") | medoc: $(t "$M$p")"; done
+          echo "== archives (adresses connues, code d'époque)"
+          for d in jugla-combustibles-medoc.fr jugla-combustibles.fr; do
+            echo "-- $d"
+            curl -s -m 90 "https://web.archive.org/cdx/search/cdx?url=$d&matchType=domain&fl=timestamp,statuscode,mimetype,original&collapse=urlkey&limit=400" > c.txt || true
+            wc -l < c.txt; grep -E 'text/html|unk|warc| 403 ' c.txt | head -150
+            echo "-- codes 403 archivés"; curl -s -m 90 "https://web.archive.org/cdx/search/cdx?url=$d&matchType=domain&fl=timestamp,statuscode,original&filter=statuscode:403&limit=60" || true
+            echo "-- code actuel des adresses HTML archivées"
+            awk '$3=="text/html"{print $4}' c.txt | sed -E 's#^http://#https://#; s#:80/#/#' | sort -u | head -80 | while read -r u; do echo "$u -> $(t "$u")"; done
+          done
